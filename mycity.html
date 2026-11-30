@@ -253,6 +253,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .qz-opt.right{border-color:var(--good);background:var(--good-soft)}
 .qz-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .qz-ex{font-size:12.5px;line-height:1.55}
+.demo-bar{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:6;display:flex;gap:8px;align-items:center;background:var(--panel);border:2px solid #d32f2f;border-radius:14px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.2);font-size:13.5px;white-space:nowrap}
+.demo-bar b{color:#d32f2f}
+.tool#demoBtn.on{background:#d32f2f;color:#fff;border-color:transparent}
+.tool#metroBtn.on{background:#8e5cf7;color:#fff;border-color:transparent}
+.mapwrap.underground{background:#0f1424}
+.ml-row{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px}
+.ml-row i{width:18px;height:6px;border-radius:3px;display:inline-block}
+.ml-pick{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:5px 0 3px;font-size:11.5px;font-weight:700}
+.ml-btn{border:1.5px solid var(--c);color:var(--c);background:var(--panel);border-radius:999px;padding:2px 9px;font-weight:900;font-size:11.5px}
+.ml-btn.on{background:var(--c);color:#fff}
 .rank-btn{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
 .rank-card{background:var(--panel);border-radius:18px;width:min(900px,95vw);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
 .rank-head{display:flex;align-items:center;padding:16px 20px 8px}
@@ -264,7 +274,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rank-status{font-size:12px;color:var(--sub);margin-left:auto}
 .rank-rule{margin:0 20px 8px;font-size:12px;background:var(--panel2);border-radius:10px;padding:7px 11px;line-height:1.5}
 .rank-rule span{color:var(--sub)}
-.rank-mine{margin:0 20px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rank-mine{margin:0 20px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .rank-mine .rm-total{background:var(--gold-soft)}
 .rank-mine .rm-total b{font-size:18px;color:var(--gold)}
 .rank-table td.score{font-weight:900;color:var(--gold)}
@@ -389,9 +399,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <div class="side-list" id="sideList">
         <section class="facility-panel active" data-panel-content="fusion"><div class="panel-description">기술을 융합해 연구하고 시설을 건설해요.</div><div class="fac-list" id="facList"></div></section>
         <section class="facility-panel" data-panel-content="housing" hidden><div class="panel-description">주민이 살 공간을 마련해요.</div><div class="fac-list" id="houseList"></div></section>
-        <section class="facility-panel" data-panel-content="public" hidden><div class="panel-description">학교, 병원, 공원과 수소 버스 정류장 등 생활 시설을 지어요.</div><div class="fac-list" id="publicList"></div><div class="section-title">수소 버스 노선</div><div class="line-box" id="lineBox"></div></section>
+        <section class="facility-panel" data-panel-content="public" hidden><div class="panel-description">학교, 병원, 공원과 수소 버스 정류장 등 생활 시설을 지어요.</div><div class="fac-list" id="publicList"></div><div class="section-title">수소 버스 노선</div><div class="line-box" id="lineBox"></div><div class="section-title">지하철 노선</div><div class="line-box" id="metroBox"></div></section>
         <section class="facility-panel" data-panel-content="decor" hidden><div class="panel-description">도시 등급이 오르면 새로운 장식이 열려요.</div><div class="fac-list" id="cityDecorList"></div></section>
-        <section class="facility-panel" data-panel-content="shops" hidden><div class="panel-description">지도 위 <b>📚 융합 퀴즈 풀기</b>로 정답을 <b>2개</b> 맞힐 때마다 가게가 하나씩 열려요. 무료로 지을 수 있고(종류별 1곳) 수익도 생겨요.</div><div class="fac-list" id="shopList"></div></section>
+        <section class="facility-panel" data-panel-content="shops" hidden><div class="panel-description">지도 위 <b>📚 융합 퀴즈 풀기</b>로 정답을 <b>2개</b> 맞힐 때마다 가게가 하나씩 열려요. 무료로 지을 수 있고(가게마다 지을 수 있는 개수가 정해져 있어요), <b>퀴즈를 맞힐 때마다 모든 퀴즈 가게 수익이 2%씩</b>(최대 2배) 올라가요.</div><div class="fac-list" id="shopList"></div></section>
         <section class="facility-panel" data-panel-content="traffic" hidden><div class="panel-description">도로와 나무를 자유롭게 배치하고 지울 수 있어요.</div><div class="section-title">무료 꾸미기</div><div class="decor-row" id="decorRow"></div></section>
     </div>
   </aside>
@@ -419,12 +429,15 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         <button class="tool" id="rangeBtn" title="스마트 도시 관리 센터(청록)·소방서(빨강)·경찰서(파랑)의 구역을 보여 줘요">관리·안전 구역 보기</button>
         <button class="tool" id="expandBtn" title="50,000금으로 동쪽·남쪽 땅을 넓혀요">🗺 땅 넓히기 (50,000금)</button>
         <button class="tool" id="redevBtn" title="200,000금으로 도시 건물을 세련된 외형으로 바꿔요">🏙 도시 재개발 (200,000금)</button>
+        <button class="tool" id="metroBtn" title="땅속 지하철 노선만 보여 줘요">🚇 지하철 노선 보기</button>
+        <button class="tool" id="demoBtn" title="여러 건물을 골라 한 번에 철거해요">🧹 여러 건물 철거</button>
         <button class="tool" id="pngBtn">도시 이미지 저장 (PNG)</button>
       </div>
       <div class="info" id="info" hidden></div>
       <div class="levelup" id="levelUp" hidden></div>
       <div class="incidents" id="incidents" hidden></div>
       <button class="quiz-center" id="quizCenter">📚 융합 퀴즈 풀기</button>
+      <div class="demo-bar" id="demoBar" hidden></div>
       <div class="hintbar" id="hint"></div>
     </section>
   </section>
@@ -433,7 +446,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <div class="modal" id="rankModal" hidden><div class="rank-card">
   <div class="rank-head"><h3>🏆 미래 도시 랭킹</h3><button class="rank-x" id="rankClose" aria-label="닫기">×</button></div>
   <div class="rank-tools"><button class="rank-tab on" data-scope="class" id="rankTabClass">우리 반</button><button class="rank-tab" data-scope="all">전체</button><span class="rank-status" id="rankStatus"></span><button class="btn" id="rankRefresh">↻ 내 점수 올리고 새로고침</button></div>
-  <div class="rank-rule">도시 점수 배점이 큰 순서 <b>① 융합 시설 건설·업그레이드</b> → <b>② 퀴즈 가게</b> → <b>③ 도시 발전율</b> → <b>④ 인구</b> → <b>⑤ 차량</b> → <b>⑥ 버스 정류장</b> → <b>⑦ 보유금</b> <span>(발전율 = 도시 등급 50% + 땅 확장 15% + 재개발 20% + 2단계 땅 확장 15%)</span></div>
+  <div class="rank-rule">도시 점수 배점이 큰 순서 <b>① 융합 시설</b> → <b>② 도시 운영(같은 넓이에 얼마나 많은 주민이 살고, 얼마나 잘 버는지)</b> → <b>③ 퀴즈(가게·정답)</b> → <b>④ 발전율</b> → <b>⑤ 차량</b> → <b>⑥ 정류장</b> → <b>⑦ 보유금</b> <span>· 인구 밀도 = 집에 사는 인구 ÷ 땅 칸 수, 수익 효율 = 100칸당 초당 수익</span></div>
   <div class="rank-mine" id="rankMine"></div>
   <div class="rank-body" id="rankBody"></div>
 </div></div>
@@ -558,6 +571,51 @@ const FAC = {
     value:'더 나은 질병 치료 — 부작용은 줄이고 효과는 높인 새로운 약으로 아픈 사람을 더 잘 치료할 수 있어요.',
     valueShort:'부작용을 줄인 정밀한 질병 치료',
     hint:'세포와 유전자처럼 생명을 다루는 기술과, 눈에 보이지 않을 만큼 작은 물질을 다루는 기술을 떠올려 보세요.' },
+  power:{ name:'스마트 친환경 발전소', cost:300, income:32, w:3, h:3, techs:['energy','ict','elec'],
+    desc:'태양광 패널과 풍력 발전기로 친환경 전기를 만들고, 날씨와 전기 사용량 정보를 분석해 필요한 만큼 저장하고 보내는 발전소입니다.',
+    roles:{ energy:'햇빛과 바람 같은 신재생 에너지로 온실가스 없이 전기를 만들어요.', ict:'날씨와 도시의 전기 사용량 정보를 모아 분석하고, 발전량을 똑똑하게 조절해요.', elec:'만든 전기를 배터리에 저장하고, 변환·송전 장치로 도시에 안전하게 보내요.' },
+    value:'친환경 에너지 공급 — 온실가스를 줄이면서 도시에 필요한 전기를 안정적으로 공급해요.', valueShort:'깨끗하고 안정적인 전기 공급',
+    hint:'햇빛·바람으로 전기를 만드는 기술, 정보를 모아 분석하는 기술, 전기를 저장하고 보내는 장치 기술을 떠올려 보세요.' },
+  printhouse:{ name:'3D 프린팅 건설 센터', cost:260, income:28, w:3, h:3, techs:['construction','mfg','material'],
+    desc:'거대한 3D 프린터가 설계도에 따라 특수 재료를 한 층씩 쌓아 올려 건물을 빠르게 짓는 센터입니다.',
+    roles:{ construction:'건물의 구조를 설계하고 튼튼하고 안전하게 짓는 기술이에요.', mfg:'3D 프린터로 재료를 한 층씩 쌓아 원하는 모양을 만들어 내요.', material:'빨리 굳고 튼튼한 프린팅용 콘크리트 같은 새로운 건축 재료를 만들어요.' },
+    value:'빠르고 경제적인 건설 — 공사 기간과 건설 쓰레기를 줄이고, 다양한 모양의 건물을 저렴하게 지을 수 있어요.', valueShort:'빠르고 경제적인 건물 짓기',
+    hint:'건물을 짓는 기술, 물건을 층층이 쌓아 만드는 기술, 새로운 건축 재료를 만드는 기술을 생각해 보세요.' },
+  water:{ name:'나노 정수 처리 센터', cost:240, income:26, w:3, h:3, techs:['nano','construction','material'],
+    desc:'머리카락보다 훨씬 작은 구멍이 뚫린 나노 필터로 오염 물질과 세균을 걸러 깨끗한 물을 만드는 정수 시설입니다.',
+    roles:{ nano:'나노 크기의 아주 작은 구멍으로 세균과 오염 물질까지 걸러 내요.', construction:'물을 모으고 깨끗하게 하는 정수장과 수도관 시설을 지어요.', material:'물에 강하고 오래 쓰는 필터막(분리막) 재료를 개발해요.' },
+    value:'깨끗한 물 공급 — 오염된 물도 안전한 물로 바꿔 주민의 건강을 지켜요.', valueShort:'안전하고 깨끗한 물 공급',
+    hint:'아주 작은 물질을 다루는 기술, 정수 시설을 짓는 기술, 필터에 쓰는 재료를 만드는 기술을 떠올려 보세요.' },
+  satellite:{ name:'인공위성 통신 센터', cost:380, income:42, w:3, h:3, techs:['ict','transport','material'],
+    desc:'로켓으로 우주에 쏘아 올린 인공위성과 신호를 주고받으며 통신, 위치(GPS), 날씨 정보를 제공하는 센터입니다.',
+    roles:{ ict:'인공위성과 지상 안테나 사이에서 통신·위치·영상 정보를 주고받아요.', transport:'로켓 같은 우주 수송 기술로 인공위성을 우주 궤도까지 실어 날라요.', material:'우주의 큰 온도 차와 방사선을 견디는 가볍고 튼튼한 위성 재료를 만들어요.' },
+    value:'어디서나 연결되는 정보 — 길 안내(GPS), 날씨 예보, 재난 감시, 먼 곳과의 통신을 가능하게 해요.', valueShort:'위치·날씨·통신 정보 제공',
+    hint:'정보를 주고받는 기술, 위성을 우주로 실어 나르는 기술, 우주 환경을 견디는 재료 기술을 떠올려 보세요.' },
+  food:{ name:'미래 식품 생산 연구소', cost:280, income:30, w:3, h:2, techs:['life','mfg','elec'],
+    desc:'세포 배양육, 곤충 단백질, 식물성 대체육처럼 환경 부담이 적은 새로운 먹거리를 연구하고 생산하는 연구소입니다.',
+    roles:{ life:'세포를 배양하거나 식물 단백질을 이용해 영양가 있는 새로운 식품 원료를 만들어요.', mfg:'원료를 가공해 맛과 모양을 갖춘 식품으로 대량 생산해요.', elec:'배양 장치의 온도·영양 공급을 센서와 전자 장치로 정밀하게 제어해요.' },
+    value:'지속 가능한 먹거리 — 가축을 기를 때 생기는 온실가스와 물 사용을 줄이고 식량 부족에 대비해요.', valueShort:'환경을 생각한 새로운 먹거리',
+    hint:'세포와 생물을 다루는 기술, 식품을 가공해 만드는 기술, 배양 장치를 정밀하게 제어하는 기술을 생각해 보세요.' },
+  cloth:{ name:'스마트 의류 연구소', cost:230, income:25, w:3, h:2, techs:['nano','elec','ergo'],
+    desc:'나노 섬유와 얇은 전자 회로를 옷에 넣어 체온·심박을 측정하거나 스스로 온도를 조절하는 스마트 의류를 연구하는 곳입니다.',
+    roles:{ nano:'물과 얼룩을 튕겨 내고 열을 조절하는 나노 섬유를 만들어요.', elec:'옷 속에 휘어지는 센서와 발열 회로, 작은 배터리를 넣어 작동시켜요.', ergo:'몸의 움직임에 맞춰 편안하고 오래 입을 수 있게 옷을 설계해요.' },
+    value:'똑똑하고 편리한 옷 — 건강 상태를 알려 주고, 추위와 더위에도 쾌적하게 지낼 수 있어요.', valueShort:'건강과 편안함을 돕는 똑똑한 옷',
+    hint:'아주 작은 크기의 섬유를 다루는 기술, 센서와 회로 기술, 몸에 편하게 맞추는 설계 기술을 떠올려 보세요.' },
+  bionic:{ name:'인공 신체 연구 센터', cost:340, income:38, w:3, h:2, techs:['life','ergo','elec'],
+    desc:'사고나 질병으로 잃은 팔다리와 장기의 기능을 대신하는 로봇 의수·의족과 인공 장기를 연구하는 센터입니다.',
+    roles:{ life:'우리 몸의 구조와 신경 신호를 연구하고, 몸이 거부하지 않는 재료와 방법을 찾아요.', ergo:'사용하는 사람의 몸에 꼭 맞고 자연스럽게 움직이도록 설계해요.', elec:'근육·신경 신호를 센서로 읽어 모터로 손가락과 관절을 움직여요.' },
+    value:'다시 찾은 일상 — 몸이 불편한 사람이 다시 걷고 물건을 잡으며 일상생활을 할 수 있도록 도와요.', valueShort:'몸이 불편한 사람의 일상 회복',
+    hint:'우리 몸을 연구하는 기술, 몸에 꼭 맞게 설계하는 기술, 신호를 읽어 모터를 움직이는 기술을 생각해 보세요.' },
+  recycle:{ name:'스마트 자원 순환 센터', cost:220, income:24, w:3, h:3, techs:['mfg','ict','material'],
+    desc:'인공지능 카메라가 쓰레기를 종류별로 자동 분류하고, 플라스틱·금속·유리를 새 원료와 제품으로 다시 만드는 자원 순환 시설입니다.',
+    roles:{ mfg:'모은 자원을 녹이고 가공해 새로운 제품으로 다시 만들어요.', ict:'인공지능 카메라와 센서로 쓰레기 종류를 알아보고 자동으로 분류해요.', material:'재활용한 원료로 새 제품에 쓸 수 있는 품질 좋은 재료를 만들어요.' },
+    value:'자원이 순환하는 도시 — 쓰레기와 자원 낭비를 줄여 환경을 보호해요.', valueShort:'쓰레기를 줄이는 자원 순환',
+    hint:'제품을 만드는 기술, 정보를 알아보고 분류하는 기술, 재활용 재료를 만드는 기술을 떠올려 보세요.' },
+  subway:{ name:'스마트 지하철 차량기지', cost:320, income:34, w:3, h:3, techs:['transport','elec','construction'],
+    desc:'땅속 터널로 달리는 스마트 지하철의 차량기지입니다. 열차를 점검·충전하고 무인 운전 시스템으로 운행을 관리해요. 차량기지가 있어야 지하철역에 열차가 다녀요.',
+    roles:{ transport:'많은 사람을 빠르고 정확하게 실어 나르는 열차 수송 기술이에요.', elec:'전기로 열차의 모터를 돌리고, 신호·제동 장치를 정밀하게 제어해요.', construction:'땅속 깊이 터널과 지하철역을 안전하게 짓는 기술이에요.' },
+    value:'빠르고 막힘없는 이동 — 도로 정체 없이 많은 사람을 정해진 시간에 실어 날라요.', valueShort:'막힘없는 대량 이동',
+    hint:'많은 사람을 실어 나르는 기술, 전기로 열차를 움직이고 제어하는 기술, 땅속에 터널을 짓는 기술을 생각해 보세요.' },
   uam:{ name:'도심 항공 교통(UAM)', cost:350, income:40, w:3, h:3, techs:['transport','ict','construction'],
     desc:'수직으로 뜨고 내리는 전기 동력 비행체를 이용해 도심 하늘길로 사람과 물건을 실어 나르는 교통 체계입니다. 비행체가 뜨고 내리는 정류장(버티포트)이 필요합니다.',
     roles:{ transport:'사람과 물건을 하늘길로 실어 나르는 비행체 기술이에요.', ict:'비행 경로와 하늘길 교통 정보를 주고받으며 안전하게 운항을 관리해요.', construction:'건물 위나 도심 곳곳에 비행체가 뜨고 내리는 버티포트(정류장)를 지어요.' },
@@ -565,9 +623,9 @@ const FAC = {
     valueShort:'새로운 도시 이동 수단 제공',
     hint:'하늘로 실어 나르는 기술, 하늘길 정보를 관리하는 기술, 비행체가 뜨고 내리는 버티포트를 짓는 기술을 생각해 보세요.' }
 };
-const FAC_ORDER = ['bio','car','robot','center','farm','health','factory','h2','biolab','uam'];
+const FAC_ORDER = ['bio','car','robot','center','farm','recycle','health','cloth','water','factory','printhouse','h2','food','power','biolab','subway','bionic','uam','satellite'];
 /* 시설을 지으면 이주해 오는 주민 수 */
-const RESIDENTS = {bio:10, car:15, robot:20, center:25, farm:30, factory:40, h2:35, health:30, biolab:40, uam:50};
+const RESIDENTS = {bio:10, car:15, robot:20, center:25, farm:30, factory:40, h2:35, health:30, biolab:40, uam:50, power:35, printhouse:30, water:25, satellite:45, food:30, cloth:25, bionic:35, recycle:25, subway:35};
 for(const k in RESIDENTS) FAC[k].residents=RESIDENTS[k];
 /* 주거 공간: 연구 필요 없음, 건설비만 있고 수익 없음, 1채당 주민 10명 */
 const HOUSE_CAP = 10;
@@ -581,6 +639,8 @@ Object.assign(FAC,{
     desc:'알록달록한 꽃을 심어 거리를 꾸며요.' },
   apt:{ name:'스마트 아파트', cost:120, income:0, w:2, h:2, techs:[], residents:0, noResearch:true, kind:'house', cap:40, level:3,
     desc:'주민 40명이 살 수 있는 아파트예요. 옥상 태양광과 옥상 정원이 있어요. 수익은 없지만 좁은 땅에 많은 주민이 살 수 있어요.' },
+  skyapt:{ name:'스마트 고층 아파트', cost:250, income:0, w:2, h:2, techs:[], residents:0, noResearch:true, kind:'house', cap:75, needRedev:true,
+    desc:'주민 75명이 살 수 있는 스마트 고층 아파트예요. 200,000금 도시 재개발을 마친 뒤에 지을 수 있어요. 좁은 땅에 가장 많은 주민이 살 수 있어요.' },
   fountain:{ name:'음악 분수', cost:40, income:0, w:2, h:2, techs:[], residents:0, noResearch:true, kind:'decor', level:3,
     desc:'음악에 맞춰 물줄기가 춤추는 광장 분수예요.' },
   elem:{ name:'초등학교', cost:800, income:0, w:2, h:2, techs:[], residents:25, noResearch:true, kind:'public', level:2,
@@ -597,14 +657,22 @@ Object.assign(FAC,{
     desc:'다양한 책을 만날 수 있는 동네 서점이에요. 책 판매로 적지만 꾸준한 수익이 생겨요.' },
   parking:{ name:'주차타워', cost:500, income:0, w:2, h:2, techs:[], residents:10, noResearch:true, kind:'public', level:3,
     desc:'좁은 땅에 많은 차를 세울 수 있는 여러 층짜리 주차 건물이에요. 차들이 나선형 경사로를 따라 오르내려요.' },
-  gym:{ name:'헬스장', cost:700, income:25, w:3, h:2, techs:[], residents:20, noResearch:true, kind:'public', level:3,
+  gym:{ name:'헬스장', cost:700, income:12, w:3, h:2, techs:[], residents:20, noResearch:true, kind:'public', level:3,
     desc:'러닝머신과 운동 기구가 가득한 헬스장이에요. 주민들의 건강을 지키고, 회원권 판매로 수익도 생겨요.' },
-  mall:{ name:'쇼핑몰', cost:1500, income:70, w:4, h:3, techs:[], residents:50, noResearch:true, kind:'public', level:4,
+  mall:{ name:'쇼핑몰', cost:1500, income:38, w:4, h:3, techs:[], residents:50, noResearch:true, kind:'public', level:4,
     desc:'수많은 상점과 식당이 모인 대형 쇼핑몰이에요. 쇼핑객으로 붐비고, 상점 매출로 큰 수익이 생겨요.' },
-  amuse:{ name:'놀이동산', cost:1800, income:80, w:4, h:4, techs:[], residents:60, noResearch:true, kind:'public', level:4,
+  kinder:{ name:'유치원', cost:700, income:0, w:2, h:2, techs:[], residents:20, noResearch:true, kind:'public', level:2,
+    desc:'어린이들이 놀이하며 배우는 유치원이에요. 무지개 지붕 아래 모래놀이터에서 아이들이 뛰어놀아요.' },
+  silver:{ name:'실버타운', cost:1100, income:0, w:3, h:3, techs:[], residents:50, noResearch:true, kind:'public', level:3,
+    desc:'어르신들이 편안하고 건강하게 지내는 실버타운이에요. 정원 산책로와 쉼터가 있어요.' },
+  zoo:{ name:'동물원', cost:1600, income:35, w:4, h:4, techs:[], residents:40, noResearch:true, kind:'public', level:4,
+    desc:'코끼리, 기린, 펭귄을 만날 수 있는 동물원이에요. 가족 나들이 손님이 많아 입장권 판매로 수익이 생겨요.' },
+  golf:{ name:'골프장', cost:2000, income:40, w:4, h:4, techs:[], residents:30, noResearch:true, kind:'public', level:5,
+    desc:'푸른 잔디 위에서 운동하는 골프장이에요. 연못과 모래 벙커가 있고, 이용료로 수익이 생겨요.' },
+  amuse:{ name:'놀이동산', cost:1800, income:40, w:4, h:4, techs:[], residents:60, noResearch:true, kind:'public', level:4,
     desc:'관람차, 롤러코스터, 회전목마가 있는 놀이동산이에요. 주민과 관광객이 몰려들고, 입장권 판매로 큰 수익이 생겨요.' },
   cityhall:{ name:'시청', cost:1500, income:5, w:3, h:3, techs:[], residents:40, noResearch:true, kind:'public', level:3, unique:true, tax:true,
-    desc:'도시의 살림을 맡아 주민을 위한 행정 서비스를 제공하는 시청이에요. 도시에 하나만 지을 수 있고, 인구가 많을수록 세금 수입이 늘어나요(인구 10명당 10초마다 1금).' },
+    desc:'도시의 살림을 맡아 주민을 위한 행정 서비스를 제공하는 시청이에요. 도시에 하나만 지을 수 있고, 인구가 많을수록 세금 수입이 늘어나요(인구 10명당 10초마다 1금, 최대 40금).' },
   court:{ name:'법원', cost:1300, income:0, w:3, h:3, techs:[], residents:30, noResearch:true, kind:'public', level:4,
     desc:'법에 따라 공정하게 재판하여 주민의 권리를 지키는 법원이에요. 법과 질서가 잘 지켜지는 도시에는 사람들이 모여들어요.' },
   police:{ name:'경찰서', cost:900, income:0, w:3, h:2, techs:[], residents:30, noResearch:true, kind:'public', level:3,
@@ -613,41 +681,62 @@ Object.assign(FAC,{
     desc:'불이 나거나 사고가 생기면 출동하는 소방서예요. 소방차가 도로를 돌며 도시를 살피고, 훈련탑에서 소방관들이 훈련해요.' },
   hospital:{ name:'병원', cost:1000, income:0, w:3, h:3, techs:[], residents:45, noResearch:true, kind:'public', level:3,
     desc:'아픈 주민을 치료하는 병원이에요. 옥상 헬기장과 출동 준비를 마친 구급차가 있어요.' },
-  cinema:{ name:'영화관', cost:1200, income:50, w:3, h:3, techs:[], residents:40, noResearch:true, kind:'public', level:4,
+  cinema:{ name:'영화관', cost:1200, income:30, w:3, h:3, techs:[], residents:40, noResearch:true, kind:'public', level:4,
     desc:'주민들이 함께 영화를 즐기는 영화관이에요. 반짝이는 간판과 서치라이트가 밤거리를 밝히고, 티켓 판매로 수익도 생겨요.' },
   board:{ name:'홀로그램 전광판', cost:60, income:0, w:2, h:1, techs:[], residents:0, noResearch:true, kind:'decor', level:4,
     desc:'공중에 빛으로 글자를 띄워 도시 소식을 알려 주는 전광판이에요.' },
   tower:{ name:'미래 기술 랜드마크', cost:1500, income:0, w:3, h:3, techs:[], residents:0, noResearch:true, kind:'decor', level:5,
     desc:'메가 스마트시티만 세울 수 있는 도시의 상징 타워예요. 꼭대기에서 빛줄기가 도시를 비춰요. 도시를 완성하는 최종 목표 건물이에요.' }
 });
-const HOUSING_TYPES=['house','apt'], PUBLIC_TYPES=['cpark','bookstore','elem','middle','parking','gym','police','school','fire','hospital','univ','cityhall','cinema','court','mall','amuse'], DECOR_TYPES=['flower','fountain','board','tower'];
+const HOUSING_TYPES=['house','apt','skyapt'], PUBLIC_TYPES=['cpark','bookstore','kinder','elem','middle','parking','gym','police','school','fire','hospital','silver','univ','cityhall','cinema','court','mall','zoo','amuse','golf'], DECOR_TYPES=['flower','fountain','board','tower'];
 FAC.stop={ name:'버스 정류장', cost:20, income:0, w:1, h:1, techs:[], residents:0, noResearch:true, kind:'stop',
   desc:'수소충전소의 연구를 완료하면 설치할 수 있는 정류장이에요. 도로 바로 옆에 2곳 이상 설치하면 노선이 생기고, 수소충전소를 건설하면 버스가 운행돼요.' };
-const LINE_TYPES=['stop'];
-/* 융합 퀴즈를 맞혀 여는 가게 (무료 건설, 종류별 1곳, 수익 있음) */
+FAC.metro={ name:'지하철역', cost:150, income:0, w:2, h:2, techs:[], residents:0, noResearch:true, kind:'metro',
+  desc:'지하철이 서는 역이에요. 1·2·3호선 중 하나를 골라 짓고, 도로와 상관없이 어디든 지을 수 있어요. 같은 노선의 역은 지은 순서대로 땅속에서 이어져요. 역 주변(반경 4칸)의 주거는 역세권이 되어 수용 인원이 25% 늘어나요.' };
+const LINE_TYPES=['stop','metro'];
+/* 융합 퀴즈를 맞혀 여는 가게 (무료 건설, 종류별 최대 개수 제한, 수익 있음) */
 const QUIZ_PER_UNLOCK = 2;   // ▼ 선생님: 가게 하나를 여는 데 필요한 퀴즈 정답 수
-const QUIZ_SHOPS=['restaurant','clothes','variety','studycafe','gacha','cafe','comic','boardgame','optician','icecream','mart','academy','conv'];
+const QUIZ_SHOPS=['restaurant','clothes','variety','studycafe','gacha','cafe','comic','boardgame','optician','icecream','mart','academy','conv',
+  'phone','kidscafe','tire','carrepair','taekwondo','pool','boxing','fruit','bakery','soccer'];
 const SHOP_SPEC={
-  restaurant:{name:'레스토랑',w:3,h:2,inc:10,roof:'#ffb199',side:'#d9826b',aw:'#e53935',sign:'레스토랑',icon:'fork'},
-  clothes:{name:'옷가게',w:2,h:2,inc:8,roof:'#f7b2d0',side:'#d986aa',aw:'#d81b60',sign:'옷가게',icon:'shirt'},
-  variety:{name:'잡화점',w:2,h:2,inc:8,roof:'#ffd28a',side:'#dba65c',aw:'#ef6c00',sign:'잡화점',icon:'bag'},
-  studycafe:{name:'스터디카페',w:2,h:2,inc:9,roof:'#b9d4f5',side:'#88a9d6',aw:'#1e63c4',sign:'스터디',icon:'book'},
-  gacha:{name:'뽑기방',w:2,h:2,inc:9,roof:'#d7c2f7',side:'#ad94d9',aw:'#7e3ff2',sign:'뽑기방',icon:'gacha'},
+  restaurant:{name:'레스토랑',w:3,h:2,inc:5,roof:'#ffb199',side:'#d9826b',aw:'#e53935',sign:'레스토랑',icon:'fork'},
+  clothes:{name:'옷가게',w:2,h:2,inc:5,roof:'#f7b2d0',side:'#d986aa',aw:'#d81b60',sign:'옷가게',icon:'shirt'},
+  variety:{name:'잡화점',w:2,h:2,inc:7,roof:'#ffd28a',side:'#dba65c',aw:'#ef6c00',sign:'잡화점',icon:'bag'},
+  studycafe:{name:'스터디카페',w:2,h:2,inc:7,roof:'#b9d4f5',side:'#88a9d6',aw:'#1e63c4',sign:'스터디',icon:'book'},
+  gacha:{name:'뽑기방',w:2,h:2,inc:10,roof:'#d7c2f7',side:'#ad94d9',aw:'#7e3ff2',sign:'뽑기방',icon:'gacha'},
   cafe:{name:'카페',w:2,h:2,inc:10,roof:'#e6cbb0',side:'#bf9d7c',aw:'#6d4c41',sign:'카페',icon:'cup'},
-  comic:{name:'만화책방',w:2,h:2,inc:9,roof:'#fff0a6',side:'#d8c76d',aw:'#f9a825',sign:'만화방',icon:'bubble'},
-  boardgame:{name:'보드게임방',w:2,h:2,inc:10,roof:'#b6e6c4',side:'#82c297',aw:'#2e7d32',sign:'보드게임',icon:'dice'},
-  optician:{name:'안경점',w:2,h:2,inc:10,roof:'#c9e9f5',side:'#93c4d6',aw:'#00838f',sign:'안경점',icon:'glasses'},
-  icecream:{name:'아이스크림 가게',w:2,h:2,inc:11,roof:'#ffd1dc',side:'#e5a1b2',aw:'#ec407a',sign:'아이스크림',icon:'icecream'},
-  mart:{name:'마트',w:3,h:3,inc:16,roof:'#c8e6a0',side:'#9cc46e',aw:'#43a047',sign:'마트',icon:'cart'},
-  academy:{name:'학원',w:3,h:2,inc:13,roof:'#cfd8f7',side:'#9daadb',aw:'#3949ab',sign:'학원',icon:'pencil'},
-  conv:{name:'편의점',w:2,h:2,inc:12,roof:'#bfe9e1',side:'#86c6b9',aw:'#00897b',sign:'편의점',icon:'24'}
+  comic:{name:'만화책방',w:2,h:2,inc:10,roof:'#fff0a6',side:'#d8c76d',aw:'#f9a825',sign:'만화방',icon:'bubble'},
+  boardgame:{name:'보드게임방',w:2,h:2,inc:7,roof:'#b6e6c4',side:'#82c297',aw:'#2e7d32',sign:'보드게임',icon:'dice'},
+  optician:{name:'안경점',w:2,h:2,inc:7,roof:'#c9e9f5',side:'#93c4d6',aw:'#00838f',sign:'안경점',icon:'glasses'},
+  icecream:{name:'아이스크림 가게',w:2,h:2,inc:5,roof:'#ffd1dc',side:'#e5a1b2',aw:'#ec407a',sign:'아이스크림',icon:'icecream'},
+  mart:{name:'마트',w:3,h:3,inc:10,roof:'#c8e6a0',side:'#9cc46e',aw:'#43a047',sign:'마트',icon:'cart'},
+  academy:{name:'학원',w:3,h:2,inc:7,roof:'#cfd8f7',side:'#9daadb',aw:'#3949ab',sign:'학원',icon:'pencil'},
+  phone:{name:'핸드폰 가게',w:2,h:2,inc:7,roof:'#cfd8dc',side:'#9fb0b8',aw:'#455a64',sign:'핸드폰',icon:'phone'},
+  kidscafe:{name:'키즈카페',w:3,h:2,inc:7,roof:'#ffe0b2',side:'#e0b27a',aw:'#ff7043',sign:'키즈카페',icon:'balloon'},
+  tire:{name:'타이어 가게',w:2,h:2,inc:10,roof:'#d7ccc8',side:'#a1887f',aw:'#37474f',sign:'타이어',icon:'tire'},
+  carrepair:{name:'자동차 정비소',w:3,h:2,inc:10,roof:'#b0bec5',side:'#8193a0',aw:'#1565c0',sign:'자동차 정비',icon:'wrench'},
+  taekwondo:{name:'태권도장',w:3,h:2,inc:7,roof:'#fff3e0',side:'#d9c3a3',aw:'#c62828',sign:'태권도',icon:'belt'},
+  pool:{name:'수영장',w:3,h:3,inc:10,roof:'#b3e5fc',side:'#7fb8d6',aw:'#0277bd',sign:'수영장',icon:'wave'},
+  boxing:{name:'권투장',w:2,h:2,inc:7,roof:'#ffcdd2',side:'#d99aa0',aw:'#b71c1c',sign:'권투',icon:'glove'},
+  fruit:{name:'과일 가게',w:2,h:2,inc:5,roof:'#dcedc8',side:'#a8c88a',aw:'#689f38',sign:'과일',icon:'apple'},
+  bakery:{name:'빵집',w:2,h:2,inc:5,roof:'#ffe7c2',side:'#dbb683',aw:'#a1662f',sign:'빵집',icon:'bread'},
+  soccer:{name:'축구 교실',w:3,h:3,inc:7,roof:'#c8e6c9',side:'#93c496',aw:'#2e7d32',sign:'축구 교실',icon:'ball'},
+  conv:{name:'편의점',w:2,h:2,inc:5,roof:'#bfe9e1',side:'#86c6b9',aw:'#00897b',sign:'편의점',icon:'24'}
 };
-for(const k of QUIZ_SHOPS){ const sp=SHOP_SPEC[k]; FAC[k]={ name:sp.name, cost:0, income:sp.inc, w:sp.w, h:sp.h, techs:[], residents:0, noResearch:true, kind:'shop', unique:true,
-  desc:`융합 기술 퀴즈를 맞혀 연 ${sp.name}이에요. 무료로 지을 수 있고(종류별 1곳), 10초마다 수익이 생겨요.`.replace(`${sp.name}이에요`,`${sp.name}${hasBatchim(sp.name)?'이에요':'예요'}`) }; }
+for(const k of QUIZ_SHOPS){ const sp=SHOP_SPEC[k]; FAC[k]={ name:sp.name, cost:0, income:sp.inc, w:sp.w, h:sp.h, techs:[], residents:0, noResearch:true, kind:'shop',
+  desc:`융합 기술 퀴즈를 맞혀 연 ${sp.name}이에요. 무료로 지을 수 있고, 10초마다 수익이 생겨요.`.replace(`${sp.name}이에요`,`${sp.name}${hasBatchim(sp.name)?'이에요':'예요'}`) }; }
+/* ▼ 선생님: 건물 종류별 최대 개수 (여기 없는 퀴즈 가게는 1곳, 나머지 건물은 제한 없음) */
+const BUILD_LIMIT={ amuse:4, gym:8,
+  conv:8, restaurant:8, icecream:8, clothes:8, fruit:8, bakery:8,
+  variety:5, studycafe:5, academy:5, optician:5, taekwondo:5, boxing:5, soccer:5, kidscafe:5, phone:5, boardgame:5,
+  mart:4, tire:4, carrepair:4, pool:4 };
+function limitOf(type){ if(BUILD_LIMIT[type]!=null) return BUILD_LIMIT[type]; if(FAC[type]&&(FAC[type].unique||FAC[type].kind==='shop')) return 1; return Infinity; }
+const countOf=type=>S.facilities.filter(f=>f.type===type).length;
+const atLimit=type=>countOf(type)>=limitOf(type);
 const shopsUnlocked=()=>Math.min(QUIZ_SHOPS.length,Math.floor((S.quizCorrect||0)/QUIZ_PER_UNLOCK));
 const isQuizLocked=t=>{ const i=QUIZ_SHOPS.indexOf(t); return i>=0&&i>=shopsUnlocked(); };
 const ALL_EXTRA=[...HOUSING_TYPES,...PUBLIC_TYPES,...DECOR_TYPES,...LINE_TYPES,...QUIZ_SHOPS];
-const PUBLIC_INFO={ amuse:['여가 환경','놀거리가 많은 도시','입장권 판매'], cityhall:['행정 서비스','행정 서비스가 좋은 도시','세금'], court:['법과 질서','법과 질서가 잘 지켜지는 도시'], cpark:['쉼터와 자연','쉬어 가기 좋은 도시'], bookstore:['독서 문화','책 읽기 좋은 도시','책 판매'], parking:['주차 환경','주차하기 편한 도시'],
+const PUBLIC_INFO={ kinder:['보육·교육 환경','아이 키우기 좋은 도시'], silver:['노인 복지','어르신이 살기 좋은 도시'], zoo:['여가 환경','가족 나들이하기 좋은 도시','입장권 판매'], golf:['운동·여가 환경','운동하기 좋은 도시','이용료'], amuse:['여가 환경','놀거리가 많은 도시','입장권 판매'], cityhall:['행정 서비스','행정 서비스가 좋은 도시','세금'], court:['법과 질서','법과 질서가 잘 지켜지는 도시'], cpark:['쉼터와 자연','쉬어 가기 좋은 도시'], bookstore:['독서 문화','책 읽기 좋은 도시','책 판매'], parking:['주차 환경','주차하기 편한 도시'],
   gym:['건강 관리 환경','건강하게 지내기 좋은 도시','회원권 판매'], mall:['쇼핑 환경','쇼핑하기 편리한 도시','상점 매출'], cinema:['문화생활 환경','문화생활을 즐기기 좋은 도시','티켓 판매'] };
 function josaRo(w){ const c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+'로'; const j=(c-0xAC00)%28; return w+((j===0||j===8)?'로':'으로'); }
 function publicReason(type){ if(PUBLIC_INFO[type]) return PUBLIC_INFO[type]; return (type==='police'||type==='fire')?['치안과 안전','안전한 도시']:type==='hospital'?['의료 서비스','의료 서비스가 좋은 도시']:['교육 환경','교육 환경이 좋은 도시']; }
@@ -669,6 +758,15 @@ function incomeOf(type){ return Math.round(FAC[type].income*(1+lvInfo().bonus));
 const UP_MULT=[1,1.6,2.5];          // 레벨별 수익 배수
 const UP_COST=[0,.8,1.5];           // 다음 레벨로 올리는 비용 = 건설비 × 이 값
 const UP_NOTE={
+  subway:['',"열차를 1편성 더 운행해요.","무인 자동 운전으로 열차 간격을 줄이고 1편성 더 운행해요."],
+  power:['',"대용량 에너지 저장 장치(ESS)를 설치해 남는 전기를 저장해요.","인공지능 예측으로 발전량과 전기 사용량을 실시간으로 맞춰요."],
+  printhouse:['',"프린터를 늘려 여러 건물을 동시에 출력해요.","로봇 팔 프린터로 곡선 모양 건물도 출력해요."],
+  water:['',"나노 필터를 늘려 더 많은 물을 정수해요.","바닷물도 마실 물로 바꾸는 해수 담수화 설비를 갖춰요."],
+  satellite:['',"위성을 더 쏘아 올려 통신 범위를 넓혀요.","저궤도 위성 여러 대로 지구 어디서나 초고속 인터넷을 연결해요."],
+  food:['',"배양 탱크를 늘려 생산량을 높여요.","3D 푸드 프린터로 맞춤형 영양 식품을 만들어요."],
+  cloth:['',"발열·냉각 기능이 있는 옷을 개발해요.","스마트폰과 연결해 건강을 관리하는 옷을 만들어요."],
+  bionic:['',"촉감을 느끼는 센서를 단 로봇 의수를 개발해요.","생각만으로 움직이는 뇌-기계 연결 기술을 연구해요."],
+  recycle:['',"분류 로봇을 늘려 더 많은 쓰레기를 재활용해요.","재활용 원료로 새 제품을 바로 만드는 공장을 갖춰요."],
   bio:['',"출입 게이트를 넓히고 인식 속도를 높여요.","인식 정확도를 높이고 처리 속도를 최고로 올려요."],
   car:['',"자율주행 차 1대를 더 운행해요.","자율주행 차 1대를 더 운행해 모두 3대가 달려요."],
   robot:['',"지능형 로봇 1대를 더 투입해요.","로봇 1대를 더 투입해 교육·의료·건강·안전 서비스를 넓혀요."],
@@ -697,10 +795,13 @@ function coverLv(f,ax,ay){
   return best;
 }
 function benefits(f){ const d=FAC[f.type]; return f.type!=='center'&&(d.income>0||d.cap>0); }
-function capOf(f){ const c=FAC[f.type].cap||0; if(!c) return 0; const lv=coverLv(f); return Math.floor(c*(1+(lv?HOME_BONUS[lv-1]:0))); }
+function capOf(f){ const c=FAC[f.type].cap||0; if(!c) return 0; const lv=coverLv(f); return Math.floor(c*(1+(lv?HOME_BONUS[lv-1]:0))*(nearMetro(f)?1.25:1)); }   // 역세권 +25%
 function coveredBy(c){ const e=FAC.center, cx=(c.x+e.w/2)*TILE, cy=(c.y+e.h/2)*TILE, R=CENTER_R[facLv(c)-1];
   return S.facilities.filter(o=>o!==c&&benefits(o)&&Math.hypot((o.x+FAC[o.type].w/2)*TILE-cx,(o.y+FAC[o.type].h/2)*TILE-cy)<=R); }
-function baseIncome(f){ const d=FAC[f.type]; return d.tax?Math.max(d.income,Math.floor(population()/10)):d.income; }
+/* 퀴즈 보너스: 정답 1개마다 퀴즈 가게 수익 +2% (최대 +100%) */
+const QUIZ_BONUS_PER=0.02, QUIZ_BONUS_MAX=1;
+function quizBonus(){ return Math.min(QUIZ_BONUS_MAX,(S.quizCorrect||0)*QUIZ_BONUS_PER); }
+function baseIncome(f){ const d=FAC[f.type]; if(d.kind==='shop') return d.income*(1+quizBonus()); return d.tax?Math.min(40,Math.max(d.income,Math.floor(population()/10))):d.income; }   // 시청 세금은 최대 40금
 function incomeAt(f,lv){ const cl=coverLv(f); return Math.round(baseIncome(f)*UP_MULT[lv-1]*(1+lvInfo().bonus)*(1+(cl?CENTER_BONUS[cl-1]:0))); }
 /* 소방서·경찰서 담당 구역 (반경 7칸) */
 const SAFETY_RS=[280,360,440];   // 소방서·경찰서 레벨별 담당 반경: 7칸 → 9칸 → 11칸
@@ -786,7 +887,8 @@ function performUpgrade(f){
   renderInfo(); refreshStats(); saveGame(false);
 }
 function levelForPop(p){ let l=1; for(const L of LEVELS) if(p>=L.pop) l=L.lv; return l; }
-function isLocked(type){ return !!FAC[type].level && (S.maxLevel||1)<FAC[type].level; }
+function isLocked(type){ if(FAC[type].needRedev&&!S.redev) return true; return !!FAC[type].level && (S.maxLevel||1)<FAC[type].level; }
+function lockText(type){ const d=FAC[type]; if(d.needRedev&&!S.redev) return '도시 재개발(200,000금)을 마치면'; return `도시 등급 Lv.${d.level} ${LEVELS[d.level-1].name}이 되면`; }
 function plannedPop(){ return S.facilities.reduce((s,f)=>s+FAC[f.type].residents,0); }
 function housesNeeded(){ return Math.max(0,plannedPop()-housingCap()); }   // 부족한 주거 인원(명)
 const SERVICES = [['교육','#3f86e0'],['의료','#e0584a'],['건강','#23a067'],['안전','#ec7b2b']];
@@ -886,7 +988,7 @@ function economyTick(){
       addFloat(cx,cy,`+${inc}금`,'#d38a00');
       if(f.type==='factory') addFloat(cx,cy+22,'생산 완료','#3d6fd8',true);
       if(f.type==='farm') addFloat(cx,cy+22,'수확 완료','#23885a',true);
-      const PF={health:'건강 체크!',biolab:'신약 개발!',amuse:'입장객 북적!',cityhall:'세금 징수',h2:'충전 완료',cinema:'티켓 매진!',bookstore:'책 판매',gym:'회원 등록!',mall:'세일 대박!'};
+      const PF={subway:'열차 정비 완료',power:'전기 생산!',printhouse:'출력 완료!',water:'정수 완료',satellite:'위성 교신!',food:'신제품 출시!',cloth:'신상 의류!',bionic:'연구 성공!',recycle:'재활용 완료',zoo:'관람객 북적!',golf:'나이스 샷!',health:'건강 체크!',biolab:'신약 개발!',amuse:'입장객 북적!',cityhall:'세금 징수',h2:'충전 완료',cinema:'티켓 매진!',bookstore:'책 판매',gym:'회원 등록!',mall:'세일 대박!'};
       if(PF[f.type]) addFloat(cx,cy+22,PF[f.type],'#7a4fd6',true);
     }
   }
@@ -897,8 +999,8 @@ function addFloat(x,y,text,color,small){ floats.push({x,y,text,color,small:!!sma
 /* ───────── 저장/불러오기 ───────── */
 function serialize(){
   return JSON.stringify({ v:1, studentId:S.studentId||'', cityName:S.cityName, money:S.money, researched:S.researched,
-    facilities:S.facilities.map(f=>({type:f.type,x:f.x,y:f.y,elapsed:Math.floor(f.elapsed),lv:facLv(f)})),
-    roads:Array.from(S.roads).join(''), trees:S.trees.map(t=>[t.x,t.y,t.v]), maxLevel:S.maxLevel||1, riders:S.riders||0, mapW:S.mapW||BASE_COLS, mapH:S.mapH||BASE_ROWS, redev:!!S.redev, modernOn:S.modernOn!==false, spent:Math.floor(S.spent||0), quizCorrect:S.quizCorrect||0, incidentsOn:!!S.incidentsOn, savedAt:Date.now() });
+    facilities:S.facilities.map(f=>({type:f.type,x:f.x,y:f.y,elapsed:Math.floor(f.elapsed),lv:facLv(f),...(f.type==='metro'?{line:f.line||1}:{})})),
+    roads:Array.from(S.roads).join(''), trees:S.trees.map(t=>[t.x,t.y,t.v]), maxLevel:S.maxLevel||1, riders:S.riders||0, mapW:S.mapW||BASE_COLS, mapH:S.mapH||BASE_ROWS, redev:!!S.redev, modernOn:S.modernOn!==false, spent:Math.floor(S.spent||0), quizCorrect:S.quizCorrect||0, metroRiders:S.metroRiders||0, incidentsOn:!!S.incidentsOn, savedAt:Date.now() });
 }
 function saveGame(manual){
   if(!S.started) return false;
@@ -937,7 +1039,7 @@ function sanitize(d){
         if(!moved) continue;
       }
       let e=Number(r.elapsed); if(!isFinite(e)||e<0) e=0; e=Math.min(e,CYCLE_MS-1);
-      const f=makeFac(st,r.type,r.x,r.y,e,null); f.born=0; f.lv=((FAC[r.type].kind==='fusion'||r.type==='fire'||r.type==='police')&&[1,2,3].includes(r.lv))?r.lv:1; st.facilities.push(f);
+      const f=makeFac(st,r.type,r.x,r.y,e,null); f.born=0; if(r.type==='metro') f.line=[1,2,3].includes(r.line)?r.line:1; f.lv=((FAC[r.type].kind==='fusion'||r.type==='fire'||r.type==='police')&&[1,2,3].includes(r.lv))?r.lv:1; st.facilities.push(f);
       if(!FAC[r.type].noResearch&&!st.researched.includes(r.type)) st.researched.push(r.type);
     }
   }
@@ -950,6 +1052,7 @@ function sanitize(d){
     st.facilities.reduce((n,f)=>n+invested(f),0)+(st.mapW>=54?EXPAND_COSTS[0]:0)+(st.mapW>=72?EXPAND_COSTS[1]:0)+(st.redev?200000:0);
   st.incidentsOn=d.incidentsOn===true;
   st.quizCorrect=(Number.isInteger(d.quizCorrect)&&d.quizCorrect>=0)?d.quizCorrect:0;
+  st.metroRiders=(Number.isInteger(d.metroRiders)&&d.metroRiders>=0)?d.metroRiders:0;
   st.trees=st.trees.filter(t=>!st.facilities.some(f=>{const e=FAC[f.type];return t.x>=f.x&&t.x<f.x+e.w&&t.y>=f.y&&t.y<f.y+e.h;}));
   return st;
 }
@@ -973,25 +1076,23 @@ function block(g,x,y,w,h,top,side,r,d){
   r=r==null?6:r; d=d==null?8:d;
   if(!MODERN){ fillRR(g,x+3,y+5,w,h,r,'rgba(30,45,70,.18)'); fillRR(g,x,y,w,h,r,side); fillRR(g,x,y,w,h-d,r,top); return; }
   const rm=Math.min(r,3), th=h-d;
-  fillRR(g,x+9,y+13,w,h,rm,'rgba(10,20,35,.22)'); fillRR(g,x+5,y+8,w,h,rm,'rgba(10,20,35,.22)');
-  fillRR(g,x,y,w,h,rm,hexMix(side,'#222b3a',.7));
-  if(d>=4){ g.fillStyle='rgba(255,232,160,.6)'; for(let i=x+3;i<x+w-4;i+=6) g.fillRect(i,y+th+1.5,3,d-3); }
-  const gr=g.createLinearGradient(x,y,x+w,y+th); gr.addColorStop(0,hexMix(top,'#e4eef8',.6)); gr.addColorStop(.55,hexMix(top,'#8fa6c2',.6)); gr.addColorStop(1,hexMix(top,'#34445e',.68));
-  rr(g,x,y,w,th,rm); g.fillStyle=gr; g.fill();
-  g.save(); rr(g,x,y,w,th,rm); g.clip();
-  g.strokeStyle='rgba(255,255,255,.15)'; g.lineWidth=1; g.beginPath();
-  for(let i=x+8;i<x+w;i+=8){ g.moveTo(i,y); g.lineTo(i,y+th); } for(let j=y+8;j<y+th;j+=8){ g.moveTo(x,j); g.lineTo(x+w,j); } g.stroke();
-  g.fillStyle='rgba(255,255,255,.17)'; g.beginPath(); g.moveTo(x,y+th*.55); g.lineTo(x+w*.42,y); g.lineTo(x+w*.6,y); g.lineTo(x,y+th*.88); g.closePath(); g.fill();
-  g.restore();
-  rr(g,x+.5,y+.5,w-1,th-1,rm); g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=1; g.stroke();
+  fillRR(g,x+4,y+6,w,h,rm,'rgba(28,53,66,.23)');
+  const facade=g.createLinearGradient(x,y+th,x,y+h); facade.addColorStop(0,hexMix(side,'#7195a5',.35)); facade.addColorStop(1,hexMix(side,'#29485c',.55));
+  fillRR(g,x,y,w,h,rm,facade);
+  if(d>=4){ for(let i=x+3;i<x+w-4;i+=7){fillRR(g,i,y+th+1,4,Math.max(1,d-3),1,'#a9d8e7');} }
+  const gr=g.createLinearGradient(x,y,x+w,y+th); gr.addColorStop(0,'#f5fafb'); gr.addColorStop(.25,top); gr.addColorStop(.75,hexMix(top,side,.28)); gr.addColorStop(1,'#e0ebed');
+  fillRR(g,x,y,w,th,rm,'#f5fafb'); fillRR(g,x+1.5,y+1.5,w-3,th-3,Math.max(1,rm-1),gr);
+  g.save(); rr(g,x+1,y+1,w-2,th-2,rm); g.clip();
+  g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=.65; g.beginPath(); for(let i=x+7;i<x+w;i+=9){g.moveTo(i,y+2);g.lineTo(i,y+th-2);}g.stroke();
+  g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.moveTo(x+2,y+2);g.lineTo(x+w*.65,y+2);g.lineTo(x+2,y+th*.8);g.closePath();g.fill();g.restore();
+  fillRR(g,x+1,y+th-2,w-2,2,1,side);
 }
 function lot(g,x,y,w,h){
   if(!MODERN){ rr(g,x+2,y+2,w-4,h-4,9); g.fillStyle='#eef1f6'; g.fill(); g.strokeStyle='#d0d8e4'; g.lineWidth=1.5; g.stroke(); return; }
-  rr(g,x+2,y+2,w-4,h-4,4); g.fillStyle='#c9cfd8'; g.fill();
-  g.save(); rr(g,x+2,y+2,w-4,h-4,4); g.clip(); g.strokeStyle='rgba(255,255,255,.4)'; g.lineWidth=1; g.beginPath();
-  for(let i=x+12;i<x+w;i+=10){ g.moveTo(i,y); g.lineTo(i,y+h); } for(let j=y+12;j<y+h;j+=10){ g.moveTo(x,j); g.lineTo(x+w,j); } g.stroke(); g.restore();
-  rr(g,x+2,y+2,w-4,h-4,4); g.strokeStyle='#8f99a8'; g.lineWidth=1.5; g.stroke();
-  rr(g,x+4.5,y+4.5,w-9,h-9,3); g.strokeStyle='rgba(80,200,220,.45)'; g.lineWidth=1; g.stroke();
+  fillRR(g,x+2,y+2,w-4,h-4,5,'#8fa7a0');fillRR(g,x+3,y+3,w-7,h-7,4,'#e1e8df');
+  fillRR(g,x+5,y+5,w-10,h-10,3,'#c2d8b7');fillRR(g,x+8,y+7,w-16,h-15,3,'#e8eeec');
+  g.save();rr(g,x+8,y+7,w-16,h-15,3);g.clip();g.strokeStyle='#cbd6d4';g.lineWidth=.55;g.beginPath();
+  for(let i=x+10;i<x+w;i+=9){g.moveTo(i,y+7);g.lineTo(i,y+h-8);}for(let j=y+10;j<y+h;j+=9){g.moveTo(x+8,j);g.lineTo(x+w-8,j);}g.stroke();g.restore();
 }
 function bolt(g,cx,cy,s,c){ g.beginPath(); g.moveTo(cx+s*.2,cy-s); g.lineTo(cx-s*.55,cy+s*.15); g.lineTo(cx-s*.05,cy+s*.15); g.lineTo(cx-s*.2,cy+s); g.lineTo(cx+s*.6,cy-s*.2); g.lineTo(cx+s*.1,cy-s*.2); g.closePath(); g.fillStyle=c; g.fill(); }
 function label(g,x,y,text,bg,size){
@@ -1222,6 +1323,17 @@ function drawFountain(g,x,y,w,h,t,f){
   const np=(t%2400)/2400; g.fillStyle=`rgba(122,79,214,${1-np})`; g.font=`bold 13px ${FONT}`; g.textAlign='center'; g.textBaseline='middle';
   g.fillText('♪',x+w-14,y+16-np*12); g.fillText('♫',x+14,y+20-((np+.5)%1)*12);
 }
+function drawSkyApt(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  g.fillStyle='rgba(20,30,50,.25)'; g.beginPath(); g.moveTo(x+w-10,y+8); g.lineTo(x+w+8,y+24); g.lineTo(x+w+8,y+h); g.lineTo(x+w-10,y+h-8); g.closePath(); g.fill();
+  block(g,x+8,y+6,w-16,h-14,'#9fc3ea','#5d7fae',5,14);
+  const tw=w-16, th=h-28;
+  g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=1; for(let i=1;i<4;i++){ g.beginPath(); g.moveTo(x+8+i*tw/4,y+7); g.lineTo(x+8+i*tw/4,y+6+th); g.stroke(); }
+  fillRR(g,x+16,y+12,tw-16,th-12,4,'#c9e3ff'); circle(g,x+w/2,y+6+th/2,7,'#ffffff'); g.fillStyle='#3f6cc0'; g.font=`900 8px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('H',x+w/2,y+6+th/2+.5);
+  const bl=Math.floor(t/600)%2; circle(g,x+12,y+10,1.8,bl?'#ff5252':'#ffcdd2'); circle(g,x+w-12,y+10,1.8,bl?'#ffcdd2':'#ff5252');
+  for(let i=0;i<6;i++){ const on=((f?f.seed:0)+i*5+Math.floor(t/2000))%3!==0; g.fillStyle=on?'#fff6c4':'#7f9cc8'; g.fillRect(x+12+i*9.3,y+h-20,5,3); g.fillRect(x+12+i*9.3,y+h-15,5,3); }
+  label(g,x+w/2,y+h-5,'고층 아파트','#3f6cc0',7.5);
+}
 function drawApt(g,x,y,w,h,t,f){
   lot(g,x,y,w,h);
   block(g,x+5,y+4,w-10,h-10,'#bfe5de','#7fbfb3',6,11);
@@ -1235,12 +1347,12 @@ function drawBoard(g,x,y,w,h,t,f){
   block(g,x+8,y+25,w-16,9,'#8a96a8','#5f6b7d',3,3);
   const msgs=['융합 기술로 만드는 미래 도시','WELCOME TO '+(S&&S.cityName?S.cityName:'MY FUTURE CITY'),'오늘의 주민 '+(S?fmt(population()):0)+'명'];
   const msg=msgs[Math.floor(t/7000)%msgs.length];
-  const px=x+8, py=y+3, pw=w-16, ph=20, flick=.85+Math.sin(t/90)*.08;
-  fillRR(g,px,py,pw,ph,4,`rgba(70,210,255,${.22*flick})`); rr(g,px,py,pw,ph,4); g.strokeStyle=`rgba(90,225,255,${.9*flick})`; g.lineWidth=1.5; g.stroke();
+  const px=x+3, py=y+3, pw=w-6, ph=24, flick=1;
+  fillRR(g,px,py,pw,ph,4,'#102d46'); rr(g,px,py,pw,ph,4); g.strokeStyle=`rgba(90,225,255,${.9*flick})`; g.lineWidth=1.5; g.stroke();
   g.save(); rr(g,px+2,py,pw-4,ph,4); g.clip();
-  g.font=`bold 11px ${FONT}`; g.textBaseline='middle'; g.textAlign='left';
-  const tw=g.measureText(msg).width, off=(t*.03)%(tw+pw);
-  g.fillStyle=`rgba(200,250,255,${flick})`; g.fillText(msg,px+pw-off,py+ph/2+.5);
+  g.font=`900 13px ${FONT}`; g.textBaseline='middle'; g.textAlign='left';
+  const tw=g.measureText(msg).width, off=(t*.016)%(tw+pw);
+  g.fillStyle='#ffffff'; g.fillText(msg,px+pw-off,py+ph/2+.5);
   g.restore();
   g.fillStyle='rgba(90,225,255,.35)'; g.beginPath(); g.moveTo(px+10,y+25); g.lineTo(px+pw-10,y+25); g.lineTo(px+pw,py+ph); g.lineTo(px,py+ph); g.closePath(); g.fill();
 }
@@ -1630,6 +1742,93 @@ function drawBiolab(g,x,y,w,h,t,f){
   label(g,x+w/2,y+h-20,'신약 연구소','#7a4fd6',9);
   for(const tx of [x+20,x+w-20]) circle(g,tx,y+h-20,6,'#6fbf73');
 }
+/* ───────── 새 융합 시설 그림 ───────── */
+function drawPower(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h); const lv=f?facLv(f):1;
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){ const px=x+8+c*20, py=y+10+r*16; fillRR(g,px,py,18,13,2,'#2f5fb8'); g.strokeStyle='rgba(255,255,255,.4)'; g.lineWidth=.8; g.beginPath(); g.moveTo(px+9,py); g.lineTo(px+9,py+13); g.moveTo(px,py+6.5); g.lineTo(px+18,py+6.5); g.stroke(); }
+  for(const [tx,ty,ph] of [[x+w-28,y+22,0],[x+w-18,y+56,1.3]]){ circle(g,tx+2,ty+3,5,'rgba(30,45,70,.2)'); circle(g,tx,ty,4.5,'#eceff1'); g.save(); g.translate(tx,ty); g.rotate(t/300+ph); g.fillStyle='#ffffff'; g.strokeStyle='#b0bec5'; g.lineWidth=.8;
+    for(let k=0;k<3;k++){ g.rotate(Math.PI*2/3); g.beginPath(); g.ellipse(0,-9,2.2,9,0,0,Math.PI*2); g.fill(); g.stroke(); } g.restore(); circle(g,tx,ty,2,'#90a4ae'); }
+  const bx=x+10, by=y+h-38; block(g,bx,by,46,26,'#c8e6c9','#8fbf92',4,6); const ch=(Math.sin(t/900)+1)/2;
+  for(let k=0;k<(lv>=2?2:1);k++){ fillRR(g,bx+6+k*20,by+5,14,10,2,'#263238'); fillRR(g,bx+7.5+k*20,by+6.5,11*(.4+ch*.6),7,1,'#66bb6a'); }
+  if(lv>=3) label(g,x+w-26,y+h-20,'AI','#7a4fd6',8);
+  label(g,x+w/2,y+h-8,'친환경 발전소','#2e7d32',8);
+}
+function drawPrintHouse(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  fillRR(g,x+10,y+10,w-20,h-34,4,'#e8e2d6');
+  const layers=Math.floor((t/600)%10)+1;
+  for(let k=0;k<layers;k++){ rr(g,x+22+k*.6,y+22+k*.6,w-44-k*1.2,h-58-k*1.2,6); g.strokeStyle=`rgba(${150-k*6},${140-k*6},${125-k*6},.9)`; g.lineWidth=2.2; g.stroke(); }
+  g.fillStyle='#78909c'; g.fillRect(x+12,y+12,3,h-38); g.fillRect(x+w-15,y+12,3,h-38);
+  const gy=y+20+((Math.sin(t/900)+1)/2)*(h-64), nx=x+24+((Math.sin(t/320)+1)/2)*(w-48);
+  fillRR(g,x+10,gy-2,w-20,5,1.5,'#ffb300'); fillRR(g,nx-4,gy-4,8,9,2,'#455a64'); circle(g,nx,gy+6,1.8,'#ff7043');
+  label(g,x+w/2,y+h-10,'3D 프린팅 건설','#6d4c41',8);
+  if(f&&facLv(f)>=3){ const a=t/500; g.strokeStyle='#ffca28'; g.lineWidth=3; g.beginPath(); g.moveTo(x+w-18,y+h-26); g.lineTo(x+w-18+Math.cos(a)*10,y+h-34+Math.sin(a)*6); g.stroke(); }
+}
+function drawWaterPlant(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  const tanks=[[x+28,y+28],[x+w-28,y+28],[x+28,y+h-46]];
+  for(const [cx,cy] of tanks){ circle(g,cx+2,cy+3,18,'rgba(30,45,70,.18)'); circle(g,cx,cy,18,'#b0bec5'); circle(g,cx,cy,15,'#4fc3f7');
+    g.save(); g.translate(cx,cy); g.rotate(t/1200); g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1.3; for(let k=0;k<3;k++){ g.rotate(Math.PI*2/3); g.beginPath(); g.arc(0,0,9,0,1.2); g.stroke(); } g.restore(); circle(g,cx,cy,2.5,'#eceff1'); }
+  g.strokeStyle='#90a4ae'; g.lineWidth=3; g.beginPath(); g.moveTo(x+46,y+28); g.lineTo(x+w-46,y+28); g.moveTo(x+28,y+46); g.lineTo(x+28,y+h-64); g.stroke();
+  block(g,x+w-58,y+h-62,46,34,'#e1f5fe','#9ccbe0',5,7);
+  g.strokeStyle='#0277bd'; g.lineWidth=1; for(let i=0;i<5;i++){ g.beginPath(); g.moveTo(x+w-52+i*8,y+h-57); g.lineTo(x+w-52+i*8,y+h-37); g.stroke(); }
+  const dp=(t%1600)/1600; g.fillStyle=`rgba(3,169,244,${1-dp})`; g.beginPath(); g.arc(x+w-35,y+h-30+dp*6,2.5,0,Math.PI*2); g.fill();
+  label(g,x+w/2,y+h-10,'나노 정수 센터','#0277bd',8);
+}
+function drawSatellite(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  const cx=x+w/2-6, cy=y+h/2-10, a=Math.sin(t/2500)*.5;
+  for(let k=0;k<3;k++){ const p=((t/1500)+k/3)%1; g.strokeStyle=`rgba(63,134,224,${(1-p)*.7})`; g.lineWidth=2; g.beginPath(); g.arc(cx,cy,16+p*30,-Math.PI*.85+a,-Math.PI*.15+a); g.stroke(); }
+  circle(g,cx+3,cy+5,24,'rgba(30,45,70,.2)'); circle(g,cx,cy,24,'#eceff1');
+  const gr=g.createRadialGradient(cx-6,cy-6,2,cx,cy,22); gr.addColorStop(0,'#ffffff'); gr.addColorStop(1,'#b0bec5'); g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,21,0,Math.PI*2); g.fill();
+  g.strokeStyle='#90a4ae'; g.lineWidth=1.5; g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a-Math.PI/2)*14,cy+Math.sin(a-Math.PI/2)*14); g.stroke(); circle(g,cx+Math.cos(a-Math.PI/2)*14,cy+Math.sin(a-Math.PI/2)*14,3,'#546e7a');
+  const n=f?facLv(f):1;
+  for(let k=0;k<n;k++){ const o=t/2600+k*2.1, sx=cx+Math.cos(o)*40, sy=cy+Math.sin(o)*22; g.save(); g.translate(sx,sy); g.rotate(o); fillRR(g,-9,-2,6,4,1,'#3f6cc0'); fillRR(g,3,-2,6,4,1,'#3f6cc0'); fillRR(g,-3,-3,6,6,1,'#ffd54f'); g.restore(); }
+  block(g,x+w-40,y+h-40,30,24,'#cfd8dc','#9fb0b8',4,5);
+  label(g,x+w/2,y+h-10,'인공위성 통신','#3f6cc0',8);
+}
+function drawFoodLab(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+6,y+5,w-12,44,'#fbe9e7','#d9b3ab',6,8);
+  const tanks=f&&facLv(f)>=2?4:3;
+  for(let k=0;k<tanks;k++){ const cx=x+20+k*20, cy=y+22; circle(g,cx,cy,8,'#cfd8dc'); circle(g,cx,cy,6,'#f8bbd0'); const b=((t/700)+k*.3)%1; circle(g,cx-2+k%2*3,cy+4-b*8,1.4,`rgba(255,255,255,${1-b})`); }
+  for(let r=0;r<3;r++){ fillRR(g,x+w-28,y+11+r*10,18,3,1,'#8d6e63'); for(let c=0;c<4;c++) circle(g,x+w-25+c*4.5,y+10+r*10,2,'#66bb6a'); }
+  fillRR(g,x+8,y+54,w-16,h-60,5,'#fff3e0');
+  label(g,x+w/2,y+h-12,'미래 식품 연구소','#d84315',8);
+}
+function drawClothLab(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+6,y+5,w-12,44,'#ede7f6','#b9add6',6,8);
+  const cx=x+w/2, cy=y+24;
+  g.fillStyle='#5c6bc0'; g.beginPath(); g.moveTo(cx-6,cy-12); g.lineTo(cx-16,cy-6); g.lineTo(cx-12,cy+1); g.lineTo(cx-9,cy-1); g.lineTo(cx-9,cy+13); g.lineTo(cx+9,cy+13); g.lineTo(cx+9,cy-1); g.lineTo(cx+12,cy+1); g.lineTo(cx+16,cy-6); g.lineTo(cx+6,cy-12); g.quadraticCurveTo(cx,cy-8,cx-6,cy-12); g.closePath(); g.fill();
+  const gl=(Math.sin(t/300)+1)/2; g.strokeStyle=`rgba(100,255,218,${.5+gl*.5})`; g.lineWidth=1.2; g.beginPath(); g.moveTo(cx-6,cy-4); g.lineTo(cx,cy-4); g.lineTo(cx,cy+4); g.lineTo(cx+6,cy+4); g.moveTo(cx-6,cy+8); g.lineTo(cx+4,cy+8); g.stroke(); circle(g,cx+6,cy+4,1.5,'#64ffda'); circle(g,cx-6,cy-4,1.5,'#64ffda');
+  for(const mx of [x+18,x+w-18]){ circle(g,mx,y+28,6,'#ffffff'); circle(g,mx,y+22,3,'#eceff1'); }
+  fillRR(g,x+8,y+54,w-16,h-60,5,'#f3e5f5');
+  label(g,x+w/2,y+h-12,'스마트 의류 연구소','#5e35b1',8);
+}
+function drawBionicLab(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+6,y+5,w-12,44,'#e0f2f1','#9ccbc4',6,8);
+  const cx=x+w/2-14, cy=y+24;
+  fillRR(g,cx-6,cy-2,12,14,3,'#90a4ae');
+  for(let k=0;k<4;k++){ const bend=Math.max(0,Math.sin(t/400+k*.6))*.8; g.save(); g.translate(cx-4.5+k*3,cy-2); g.rotate(-bend*.5); fillRR(g,-1,-9,2.2,9,1,'#b0bec5'); circle(g,0,-9,1.1,'#26a69a'); g.restore(); }
+  g.save(); g.translate(cx+6,cy+3); g.rotate(-.8+Math.sin(t/500)*.2); fillRR(g,-1,-6,2.4,7,1,'#b0bec5'); g.restore();
+  g.strokeStyle='#26a69a'; g.lineWidth=1.4; g.beginPath(); for(let i=0;i<=36;i++){ const ph=(i+t*.04)%18, yy=ph>7&&ph<8?-6:ph>8&&ph<9?5:0; const px=x+w/2+4+i, py=y+24+yy; if(i) g.lineTo(px,py); else g.moveTo(px,py); } g.stroke();
+  fillRR(g,x+8,y+54,w-16,h-60,5,'#e0f2f1');
+  label(g,x+w/2,y+h-12,'인공 신체 연구','#00796b',8);
+}
+function drawRecycle(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+8,y+6,w-16,48,'#dcedc8','#a5c98a',6,9);
+  const cx=x+w/2, cy=y+26; g.save(); g.translate(cx,cy); g.rotate(t/1500); g.strokeStyle='#2e7d32'; g.lineWidth=3;
+  for(let k=0;k<3;k++){ g.rotate(Math.PI*2/3); g.beginPath(); g.arc(0,0,10,0,1.4); g.stroke(); g.fillStyle='#2e7d32'; g.beginPath(); g.moveTo(10*Math.cos(1.4)+3,10*Math.sin(1.4)-2); g.lineTo(10*Math.cos(1.4)-2,10*Math.sin(1.4)+4); g.lineTo(10*Math.cos(1.4)-3,10*Math.sin(1.4)-3); g.fill(); } g.restore();
+  const by=y+62; fillRR(g,x+10,by,w-20,12,4,'#5c6a80'); g.save(); rr(g,x+12,by,w-24,12,3); g.clip();
+  const items=['#42a5f5','#66bb6a','#ffca28','#ef5350'], off=(t*.04)%18;
+  for(let k=-1;k<8;k++){ fillRR(g,x+12+off+k*18,by+3,8,6,2,items[(k+8)%4]); } g.restore();
+  const bins=[['#42a5f5','플'],['#66bb6a','유'],['#ffca28','캔']];
+  bins.forEach(([c,tx],k)=>{ const bx=x+14+k*((w-28)/3); fillRR(g,bx,y+h-30,(w-28)/3-6,16,3,c); g.fillStyle='#fff'; g.font=`900 8px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(tx,bx+((w-28)/3-6)/2,y+h-22); });
+  label(g,x+w/2,y+h-7,'자원 순환 센터','#2e7d32',8);
+}
 /* 병원 (3×3) */
 function drawHospital(g,x,y,w,h,t,f){
   lot(g,x,y,w,h);
@@ -1689,6 +1888,16 @@ function drawShopIcon(g,cx,cy,icon,t,s){
     case 'icecream': g.fillStyle='#e0b070'; g.beginPath(); g.moveTo(-2.6,0); g.lineTo(2.6,0); g.lineTo(0,5); g.closePath(); g.fill(); circle(g,0,-1.4,2.8,'#ff8fb1'); circle(g,-.8,-2.2,.7,'#ffffff'); break;
     case 'cart': L(-5,-3.5,-3.5,-3.5); g.beginPath(); g.moveTo(-3.5,-3.5); g.lineTo(-2.5,1.5); g.lineTo(4,1.5); g.lineTo(5,-2); g.lineTo(-3,-2); g.stroke(); circle(g,-1.5,3.4,1,'#3b3550'); circle(g,3,3.4,1,'#3b3550'); break;
     case 'pencil': g.save(); g.rotate(-.7); fillRR(g,-1.6,-5,3.2,7.5,.6,'#ffca28'); g.fillStyle='#f4c69a'; g.beginPath(); g.moveTo(-1.6,2.5); g.lineTo(1.6,2.5); g.lineTo(0,5.2); g.closePath(); g.fill(); fillRR(g,-1.6,-5.5,3.2,1.6,.5,'#ef9a9a'); g.restore(); break;
+    case 'phone': fillRR(g,-3,-5,6,10,1.5,'#263238'); fillRR(g,-2.2,-3.8,4.4,7,1,'#81d4fa'); circle(g,0,4,.6,'#ffffff'); break;
+    case 'balloon': circle(g,-1.8,-1.5,2.6,'#ff7043'); circle(g,2,-2,2.4,'#42a5f5'); g.beginPath(); g.moveTo(-1.8,1.1); g.lineTo(0,5); g.moveTo(2,.4); g.lineTo(0,5); g.stroke(); break;
+    case 'tire': circle(g,0,0,4.8,'#263238'); circle(g,0,0,2.4,'#b0bec5'); g.save(); g.rotate(t/400); g.strokeStyle='#b0bec5'; g.lineWidth=.8; for(let k=0;k<6;k++){ g.rotate(Math.PI/3); g.beginPath(); g.moveTo(3,0); g.lineTo(4.6,0); g.stroke(); } g.restore(); circle(g,0,0,.9,'#455a64'); break;
+    case 'wrench': g.save(); g.rotate(-.7); fillRR(g,-1,-1.5,2,7,1,'#607d8b'); g.beginPath(); g.arc(0,-3,2.6,0,Math.PI*2); g.fillStyle='#607d8b'; g.fill(); fillRR(g,-.8,-6,1.6,3,.4,'#ffffff'); g.restore(); break;
+    case 'belt': fillRR(g,-5,-1.2,10,2.6,1,'#212121'); g.fillStyle='#212121'; g.beginPath(); g.moveTo(-.8,1); g.lineTo(-2.8,4.8); g.lineTo(-1.2,4.8); g.lineTo(0,1.5); g.lineTo(1.2,4.8); g.lineTo(2.8,4.8); g.lineTo(.8,1); g.fill(); fillRR(g,-1.2,-1.8,2.4,3.6,.6,'#424242'); break;
+    case 'wave': g.strokeStyle='#0277bd'; g.lineWidth=1.4; for(let k=0;k<2;k++){ g.beginPath(); for(let i=-5;i<=5;i++){ const yy=-1.5+k*3.2+Math.sin(i*.9+t/250)*1; if(i===-5) g.moveTo(i,yy); else g.lineTo(i,yy); } g.stroke(); } circle(g,-1,-4.2,1.2,'#ffcc80'); break;
+    case 'glove': g.fillStyle='#e53935'; g.beginPath(); g.ellipse(.5,-.5,3.8,4,0,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(-3,.3,1.6,2,0,0,Math.PI*2); g.fill(); fillRR(g,-2.6,3,6,2.4,.8,'#ffffff'); break;
+    case 'apple': circle(g,-1.2,.6,3,'#e53935'); circle(g,1.2,.6,3,'#e53935'); g.strokeStyle='#5d4037'; g.beginPath(); g.moveTo(0,-1.8); g.lineTo(.6,-4); g.stroke(); g.fillStyle='#7cb342'; g.beginPath(); g.ellipse(2,-3.4,1.6,.8,-.4,0,Math.PI*2); g.fill(); break;
+    case 'bread': g.fillStyle='#d4a05a'; g.beginPath(); g.ellipse(0,.5,5,3.2,0,0,Math.PI*2); g.fill(); g.strokeStyle='#8d5a2b'; g.lineWidth=.9; for(let k=-1;k<=1;k++){ g.beginPath(); g.moveTo(k*2-1,-1.5); g.lineTo(k*2+1,1.5); g.stroke(); } break;
+    case 'ball': circle(g,0,0,4.6,'#ffffff'); g.beginPath(); g.arc(0,0,4.6,0,Math.PI*2); g.stroke(); g.save(); g.rotate(t/600); g.fillStyle='#263238'; g.beginPath(); for(let k=0;k<5;k++){ const a=k/5*Math.PI*2-Math.PI/2; g.lineTo(Math.cos(a)*1.8,Math.sin(a)*1.8); } g.closePath(); g.fill(); g.restore(); break;
     case '24': g.font=`900 7px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillStyle=(Math.floor(t/700)%2)?'#00897b':'#26c6a8'; g.fillText('24',0,.5); break;
   }
   g.restore();
@@ -1705,7 +1914,14 @@ function drawShop(g,x,y,w,h,t,f,type){
   for(let i=0;i<n;i++){ g.fillStyle=i%2?'#ffffff':sp.aw; g.fillRect(x+5+i*sw,ay,sw,7); g.beginPath(); g.arc(x+5+i*sw+sw/2,ay+7,sw/2,0,Math.PI); g.fill(); }
   // 가게 앞: 진열창 · 문 · 손님
   const fy=ay+13, fh=Math.max(10,h-(fy-y)-22);
-  if(type==='mart'){ for(let k=0;k<4;k++){ const px=x+12+k*((w-24)/4), py=fy+fh-10; fillRR(g,px,py,14,9,2,'#b0bec5'); g.strokeStyle='#78909c'; g.lineWidth=1; g.strokeRect(px+2,py+2,10,4); circle(g,px+3,py+11,1.6,'#455a64'); circle(g,px+11,py+11,1.6,'#455a64'); } }
+  if(type==='pool'){ fillRR(g,x+10,fy,w-20,fh,5,'#4fc3f7'); g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1; g.beginPath(); for(let k=1;k<4;k++){ g.moveTo(x+10,fy+k*fh/4); g.lineTo(x+w-10,fy+k*fh/4); } g.stroke();
+    for(let k=0;k<3;k++){ const q=((t/(2600+k*500))+k*.3)%1, sx=x+14+Math.abs(q*2-1)*(w-28); circle(g,sx,fy+(k+.5)*fh/4,2.4,'#ffcc80'); circle(g,sx+(q<.5?-3:3),fy+(k+.5)*fh/4,1.4,'rgba(255,255,255,.8)'); } }
+  else if(type==='soccer'){ fillRR(g,x+10,fy,w-20,fh,4,'#66bb6a'); g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=1; g.strokeRect(x+12,fy+2,w-24,fh-4); g.beginPath(); g.moveTo(cx,fy+2); g.lineTo(cx,fy+fh-2); g.stroke(); ring(g,cx,fy+fh/2,Math.min(6,fh/3),'rgba(255,255,255,.85)',1);
+    const q=(Math.sin(t/700)+1)/2, bx=x+18+q*(w-36); circle(g,bx,fy+fh/2,2.2,'#ffffff'); circle(g,bx-6,fy+fh/2-3,2.6,'#1e88e5'); circle(g,x+w-18-q*(w-36)*.6,fy+fh/2+3,2.6,'#e53935'); }
+  else if(type==='carrepair'||type==='tire'){ fillRR(g,x+10,fy,w-20,fh,3,'#90a4ae'); g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=1; g.beginPath(); for(let k=1;k<4;k++){ g.moveTo(x+10,fy+k*fh/4); g.lineTo(x+w-10,fy+k*fh/4); } g.stroke();
+    if(type==='tire') for(let k=0;k<3;k++){ circle(g,x+18+k*12,fy+fh/2,4,'#263238'); circle(g,x+18+k*12,fy+fh/2,1.8,'#b0bec5'); }
+    else { fillRR(g,cx-12,fy+fh/2-5,24,10,3,'#ef5350'); fillRR(g,cx+2,fy+fh/2-4,6,8,1.5,'#cfe6fb'); const sp=Math.floor(t/150)%3; circle(g,cx-16,fy+fh/2-4+sp,1.2,'#ffd54f'); } }
+  else if(type==='mart'){ for(let k=0;k<4;k++){ const px=x+12+k*((w-24)/4), py=fy+fh-10; fillRR(g,px,py,14,9,2,'#b0bec5'); g.strokeStyle='#78909c'; g.lineWidth=1; g.strokeRect(px+2,py+2,10,4); circle(g,px+3,py+11,1.6,'#455a64'); circle(g,px+11,py+11,1.6,'#455a64'); } }
   else {
     fillRR(g,x+10,fy,(w-20)*.36,fh,3,'#cfe8fb'); fillRR(g,x+w-10-(w-20)*.36,fy,(w-20)*.36,fh,3,'#cfe8fb');
     const dots=[sp.aw,'#ffd166','#81c995','#78a9ff']; for(let k=0;k<3;k++){ circle(g,x+14+k*6,fy+fh-5,2.2,dots[k]); circle(g,x+w-26+k*6,fy+fh-5,2.2,dots[k+1]); }
@@ -1715,13 +1931,69 @@ function drawShop(g,x,y,w,h,t,f,type){
     circle(g,px+1,py+1.5,3.2,'rgba(30,45,70,.18)'); circle(g,px,py,3,['#6fa8ef','#ef8a7c'][k]); circle(g,px,py,1.8,'#3b2f2a'); }
   label(g,cx,y+h-7,sp.sign,sp.aw,w>=120?11:9.5);
 }
-const DRAW={health:drawHealth,biolab:drawBiolab,amuse:drawAmuse,cityhall:drawCityHall,court:drawCourt,stop:drawStop,h2:drawH2,cpark:drawCityPark,bookstore:drawBookstore,parking:drawParking,gym:drawGym,mall:drawMall,police:drawPolice,fire:drawFire,bio:drawBio,farm:drawFarm,school:drawSchool,elem:drawElem,middle:drawMiddle,univ:drawUniv,hospital:drawHospital,cinema:drawCinema,car:drawCarHub,robot:drawRobot,center:drawCenter,factory:drawFactory,uam:drawUAM,house:drawHouse,
+/* 유치원 (2×2) */
+function drawKinder(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+6,y+5,w-12,32,'#fff3c4','#e6cf86',8,7);
+  const rb=['#ef5350','#ffa726','#ffee58','#66bb6a','#42a5f5','#7e57c2'];
+  for(let k=0;k<6;k++){ g.strokeStyle=rb[k]; g.lineWidth=2.4; g.beginPath(); g.arc(x+w/2-6,y+27,18-k*2.6,Math.PI*1.08,Math.PI*1.92); g.stroke(); }
+  label(g,x+w/2-6,y+31,'유치원','#ff7043',8);
+  flagPoleTaegeuk(g,x+w-15,y+7,y+30,t,.7);
+  fillRR(g,x+7,y+42,w-14,32,6,'#f6e3b8');
+  circle(g,x+20,y+58,7,'#e8c98a'); circle(g,x+18,y+56,2,'#ef5350'); circle(g,x+23,y+60,1.6,'#42a5f5');
+  g.save(); g.translate(x+w-22,y+56); g.rotate(-.5); fillRR(g,-3,-9,6,18,3,'#ab47bc'); g.restore();
+  for(let k=0;k<3;k++){ const a=t/(900+k*230)+k*2, px=x+w/2+Math.cos(a)*14, py=y+58+Math.sin(a)*7; circle(g,px,py,2.6,['#ff8a80','#82b1ff','#ffd180'][k]); circle(g,px,py,1.5,'#3b2f2a'); }
+}
+/* 실버타운 (3×3) */
+function drawSilver(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  block(g,x+8,y+6,w-16,52,'#e8dcc8','#c2ad8c',8,10);
+  g.fillStyle='#fff8e1'; for(let r=0;r<2;r++) for(let i=0;i<7;i++) g.fillRect(x+16+i*13,y+14+r*14,7,7);
+  label(g,x+w/2,y+46,'실버타운','#8d6e63',9);
+  fillRR(g,x+10,y+64,w-20,h-72,10,'#cdeab3');
+  g.strokeStyle='#efe2c2'; g.lineWidth=6; g.beginPath(); g.ellipse(x+w/2,y+88,40,16,0,0,Math.PI*2); g.stroke();
+  for(const [bx,by] of [[x+22,y+74],[x+w-30,y+74]]) fillRR(g,bx,by,10,4,1,'#a1887f');
+  for(const [fx,fy,c] of [[x+w/2,y+88,'#f48fb1'],[x+w/2-8,y+86,'#fff176'],[x+w/2+8,y+90,'#ce93d8']]) circle(g,fx,fy,2.4,c);
+  for(let k=0;k<2;k++){ const a=t/(5200+k*900)+k*3, px=x+w/2+Math.cos(a)*40, py=y+88+Math.sin(a)*16;
+    circle(g,px+1,py+1.5,3.3,'rgba(30,45,70,.18)'); circle(g,px,py,3.1,['#90a4ae','#bcaaa4'][k]); circle(g,px,py,1.9,'#eeeeee');
+    g.strokeStyle='#6d4c41'; g.lineWidth=1.2; g.beginPath(); g.moveTo(px+3.5,py-2); g.lineTo(px+3.5,py+4); g.stroke(); }
+}
+/* 동물원 (4×4) */
+function drawZoo(g,x,y,w,h,t,f){
+  rr(g,x+2,y+2,w-4,h-4,12); g.fillStyle='#d7efc0'; g.fill(); g.strokeStyle='#a9d58a'; g.lineWidth=1.5; g.stroke();
+  g.strokeStyle='#f3e3bd'; g.lineWidth=9; g.lineCap='round'; g.beginPath(); g.moveTo(x+w/2,y+h-8); g.lineTo(x+w/2,y+20); g.moveTo(x+14,y+h/2); g.lineTo(x+w-14,y+h/2); g.stroke();
+  const pen=(px,py,pw,ph,col)=>{ fillRR(g,px,py,pw,ph,6,col); g.strokeStyle='#8d6e63'; g.lineWidth=1.5; g.setLineDash([3,2]); rr(g,px,py,pw,ph,6); g.stroke(); g.setLineDash([]); };
+  // 코끼리
+  pen(x+8,y+8,62,62,'#e6d3a8'); { const ex=x+39+Math.sin(t/2200)*10, ey=y+39; circle(g,ex,ey,9,'#90a4ae'); circle(g,ex-8,ey-2,5,'#a7b6bf'); circle(g,ex+8,ey-2,5,'#a7b6bf'); g.strokeStyle='#78909c'; g.lineWidth=3; g.beginPath(); g.moveTo(ex,ey+6); g.quadraticCurveTo(ex+2,ey+12,ex-1,ey+14); g.stroke(); }
+  // 기린
+  pen(x+w-70,y+8,62,62,'#f4e0a6'); { const gx=x+w-39, gy=y+44+Math.sin(t/1800)*4; g.fillStyle='#f5c046'; g.beginPath(); g.ellipse(gx,gy,8,5.5,0,0,Math.PI*2); g.fill(); fillRR(g,gx-1.8,gy-18,3.6,16,1.5,'#f5c046'); circle(g,gx,gy-19,3.4,'#f5c046'); for(const [a,b] of [[-3,-1],[3,1],[0,2],[-1,-12],[1,-7]]) circle(g,gx+a,gy+b,1.2,'#a86b1f'); }
+  // 펭귄 연못
+  pen(x+8,y+h-70,62,62,'#d8eef8'); fillRR(g,x+16,y+h-62,46,32,12,'#81d4fa'); for(let k=0;k<3;k++){ const px=x+22+k*12+Math.sin(t/500+k)*2, py=y+h-22; g.fillStyle='#263238'; g.beginPath(); g.ellipse(px,py,3,4.2,0,0,Math.PI*2); g.fill(); circle(g,px,py+.5,2,'#ffffff'); circle(g,px,py-3.5,1,'#ffb300'); }
+  // 입구
+  fillRR(g,x+w-70,y+h-70,62,62,8,'#eef1f6'); block(g,x+w-62,y+h-60,46,26,'#a5d6a7','#6fae73',5,6); label(g,x+w-39,y+h-22,'동물원','#2e7d32',10);
+  for(let k=0;k<4;k++){ const q=((t/(6000+k*800))+k*.25)%1, px=x+w/2+(k%2?-3:3), py=y+20+q*(h-30); circle(g,px,py,3,['#6fa8ef','#ef8a7c','#7ccf9a','#ffb74d'][k]); circle(g,px,py,1.7,'#3b2f2a'); }
+}
+/* 골프장 (4×4) */
+function drawGolf(g,x,y,w,h,t,f){
+  rr(g,x+2,y+2,w-4,h-4,14); g.fillStyle='#9ccc65'; g.fill();
+  g.fillStyle='#aed581'; g.beginPath(); g.moveTo(x+20,y+h-24); g.quadraticCurveTo(x+40,y+40,x+w-40,y+30); g.quadraticCurveTo(x+w-20,y+40,x+w-34,y+60); g.quadraticCurveTo(x+60,y+80,x+40,y+h-18); g.closePath(); g.fill();
+  for(let k=0;k<6;k++){ g.fillStyle=k%2?'rgba(255,255,255,.08)':'rgba(0,0,0,.04)'; g.fillRect(x+4,y+4+k*25,w-8,12); }
+  circle(g,x+w-42,y+40,16,'#c5e1a5'); { const hx=x+w-42, hy=y+40; circle(g,hx,hy,2,'#263238'); g.strokeStyle='#ffffff'; g.lineWidth=1.5; g.beginPath(); g.moveTo(hx,hy); g.lineTo(hx,hy-18); g.stroke(); const wv=Math.sin(t/200)*1.5; g.fillStyle='#e53935'; g.beginPath(); g.moveTo(hx,hy-18); g.lineTo(hx+9,hy-15+wv); g.lineTo(hx,hy-12); g.fill(); }
+  g.fillStyle='#f3e2b0'; g.beginPath(); g.ellipse(x+w-70,y+66,13,7,.4,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(x+50,y+60,10,6,-.3,0,Math.PI*2); g.fill();
+  fillRR(g,x+w-58,y+h-52,40,26,13,'#4fc3f7'); fillRR(g,x+w-54,y+h-48,32,18,9,'#81d4fa');
+  block(g,x+10,y+h-46,46,34,'#ffffff','#cfd8dc',5,7); label(g,x+33,y+h-20,'골프장','#2e7d32',9);
+  const a=t/5000, cxp=x+w/2+Math.cos(a)*34, cyp=y+h/2+Math.sin(a)*22; g.save(); g.translate(cxp,cyp); g.rotate(a+Math.PI/2); fillRR(g,-6,-4,12,8,2,'#ffffff'); fillRR(g,-6,-4,5,8,1.5,'#90caf9'); g.restore();
+  const bp=(t%2400)/2400; if(bp<.6){ const bx=x+60+bp/.6*(w-102), by=y+h-30-Math.sin(bp/.6*Math.PI)*40-bp/.6*(h-100); circle(g,bx,by,1.8,'#ffffff'); }
+}
+const DRAW={metro:drawMetroEntrance,subway:drawDepot,skyapt:drawSkyApt,power:drawPower,printhouse:drawPrintHouse,water:drawWaterPlant,satellite:drawSatellite,food:drawFoodLab,cloth:drawClothLab,bionic:drawBionicLab,recycle:drawRecycle,kinder:drawKinder,silver:drawSilver,zoo:drawZoo,golf:drawGolf,health:drawHealth,biolab:drawBiolab,amuse:drawAmuse,cityhall:drawCityHall,court:drawCourt,stop:drawStop,h2:drawH2,cpark:drawCityPark,bookstore:drawBookstore,parking:drawParking,gym:drawGym,mall:drawMall,police:drawPolice,fire:drawFire,bio:drawBio,farm:drawFarm,school:drawSchool,elem:drawElem,middle:drawMiddle,univ:drawUniv,hospital:drawHospital,cinema:drawCinema,car:drawCarHub,robot:drawRobot,center:drawCenter,factory:drawFactory,uam:drawUAM,house:drawHouse,
   apt:drawApt,flower:drawFlower,fountain:drawFountain,board:drawBoard,tower:drawTower};
 for(const k of QUIZ_SHOPS) DRAW[k]=(g,x,y,w,h,t,f)=>drawShop(g,x,y,w,h,t,f,k);
 
 /* Premium architectural rendering: visual layer only. */
 const premiumDesign={
- bio:[ 'BIO', '#cf648d', 'scan'], car:['AUTO','#42a7d1','solar'], robot:['ROBOT','#8b83d5','robot'], center:['SMART','#23a99f','dome'], factory:['FACTORY','#d9a24c','factory'], farm:['FARM','#59b780','farm'], h2:['H₂','#28b6ac','energy'], health:['HEALTH','#db7795','cross'], biolab:['BIO LAB','#806fd1','dome'], uam:['UAM','#448cc7','helipad'], house:['','#75bca1','solar'], apt:['','#5488ba','tower'], elem:['초등학교','#e6aa53','school'], middle:['중학교','#58a8bc','school'], school:['고등학교','#627ec5','school'], univ:['대학교','#817bc4','school'], bookstore:['BOOK','#bb8a65','book'], parking:['P','#879bad','parking'], gym:['GYM','#55a7a1','sport'], mall:['MALL','#b28cc9','mall'], cityhall:['시청','#668ca8','civic'], court:['법원','#9c9b8c','civic'], police:['POLICE','#487fc7','shield'], fire:['119','#e66d60','cross'], hospital:['병원','#e45f68','cross'], cinema:['CINEMA','#9b75c5','cinema'], tower:['','#51b8d2','tower'], stop:['BUS','#38a99c','solar']};
+ power:["GREEN ENERGY","#369d78","power"],water:["NANO WATER","#368fc4","water"],skyapt:["SKY RESIDENCE","#527ebc","skyapt"],fountain:["","#45b6ce","fountain"],kinder:["유치원","#e8a64c","kinder"],silver:["실버타운","#a58b69","silver"],
+ printhouse:['PRINT 3D','#d9a04b','print'], satellite:['SAT LINK','#587ac9','sat'], food:['BIO FOOD','#d77e79','food'], cloth:['SMART TEX','#a17acb','cloth'], bionic:['BIONICS','#38aaa9','bionic'], recycle:['RECYCLE','#79aa53','recycle'], 
+ bio:[ 'BIO', '#cf648d', 'scan'], car:['AUTO','#42a7d1','solar'], robot:['ROBOT','#8b83d5','robot'], center:['SMART','#23a99f','dome'], factory:['FACTORY','#d9a24c','factory'], farm:['FARM','#59b780','farm'], h2:['H₂','#28b6ac','energy'], health:['HEALTH','#db7795','cross'], biolab:['BIO LAB','#806fd1','dome'], uam:['UAM','#448cc7','helipad'], house:['','#75bca1','solar'], apt:['','#5488ba','tower'], elem:['초등학교','#e6aa53','school'], middle:['중학교','#58a8bc','school'], school:['고등학교','#627ec5','school'], univ:['대학교','#817bc4','school'], bookstore:['BOOK','#bb8a65','book'], parking:['P','#879bad','parking'], gym:['GYM','#55a7a1','sport'], mall:['MALL','#b28cc9','mall'], cityhall:['시청','#668ca8','civic'], court:['법원','#9c9b8c','civic'], police:['POLICE','#487fc7','shield'], fire:['119','#e66d60','cross'], hospital:['병원','#e45f68','cross'], cinema:['CINEMA','#9b75c5','cinema'], tower:['','#51b8d2','tower'], stop:['버스','#38a99c','solar']};
 function premiumBuilding(g,x,y,w,h,t,f,key){
  const [name,a,kind]=premiumDesign[key];
  g.save(); g.translate(x,y); g.scale(w/100,h/100); g.beginPath();g.rect(0,0,100,100);g.clip();
@@ -1744,9 +2016,57 @@ function premiumBuilding(g,x,y,w,h,t,f,key){
  }
  function solar(X,Y,W,H){rect(X,Y,W,H,'#eef7fa',1);rect(X+1,Y+1,W-2,H-2,'#234c79',1);for(let i=1;i<4;i++)rect(X+i*W/4,Y+1,.7,H-2,'#8bc9eb');rect(X+1,Y+H/2,W-2,.7,'#8bc9eb');}
  function disk(X,Y,R){circle(g,X+3,Y+4,R,'#8ca7a8');circle(g,X,Y,R,'#f2f8fa');circle(g,X,Y,R-3,glass);ring(g,X,Y,R-6,'#c4f9fa',1.5);circle(g,X,Y,R*.28,a);}
- if(kind==='farm'){for(let i=0;i<3;i++){let X=13+i*25;mass(X,15,22,54,8);rect(X+3,20,16,43,'#8bcf9b',2);for(let j=0;j<5;j++){rect(X+5,23+j*8,12,4,'#398e65',2);rect(X+5,23+j*8,12,1,'#b9e3a3');}rect(X+10,17,1,49,'#e1f7f2');}solar(32,78,35,8);}
+ if(kind==='power'){
+ mass(10,12,48,25,10,'#369d78');solar(15,16,38,16);
+ for(let r=0;r<2;r++)for(let c=0;c<3;c++)solar(10+c*16,51+r*15,14,12);
+ for(const [X,Y,R] of [[76,24,17],[76,65,15]]){rect(X-3,Y,6,17,'#9eb7be',2);circle(g,X+3,Y+4,R,'rgba(30,50,60,.14)');g.save();g.translate(X,Y);g.rotate(t/550+Y);for(let k=0;k<3;k++){g.rotate(Math.PI*2/3);poly([[0,0],[-3,-R*.7],[0,-R],[4,-R*.65]],'#f8ffff');}g.restore();circle(g,X,Y,3,'#477b83');}
+ rect(13,43,41,5,'#244d55',2);rect(15,44,37*(.6+.35*Math.sin(t/900)),3,'#9ce68c',1);
+ }else if(kind==='water'){
+ mass(49,48,38,28,10,'#368fc4');solar(54,53,28,15);
+ rect(27,27,46,5,'#7897a9',2);rect(24,28,5,42,'#7897a9',2);rect(27,65,29,5,'#7897a9',2);
+ for(const [X,Y,R] of [[25,27,17],[72,27,17],[25,67,17]]){circle(g,X+3,Y+5,R,'#52778b');circle(g,X,Y,R,'#f4fbff');circle(g,X,Y,R-3,grad(X-R,Y-R,X+R,Y+R,['#b9faff','#2a9bce','#175d99']));ring(g,X,Y,R-5,'#d7f9ff',1);g.save();g.translate(X,Y);g.rotate(t/950);for(let k=0;k<3;k++){g.rotate(Math.PI*2/3);rect(0,-1,R-5,2,'#e5faff',1);}g.restore();circle(g,X,Y,3,'#e8f5fa');}
+ for(let i=0;i<3;i++)circle(g,54+i*10,81,2,(Math.floor(t/400)+i)%3?'#8be5ee':'#fff');
+ }else if(kind==='skyapt'){
+ mass(11,39,78,37,11,'#91b8d8');mass(15,12,32,46,22,'#547db4');mass(51,7,34,51,25,'#79b8d3');
+ for(const [X,Y,W,H] of [[15,12,32,46],[51,7,34,51]]){for(let r=0;r<5;r++)for(let c=0;c<3;c++)rect(X+4+c*(W-7)/3,Y+5+r*(H-9)/5,5,5,(r+c+Math.floor(t/1800))%4?'#d8f6ff':'#ffe7a3',1);}
+ rect(43,34,12,9,'#c3eaf5',2);solar(19,15,23,9);circle(g,68,17,9,'#315a7d');g.fillStyle='#fff';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('H',68,21);rect(20,80,60,5,'#73aa79',2);
+ }else if(kind==='fountain'){
+ for(const [R,C] of [[39,'#829ba9'],[36,'#f3f9fa'],[32,'#385c83'],[29,'#237fae'],[25,'#79d9ee']])circle(g,50,48,R,C);
+ for(let k=0;k<12;k++){let a=k*Math.PI/6;circle(g,50+Math.cos(a)*34,48+Math.sin(a)*34,2,['#e8a9ff','#9ff8ff','#ffe49a'][k%3]);let b=(Math.sin(t/280+k)+1)/2;for(let j=0;j<6;j++){let q=j/5;circle(g,50+Math.cos(a)*q*24,48+Math.sin(a)*q*24-Math.sin(q*Math.PI)*12*b,1.5,['#fff','#d2faff','#d9baff'][k%3]);}}
+ for(let k=0;k<3;k++){let q=(t/1300+k/3)%1;ring(g,50,48,5+q*22,`rgba(255,255,255,${1-q})`,1.3);}circle(g,50,48,7,'#e8faff');circle(g,50,40-Math.sin(t/250)*5,4,'#fff');
+ g.font='bold 12px sans-serif';g.fillStyle='#704ca9';g.fillText('♫',12,77);g.fillText('♪',83,24);
+ }else if(kind==='kinder'){
+ mass(10,12,38,29,9,'#efad4e');mass(51,12,39,29,9,'#79c8c4');
+ for(let k=0;k<5;k++){g.strokeStyle=['#f07172','#f5b94e','#f6e17a','#79c78c','#6ba7e6'][k];g.lineWidth=2.4;g.beginPath();g.arc(30,33,15-k*2.5,Math.PI,Math.PI*2);g.stroke();}
+ rect(12,55,76,28,'#e7cda9',6);rect(17,58,27,22,'#9dd1c1',5);circle(g,30,69,8,'#f4d176');rect(54,59,9,12,'#c16ab5',2);poly([[58,65],[64,65],[80,79],[72,79]],'#ed8d65');for(let k=0;k<3;k++){let a=t/1000+k*2;circle(g,40+Math.cos(a)*12,70+Math.sin(a)*8,2.7,['#e47b85','#527fbc','#e8b14e'][k]);}
+ }else if(kind==='silver'){
+ mass(10,12,25,48,12,'#c8a889');mass(65,12,25,48,12,'#c8a889');mass(35,10,30,22,10,'#8db9b0');
+ rect(38,43,24,39,'#8fc68c',5);g.strokeStyle='#f8e8ca';g.lineWidth=5;g.beginPath();g.ellipse(50,62,12,17,0,0,Math.PI*2);g.stroke();circle(g,50,62,7,'#e8f3ed');circle(g,50,62,5,'#68b8cf');for(let k=0;k<2;k++){let a=t/3500+k*Math.PI;circle(g,50+Math.cos(a)*12,62+Math.sin(a)*17,2.4,'#8b756a');}rect(14,77,17,5,'#a77e59',2);rect(69,77,17,5,'#a77e59',2);solar(14,16,17,13);solar(69,16,17,13);
+ }else if(kind==='print'){
+ mass(12,12,76,22,10);solar(19,17,36,12);rect(62,17,18,12,'#f9d88b',2);
+ rect(14,47,72,34,'#42566a',3);rect(19,50,62,27,'#b9c6cc',2);
+ for(let i=0;i<5;i++){rr(g,31+i*.8,54+i*.7,38-i*1.6,19-i*1.4,3);g.strokeStyle=['#f9e6bc','#d6b07a'][i%2];g.lineWidth=2;g.stroke();}
+ for(const X of [17,79]){rect(X,40,5,41,'#536a7b',1);rect(X,40,2,41,'#f5f9fa');}
+ let Y=48+Math.sin(t/700)*9,N=50+Math.sin(t/380)*21;rect(17,Y,67,5,'#efb64f',1);rect(N-4,Y-2,8,10,'#263e51',2);circle(g,N,Y+9,2,'#ffdd83');
+ }else if(kind==='sat'){
+ mass(12,48,76,25,11);solar(18,54,22,14);solar(60,54,22,14);
+ for(const [X,Y,R] of [[37,31,22],[73,24,13]]){circle(g,X+3,Y+5,R,'#536d83');circle(g,X,Y,R,'#edf6fa');circle(g,X,Y,R-3,grad(X-R,Y-R,X+R,Y+R,['#ffffff','#a6c9e2','#4e7299']));ring(g,X,Y,R-6,'#dff5ff',1);let q=Math.sin(t/1600)*.5;poly([[X-2,Y+3],[X+2,Y+3],[X+Math.sin(q)*R*.65+2,Y-R*.65],[X+Math.sin(q)*R*.65-2,Y-R*.65]],'#344d67');circle(g,X+Math.sin(q)*R*.65,Y-R*.65,3,'#f4c76a');}
+ for(let i=0;i<3;i++){let p=(t/1600+i/3)%1;g.strokeStyle=`rgba(75,160,220,${1-p})`;g.lineWidth=1.3;g.beginPath();g.arc(37,31,9+p*22,-2.6,-.55);g.stroke();}
+ }else if(kind==='food'){
+ mass(12,12,76,25,10);solar(20,17,24,14);solar(55,17,24,14);
+ for(let i=0;i<3;i++){let X=25+i*25;rect(X-9,48,18,30,grad(X-9,48,X+9,48,['#637e8b','#f5fcff','#8da6b0']),6);rect(X-6,54,12,18,grad(X-6,54,X+6,72,['#fce3e4','#d77993']),4);circle(g,X,49,8,'#eaf5f7');ring(g,X,49,5,'#9cb8c4',1);for(let j=0;j<3;j++){let p=(t/850+j/3)%1;circle(g,X-3+j*3,70-p*14,1.2,'#fff');}}
+ rect(24,79,52,3,'#a8b8c2',1);
+ }else if(kind==='cloth'){
+ mass(12,12,76,31,12);rect(20,18,60,20,'#473b75',3);for(let i=0;i<5;i++){rect(23+i*11,21,8,14,['#b99be8','#78cbd0','#e5a4c9','#9aade9','#e9d4a1'][i],2);}
+ rect(14,59,72,22,'#334b64',4);for(let i=0;i<3;i++){let X=27+i*23;rect(X-8,62,16,15,['#a58bd2','#70b9c9','#db92b6'][i],3);circle(g,X-6,69,6,'#e9e7f3');circle(g,X-6,69,2,'#655b86');}rect(18,56,64,2,'#d4b7ff');circle(g,82,56,2,Math.sin(t/300)>0?'#76f9dc':'#437e89');
+ }else if(kind==='bionic'){
+ mass(12,12,76,26,10);disk(50,26,15);rect(14,53,72,29,'#304e60',4);
+ for(const X of [30,68]){circle(g,X,75,8,'#7799a7');circle(g,X,75,5,'#dcecf0');let A=X+Math.sin(t/600+X)*7;g.strokeStyle='#e4f2f5';g.lineWidth=6;g.beginPath();g.moveTo(X,74);g.lineTo(A,62);g.lineTo(X+8,56);g.stroke();circle(g,A,62,4,'#31b6ae');circle(g,X+8,56,3,'#b9f9eb');}rect(45,55,10,23,'#163b49',2);for(let i=0;i<4;i++)rect(47,58+i*5,6,1,'#72e3d6');
+ }else if(kind==='recycle'){
+ mass(12,12,76,26,10);solar(18,17,26,15);solar(56,17,26,15);rect(12,50,76,15,'#354e5c',3);for(let i=0;i<9;i++)rect(15+i*8,51,1,13,'#8298a1');for(let i=0;i<5;i++){let X=16+(i*14+t*.025)%66;rect(X,55,6,6,['#76c7df','#e8bc65','#8fce8a'][i%3],1);}for(let i=0;i<3;i++){let X=17+i*24;rect(X,69,19,13,'#5a7782',2);rect(X+2,70,15,8,['#52a6cc','#65b77c','#d9ac49'][i],2);rect(X+3,79,13,1,'#e7f5f5');}
+ }else if(kind==='farm'){for(let i=0;i<3;i++){let X=13+i*25;mass(X,15,22,54,8);rect(X+3,20,16,43,'#8bcf9b',2);for(let j=0;j<5;j++){rect(X+5,23+j*8,12,4,'#398e65',2);rect(X+5,23+j*8,12,1,'#b9e3a3');}rect(X+10,17,1,49,'#e1f7f2');}solar(32,78,35,8);}
  else if(kind==='helipad'){mass(12,12,76,65,10);circle(g,50,44,29,'#294b60');ring(g,50,44,25,'#f1c76a',2);ring(g,50,44,20,'#e2f7ff',1);rect(42,31,4,26,'#fff');rect(54,31,4,26,'#fff');rect(42,42,16,4,'#fff');}
- else if(kind==='dome'){mass(13,28,74,47,10);disk(50,40,30);for(let i=0;i<8;i++){let q=i*Math.PI/4;g.beginPath();g.moveTo(50+Math.cos(q)*8,40+Math.sin(q)*8);g.lineTo(50+Math.cos(q)*26,40+Math.sin(q)*26);g.strokeStyle='#e1f9ff';g.lineWidth=.8;g.stroke();}solar(20,70,20,9);solar(60,70,20,9);}
+ else if(kind==='dome'&&key!=='biolab'){mass(13,28,74,47,10);disk(50,40,30);for(let i=0;i<8;i++){let q=i*Math.PI/4;g.beginPath();g.moveTo(50+Math.cos(q)*8,40+Math.sin(q)*8);g.lineTo(50+Math.cos(q)*26,40+Math.sin(q)*26);g.strokeStyle='#e1f9ff';g.lineWidth=.8;g.stroke();}solar(20,70,20,9);solar(60,70,20,9);}
  else if(key==='elem'){mass(12,12,76,28,9,'#efad43');mass(12,40,22,22,8,'#f6cf70');rect(43,51,42,31,'#f4d58c',4);rect(47,55,34,23,'#e7b5a2',3);circle(g,57,65,7,'#ed795b');circle(g,57,65,3,'#ffe6a3');rect(69,57,7,17,'#58a9c9',2);rect(67,58,11,3,'#fff');}
  else if(key==='middle'){mass(12,12,32,49,10,'#32a6a1');mass(44,12,44,25,10,'#71c6bb');rect(49,49,36,34,'#427f9b',3);g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(52,52,30,28);ring(g,67,66,6,'#fff',1);rect(52,65.5,30,1,'#fff');}
  else if(key==='school'){mass(12,12,76,28,12,'#506bc0');solar(18,17,27,13);solar(55,17,27,13);rect(13,53,74,31,'#b95548',15);rect(19,58,62,21,'#65a878',10);ring(g,50,68,7,'#fff',1);rect(49.5,58,1,21,'#fff');}
@@ -1770,6 +2090,94 @@ function premiumBuilding(g,x,y,w,h,t,f,key){
  g.restore();
 }
 for(const key of Object.keys(premiumDesign)){const original=DRAW[key]; if(original) DRAW[key]=function(g,x,y,w,h,t,f){if(!MODERN)return original(g,x,y,w,h,t,f);return premiumBuilding(g,x,y,w,h,t,f,key);};}
+
+/* New and legacy non-premium facilities: matching material and site details. */
+const siteAccents={power:'#379b71',printhouse:'#c98a35',water:'#348eb9',satellite:'#526bc1',food:'#d17d62',cloth:'#a16bc0',bionic:'#279b9b',recycle:'#6a9e45',skyapt:'#517fb7',kinder:'#e8ab46',silver:'#b58b68',zoo:'#649a60',golf:'#548d55',amuse:'#c77ab2',cpark:'#6b9d67',flower:'#ce789a',fountain:'#489fb9',board:'#687db0',lamp:'#c4a34f'};
+for(const key of QUIZ_SHOPS) siteAccents[key]=SHOP_SPEC[key].aw;
+for(const [key,a] of Object.entries(siteAccents)){
+ const original=DRAW[key]; if(!original)continue;
+ DRAW[key]=function(g,x,y,w,h,t,f){
+  if(MODERN && ['printhouse','satellite','food','cloth','bionic','recycle','power','water','skyapt','fountain','kinder','silver'].includes(key)) return original(g,x,y,w,h,t,f);
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();original(g,x,y,w,h,t,f);
+  // Fill the previously empty laboratory forecourt with facility-specific equipment.
+  if(['food','cloth','bionic'].includes(key)){
+   const yy=y+h-23, xx=x+14, span=w-28;
+   if(key==='food'){for(let i=0;i<3;i++){const cx=xx+span*(i+.5)/3;circle(g,cx+1,yy+2,6,'#a7b8b4');circle(g,cx,yy,6,MODERN?'#d5edf1':'#f5d5cd');circle(g,cx,yy,3,'#e59aa7');}}
+   if(key==='cloth'){for(let i=0;i<3;i++){const cx=xx+span*(i+.5)/3;fillRR(g,cx-8,yy-5,16,9,2,['#a48ad2','#6cb9c5','#df9bb7'][i]);circle(g,cx-7,yy-.5,4,'#e8e4ef');circle(g,cx-7,yy-.5,1.5,'#7e7890');}}
+   if(key==='bionic'){for(let i=0;i<2;i++){const cx=xx+span*(i+.5)/2;fillRR(g,cx-13,yy-6,26,11,2,MODERN?'#b6d9dc':'#a9d5cc');ring(g,cx-5,yy-1,3,'#247f83',1.3);fillRR(g,cx+1,yy-3,9,4,1,'#668e99');}}
+  }
+  if(MODERN){
+   const edge=Math.min(w,h)*.035;
+   rr(g,x+2,y+2,w-4,h-4,4);g.strokeStyle='#879e9d';g.lineWidth=1;g.stroke();
+   for(const px of [x+4,x+w-4]){fillRR(g,px-1,y+9,2,Math.max(1,h-18),1,a);}
+   for(const [px,py] of [[x+5,y+5],[x+w-5,y+5],[x+5,y+h-5],[x+w-5,y+h-5]]){circle(g,px,py,Math.max(1.5,edge*.65),'#52796a');circle(g,px-.5,py-.6,Math.max(1,edge*.42),'#b6df9e');}
+   // distinctive metallic equipment accents; never cover the animated equipment
+   if(key==='power'){for(let r=0;r<3;r++)for(let c=0;c<3;c++){const px=x+8+c*20,py=y+10+r*16;g.strokeStyle='#b9e5f7';g.lineWidth=.65;g.strokeRect(px+.5,py+.5,17,12);}}
+   if(key==='water'){for(const [cx,cy] of [[x+28,y+28],[x+w-28,y+28],[x+28,y+h-46]]){ring(g,cx,cy,17,'#e5f6fa',1.5);ring(g,cx,cy,15,'#247eaa',.8);}}
+   if(key==='satellite'){ring(g,x+w/2-6,y+h/2-10,23,'#e8f5ff',1.5);}
+   if(key==='printhouse'){for(const px of [x+12,x+w-15]){fillRR(g,px, y+12,1.1,h-38,0,'#e3f3fa');}}
+  }
+  g.restore();
+ };
+}
+
+/* Redeveloped metro facilities retain line and train-level information. */
+for(const key of ['metro','subway']){
+ const base=DRAW[key]; DRAW[key]=function(g,x,y,w,h,t,f){
+ if(!MODERN)return base(g,x,y,w,h,t,f);
+ g.save();g.translate(x,y);g.scale(w/100,h/100);g.beginPath();g.rect(0,0,100,100);g.clip();
+ const r=(x,y,w,h,c,a=2)=>fillRR(g,x,y,w,h,a,c);
+ const glass=g.createLinearGradient(10,10,90,70);glass.addColorStop(0,'#eafaff');glass.addColorStop(.45,'#70b9d6');glass.addColorStop(1,'#294c78');
+ lot(g,0,0,100,100);
+ if(key==='metro'){
+ const L=lineInfo(f?f.line:metroLineSel);
+ r(12,15,80,49,'#8fa7b4',5);r(8,10,80,45,'#f5fbff',5);r(12,14,72,34,glass,4);
+ for(let i=20;i<83;i+=12)r(i,15,1,32,'#dff7ff',0);
+ r(23,51,54,30,'#253b54',3);for(let i=0;i<5;i++)r(27,55+i*4,46,2,'#a5bdcc',0);
+ r(12,8,76,5,L.color);circle(g,82,72,10,L.color);g.fillStyle='#fff';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(L.id),82,72);
+ if(f){const order=metroStations(f.line||1).findIndex(q=>q.id===f.id)+1;if(order>0){circle(g,16,83,7,'#fff');g.fillStyle=L.color;g.font='bold 9px sans-serif';g.fillText(String(order),16,83);}}
+ }else{
+ r(9,9,82,32,'#405a78',4);r(9,6,82,27,glass,4);for(let i=14;i<88;i+=12)r(i,9,8,19,'#d8eff8',1);
+ const n=f?facLv(f):1;
+ for(let k=0;k<3;k++){const yy=45+k*15;r(9,yy,82,12,'#536779');for(let j=12;j<90;j+=6)r(j,yy,1,12,'#b6c2c8',0);r(9,yy+2,82,1,'#e3e9ec',0);r(9,yy+9,82,1,'#e3e9ec',0);if(k<n){const off=k===0?Math.sin(t/1800)*3:0;for(let j=0;j<3;j++){r(13+j*24+off,yy+1,22,10,'#f5fbff',3);r(15+j*24+off,yy+3,18,3,'#28465e',1);r(15+j*24+off,yy+7,18,2,METRO_LINES[k].color,0);}}}
+ r(28,89,44,8,'#56428e');g.fillStyle='#fff';g.font='bold 6px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('METRO DEPOT',50,93);
+ }g.restore();};
+}
+
+/* Distinct monument, mid-rise housing and upright transit signs. */
+DRAW.tower=function(g,x,y,w,h,t,f){
+ g.save();g.translate(x,y);g.scale(w/120,h/120);lot(g,0,0,120,120);
+ const metal=g.createLinearGradient(34,0,85,0);metal.addColorStop(0,MODERN?'#566e85':'#8ba4b9');metal.addColorStop(.45,MODERN?'#f0f8ff':'#dce8ef');metal.addColorStop(1,MODERN?'#7897ae':'#8299ad');
+ circle(g,60,62,51,MODERN?'#c5d4db':'#dce4eb');ring(g,60,62,48,MODERN?'#ffffff':'#aebfcd',2);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;circle(g,60+44*Math.cos(a),62+44*Math.sin(a),5,'#75ad79');}
+ block(g,30,85,60,17,MODERN?'#e5eaf0':'#b6c4d2','#71879a',4,6);
+ block(g,40,76,40,13,MODERN?'#f1f5f7':'#c4d1dc','#8296a8',3,4);
+ const limb=(a,b,c,d,width)=>{g.lineCap='round';g.strokeStyle='#526b80';g.lineWidth=width+3;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke();g.strokeStyle=metal;g.lineWidth=width;g.stroke();};
+ limb(53,61,48,78,9);limb(67,61,72,78,9);limb(44,38,32,58,9);limb(76,38,89,24,9);
+ fillRR(g,43,34,34,32,8,metal);fillRR(g,46,12,28,25,7,metal);fillRR(g,50,19,20,9,3,'#233d55');circle(g,55,23,2,'#66eaff');circle(g,65,23,2,'#66eaff');
+ circle(g,60,48,8,'#29485e');circle(g,60,48,5,MODERN?'#6cf4ff':'#f4d36e');
+ if(MODERN){ring(g,89,18,10,'#d5a748',3);circle(g,89,18,5,'#ffdf83');ring(g,60,62,49,'#d9b65e',2);}
+ g.fillStyle='#243b50';g.font='bold 8px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText('FUTURE',60,94);g.restore();
+};
+DRAW.apt=function(g,x,y,w,h,t,f){
+ g.save();g.translate(x,y);g.scale(w/80,h/80);lot(g,0,0,80,80);
+ block(g,10,18,59,43,MODERN?'#e1e5e7':'#c2dfd7',MODERN?'#8598a5':'#7faea4',4,8);
+ fillRR(g,14,21,51,9,2,MODERN?'#a8bbc7':'#9ac6b9');
+ for(let row=0;row<3;row++)for(let col=0;col<4;col++){let xx=15+col*13,yy=33+row*7;fillRR(g,xx,yy,9,5,1,MODERN?'#577d98':'#83b8c8');g.fillStyle='#e9f3f5';g.fillRect(xx,yy+4,9,1);}
+ if(MODERN){
+  const shine=g.createLinearGradient(12,18,68,59);shine.addColorStop(0,'#f7ffff');shine.addColorStop(.28,'#b7e8f7');shine.addColorStop(.55,'#4f90b9');shine.addColorStop(.72,'#dffaff');shine.addColorStop(1,'#6489ad');
+  fillRR(g,12,19,55,12,2,shine);fillRR(g,12,31,55,22,2,'#304e70');
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){const xx=15+c*13,yy=33+r*7;fillRR(g,xx,yy,9,5,1,(r+c+Math.floor(t/1800))%4===0?'#fff0ae':shine);g.fillStyle='#d5faff';g.fillRect(xx,yy+4,9,1);}
+  g.save();g.shadowColor='#55eaff';g.shadowBlur=5;g.fillStyle='#b7ffff';g.fillRect(12,30,55,1.5);g.fillRect(12,53,55,1.5);g.fillRect(12,31,1.5,22);g.fillRect(66,31,1.5,22);g.restore();
+  g.save();rr(g,14,20,51,9,2);g.clip();const sx=10+(t/45)%70;g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(sx,20);g.lineTo(sx+6,20);g.lineTo(sx-2,29);g.lineTo(sx-8,29);g.closePath();g.fill();g.restore();
+  for(const [px,py,k] of [[15,22,0],[64,30,2],[49,53,4]]){const a=.45+.55*Math.pow(Math.sin(t/600+k),2);g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=1;g.beginPath();g.moveTo(px-3,py);g.lineTo(px+3,py);g.moveTo(px,py-3);g.lineTo(px,py+3);g.stroke();}
+ }
+ fillRR(g,35,54,10,12,1,'#536c7d');fillRR(g,12,69,56,5,2,'#a6c99b');circle(g,17,68,4,'#6ca16c');circle(g,63,68,4,'#6ca16c');g.restore();
+};
+for(const key of ['metro','stop']){const old=DRAW[key];DRAW[key]=function(g,x,y,w,h,t,f){old(g,x,y,w,h,t,f);g.save();g.translate(x,y);g.scale(w/100,h/100);const metro=key==='metro',L=metro?lineInfo(f?f.line:metroLineSel):null,c=metro?L.color:'#138c7e';const xx=metro?85:79,yy=metro?12:5,ww=metro?13:19,hh=metro?45:51;
+ fillRR(g,xx+ww/2-2,yy+hh-2,4,18,1,'#526779');fillRR(g,xx-2,yy-2,ww+4,hh+4,3,'#f8fcff');fillRR(g,xx,yy,ww,hh,2,c);
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 '+(metro?10:12)+'px '+FONT;g.fillText(metro?String(L.id):'●',xx+ww/2,yy+9);
+ g.font='bold '+(metro?8:10)+'px '+FONT;const chars=metro?['지','하','철']:['버','스'];chars.forEach((v,i)=>g.fillText(v,xx+ww/2,yy+(metro?20:23)+i*(metro?9:15)));g.restore();};}
 
 /* 나무 */
 const TREE_COL=[['#78c46e','#58a854'],['#93d47c','#6bb85f'],['#6fc19a','#4ea47e']];
@@ -1944,6 +2352,15 @@ function drawWorld(g,t,v,ui){
         const e=FAC[o.type]; if(Math.hypot((o.x+e.w/2)*TILE-gx,(o.y+e.h/2)*TILE-gy)<=z.R){ rr(g,o.x*TILE+1,o.y*TILE+1,e.w*TILE-2,e.h*TILE-2,9); g.strokeStyle=`rgba(${z.col},.9)`; g.lineWidth=3/Math.max(.6,cam.zoom); g.stroke(); } } }
   }
   if(mode.kind==='build'&&hover&&!pan){ const d=FAC[mode.type]; const tx=Math.round(hover.x/TILE-d.w/2), ty=Math.round(hover.y/TILE-d.h/2); ghost(g,mode.type,tx,ty,canPlace(mode.type,tx,ty,null)&&S.money>=d.cost,t); }
+  if(mode.kind==='demolish'){
+    for(const id of mode.sel){ const f=getFac(id); if(!f) continue; const d=FAC[f.type];
+      g.fillStyle='rgba(229,72,77,.35)'; g.fillRect(f.x*TILE,f.y*TILE,d.w*TILE,d.h*TILE);
+      g.strokeStyle='#d32f2f'; g.lineWidth=3/Math.max(.6,cam.zoom); g.strokeRect(f.x*TILE+1,f.y*TILE+1,d.w*TILE-2,d.h*TILE-2);
+      circle(g,(f.x+d.w)*TILE-8,f.y*TILE+8,7,'#d32f2f'); g.strokeStyle='#fff'; g.lineWidth=2; g.beginPath(); g.moveTo((f.x+d.w)*TILE-11,f.y*TILE+5); g.lineTo((f.x+d.w)*TILE-5,f.y*TILE+11); g.moveTo((f.x+d.w)*TILE-5,f.y*TILE+5); g.lineTo((f.x+d.w)*TILE-11,f.y*TILE+11); g.stroke(); }
+    if(hover&&!demoBox){ const f=hitFacility(hover); if(f){ const d=FAC[f.type]; g.strokeStyle='rgba(211,47,47,.7)'; g.lineWidth=2/Math.max(.6,cam.zoom); g.setLineDash([6,4]); g.strokeRect(f.x*TILE+1,f.y*TILE+1,d.w*TILE-2,d.h*TILE-2); g.setLineDash([]); } }
+    if(demoBox&&demoBox.moved){ const x=Math.min(demoBox.x0,demoBox.x1), y=Math.min(demoBox.y0,demoBox.y1), w=Math.abs(demoBox.x1-demoBox.x0), h=Math.abs(demoBox.y1-demoBox.y0);
+      g.fillStyle='rgba(229,72,77,.12)'; g.fillRect(x,y,w,h); g.strokeStyle='#d32f2f'; g.lineWidth=2/Math.max(.6,cam.zoom); g.setLineDash([8,5]); g.strokeRect(x,y,w,h); g.setLineDash([]); }
+  }
   if(mode.kind==='decor'&&hover&&!pan){
     const tx=Math.floor(hover.x/TILE), ty=Math.floor(hover.y/TILE);
     if(inB(tx,ty)){ const ok=decorOk(mode.tool,tx,ty); g.fillStyle=ok?'rgba(63,181,122,.4)':'rgba(229,88,79,.4)'; g.fillRect(tx*TILE,ty*TILE,TILE,TILE); g.strokeStyle=ok?'#2f9f68':'#cf4a40'; g.lineWidth=2/cam.zoom; g.strokeRect(tx*TILE+1,ty*TILE+1,TILE-2,TILE-2); }
@@ -2013,7 +2430,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function population(){ return S.facilities.reduce((s,f)=>s+(f.residents||0),0); }
 function trafficTarget(){ const n=S.facilities.filter(f=>{const k=FAC[f.type].kind;return k==='fusion'||k==='public';}).length; return n?Math.min(50,2*n-1):0; }   // 1개→1대, 2개→3대, 3개→5대 …
 function walkerTarget(){ return Math.min(90,Math.floor(population()/6)); }
-function vehicleCount(){ return buses.length + traffic.filter(a=>!a.leaving).length + S.facilities.filter(f=>f.unit&&f.unit.car).length + movers.filter(m=>m.kind==='truck').length + S.facilities.reduce((n,f)=>n+(f.type==='car'&&f.cars?f.cars.filter(h=>h.car).length:0),0); }
+function vehicleCount(){ return buses.length + trains.length + traffic.filter(a=>!a.leaving).length + S.facilities.filter(f=>f.unit&&f.unit.car).length + movers.filter(m=>m.kind==='truck').length + S.facilities.reduce((n,f)=>n+(f.type==='car'&&f.cars?f.cars.filter(h=>h.car).length:0),0); }
 function edgeEntries(){
   const e=[];
   for(let x=0;x<mapW;x++){ if(isRoad(x,0)) e.push({x,y:0,dx:0,dy:1}); if(isRoad(x,mapH-1)) e.push({x,y:mapH-1,dx:0,dy:-1}); }
@@ -2132,6 +2549,109 @@ function arrive(m,f){
     refreshStats(); const c=$('popVal').parentElement; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
   }
 }
+/* ───────── 지하철 1·2·3호선 (땅속 노선: '지하철 노선 보기'에서만 보여요) ───────── */
+const METRO_FARE=3, METRO_SPEED=170, METRO_R=160;   // 역세권 반경 4칸
+const METRO_LINES=[{id:1,name:'1호선',color:'#2b6cd6',soft:'rgba(43,108,214,.35)'},{id:2,name:'2호선',color:'#2fa84f',soft:'rgba(47,168,79,.35)'},{id:3,name:'3호선',color:'#f08c1b',soft:'rgba(240,140,27,.35)'}];
+const lineInfo=id=>METRO_LINES[(id||1)-1]||METRO_LINES[0];
+let underground=false, trains=[], metroPaths={}, metroLineSel=1;
+const metroStations=line=>S.facilities.filter(f=>f.type==='metro'&&(line==null||(f.line||1)===line)).sort((a,b)=>a.id-b.id);
+function metroTrainsPerLine(){ return Math.min(3,S.facilities.filter(f=>f.type==='subway').reduce((n,f)=>n+facLv(f),0)); }
+function computeMetro(){
+  const per=metroTrainsPerLine(); metroPaths={};
+  for(const L of METRO_LINES){
+    const st=metroStations(L.id), pts=st.map(f=>facCenter(f)), cum=[0];
+    for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    metroPaths[L.id]={ok:pts.length>=2, pts, cum, stations:st, len:cum[cum.length-1]||0};
+  }
+  for(const L of METRO_LINES){
+    const P=metroPaths[L.id], want=P.ok?per:0, mine=trains.filter(tr=>tr.line===L.id);
+    while(mine.length>want){ const tr=mine.pop(); trains.splice(trains.indexOf(tr),1); }
+    while(mine.length<want){ const tr={line:L.id, s:(mine.length/Math.max(1,want))*P.len, dir:mine.length%2?-1:1, dwell:0, last:-1}; mine.push(tr); trains.push(tr); }
+    for(const tr of mine) tr.s=Math.min(Math.max(tr.s,0),P.len);
+  }
+}
+function metroPos(P,sv){ if(!P||!P.ok) return [0,0,0]; let i=1; while(i<P.cum.length-1&&P.cum[i]<sv) i++;
+  const a=P.pts[i-1], b=P.pts[i], seg=(P.cum[i]-P.cum[i-1])||1, q=(sv-P.cum[i-1])/seg; return [a[0]+(b[0]-a[0])*q, a[1]+(b[1]-a[1])*q, Math.atan2(b[1]-a[1],b[0]-a[0])]; }
+function updateTrains(dt){
+  for(const tr of trains){
+    const P=metroPaths[tr.line]; if(!P||!P.ok) continue;
+    if(tr.dwell>0){ tr.dwell-=dt; continue; }
+    const old=tr.s; tr.s+=tr.dir*METRO_SPEED*dt/1000;
+    if(tr.s>=P.len){ tr.s=P.len; tr.dir=-1; } if(tr.s<=0){ tr.s=0; tr.dir=1; }
+    for(let k=0;k<P.cum.length;k++){ const c=P.cum[k]; if(k!==tr.last&&((old<c&&tr.s>=c)||(old>c&&tr.s<=c)||(tr.s===c))){ tr.s=c; tr.dwell=1200; tr.last=k; metroBoard(P.stations[k]); break; } }
+  }
+}
+function metroBoard(f){ if(!f) return; const n=Math.floor(f.wait||0); if(n<=0) return; f.wait=0; const fare=n*METRO_FARE; S.metroRiders=(S.metroRiders||0)+n; gain(fare);
+  if(!underground) return; const [cx,cy]=facCenter(f); addFloat(cx,cy-26,`${n}명 탑승 +${fare}금`,'#8e5cf7',true); }
+function nearMetro(f){ const [cx,cy]=facCenter(f); return S.facilities.some(m=>m.type==='metro'&&Math.hypot(facCenter(m)[0]-cx,facCenter(m)[1]-cy)<=METRO_R); }
+function stationLabel(f){ const L=lineInfo(f.line), order=metroStations(f.line||1).findIndex(q=>q.id===f.id)+1; return `${L.name} ${order}번 역`; }
+function setMetroLineSel(id){ metroLineSel=id; refreshMetroBox(); }
+function refreshMetroBox(){
+  const box=$('metroBox'); if(!box) return;
+  let msg; const anyOk=METRO_LINES.some(L=>metroPaths[L.id]&&metroPaths[L.id].ok);
+  if(!S.researched.includes('subway')) msg='<b>연구 필요</b> 융합 시설 "스마트 지하철 차량기지"를 연구하면 지하철역을 지을 수 있어요.';
+  else if(!S.facilities.some(f=>f.type==='subway')) msg='<b>운행 준비 중</b> 스마트 지하철 차량기지를 지어야 열차가 달려요.';
+  else msg=METRO_LINES.map(L=>{ const n=metroStations(L.id).length, P=metroPaths[L.id]; return `<span class="ml-row"><i style="background:${L.color}"></i>${L.name} · 역 ${n}곳${P&&P.ok?` · 열차 ${trains.filter(t=>t.line===L.id).length}편성`:n?' · 1곳 더 필요':''}</span>`; }).join('');
+  box.innerHTML=`<div class="line-dot" style="background:#8e5cf7;border-color:#e2d4ff"></div><div>${msg}
+    <div class="ml-pick">새로 지을 역: ${METRO_LINES.map(L=>`<button type="button" class="ml-btn${metroLineSel===L.id?' on':''}" data-l="${L.id}" style="--c:${L.color}">${L.name}</button>`).join('')}</div>
+    <small>승객 1명당 ${METRO_FARE}금 · 누적 승객 ${fmt(S.metroRiders||0)}명 · 노선은 🚇 버튼으로 볼 수 있어요</small></div>`;
+  box.querySelectorAll('.ml-btn').forEach(b=>b.onclick=()=>setMetroLineSel(+b.dataset.l));
+  box.classList.toggle('ok',anyOk&&trains.length>0);
+}
+function drawMetroEntrance(g,x,y,w,h,t,f){
+  const L=lineInfo(f?f.line:metroLineSel);
+  rr(g,x+3,y+3,w-6,h-6,8); g.fillStyle='#ece6fb'; g.fill(); g.strokeStyle='#cbbdf2'; g.lineWidth=1.5; g.stroke();
+  block(g,x+10,y+8,w-20,30,'#c5cad6','#8f97a8',5,7);
+  for(let k=0;k<4;k++){ g.fillStyle=k%2?'#eef0f4':'#dde1e8'; g.fillRect(x+16,y+14+k*4,w-32,3); }
+  circle(g,x+w/2,y+50,11,L.color); g.fillStyle='#fff'; g.font=`900 11px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(String(L.id),x+w/2,y+50.5);
+  if(f){ const order=metroStations(f.line||1).findIndex(q=>q.id===f.id)+1; if(order>0){ circle(g,x+12,y+h-12,7,'#ffffff'); ring(g,x+12,y+h-12,7,L.color,1.5); g.fillStyle=L.color; g.font=`900 8px ${FONT}`; g.fillText(String(order),x+12,y+h-11.5); } }
+  for(let k=0;k<2;k++){ const q=((t/(2600+k*700))+k*.5)%1; const px=x+w/2-14+q*28, py=y+h-10; circle(g,px,py,2.6,['#6fa8ef','#ef8a7c'][k]); circle(g,px,py,1.5,'#3b2f2a'); }
+}
+function drawDepot(g,x,y,w,h,t,f){
+  lot(g,x,y,w,h);
+  for(let k=0;k<3;k++){ const ry=y+16+k*22; g.strokeStyle='#8d99ab'; g.lineWidth=1.5; g.beginPath(); g.moveTo(x+8,ry-4); g.lineTo(x+w-8,ry-4); g.moveTo(x+8,ry+4); g.lineTo(x+w-8,ry+4); g.stroke();
+    g.strokeStyle='#b0a48f'; g.lineWidth=1; for(let i=x+10;i<x+w-8;i+=6){ g.beginPath(); g.moveTo(i,ry-6); g.lineTo(i,ry+6); g.stroke(); } }
+  const n=f?facLv(f):1;
+  for(let k=0;k<n;k++){ const ry=y+16+k*22, off=k===0?Math.sin(t/1800)*6:0, col=METRO_LINES[k].color; for(let c=0;c<3;c++){ fillRR(g,x+14+c*30+off,ry-6,27,12,3,col); fillRR(g,x+16+c*30+off,ry-3,23,4,1,'rgba(255,255,255,.75)'); } }
+  block(g,x+10,y+h-36,w-20,26,'#d1c4e9','#9f8bd0',5,6);
+  circle(g,x+24,y+h-26,7,'#8e5cf7'); g.fillStyle='#fff'; g.font=`900 8px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('M',x+24,y+h-25.5);
+  label(g,x+w/2+10,y+h-8,'지하철 차량기지','#6a3fd6',8);
+}
+function drawUnderground(g,t,v){
+  g.fillStyle='#0f1424'; g.fillRect(v.x0-50,v.y0-50,v.x1-v.x0+100,v.y1-v.y0+100);
+  const W=mapW*TILE, H=mapH*TILE;
+  g.fillStyle='#151c31'; g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(120,140,200,.08)'; g.lineWidth=1/cam.zoom; g.beginPath();
+  for(let x=0;x<=mapW;x+=2){ g.moveTo(x*TILE,0); g.lineTo(x*TILE,H); } for(let y=0;y<=mapH;y+=2){ g.moveTo(0,y*TILE); g.lineTo(W,y*TILE); } g.stroke();
+  g.strokeStyle='rgba(140,160,220,.35)'; g.lineWidth=2/cam.zoom; g.setLineDash([10,8]); g.strokeRect(0,0,W,H); g.setLineDash([]);
+  for(const d of S.facilities.filter(f=>f.type==='subway')){ const [cx,cy]=facCenter(d); fillRR(g,cx-22,cy-14,44,28,6,'rgba(142,92,247,.25)'); rr(g,cx-22,cy-14,44,28,6); g.strokeStyle='#8e5cf7'; g.lineWidth=2; g.stroke();
+    g.fillStyle='#d9c9ff'; g.font=`bold 10px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('차량기지',cx,cy); }
+  for(const L of METRO_LINES){ const P=metroPaths[L.id]; if(!P||!P.ok) continue;
+    g.save(); g.lineCap='round'; g.lineJoin='round'; g.beginPath(); P.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+    g.strokeStyle=L.soft; g.lineWidth=22; g.stroke(); g.strokeStyle=L.color; g.lineWidth=10; g.stroke();
+    g.setLineDash([2,16]); g.lineDashOffset=-t*.03; g.strokeStyle='rgba(255,255,255,.6)'; g.lineWidth=3; g.stroke(); g.restore(); }
+  for(const L of METRO_LINES){ metroStations(L.id).forEach((f,i)=>{ const [cx,cy]=facCenter(f);
+    circle(g,cx,cy,15,'#ffffff'); ring(g,cx,cy,15,L.color,5);
+    g.fillStyle=L.color; g.font=`900 12px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(String(i+1),cx,cy+.5);
+    g.fillStyle='#e8e0ff'; g.font=`bold 12px ${FONT}`; g.fillText(`${L.name} ${i+1}번 역`,cx,cy+28);
+    const n=Math.floor(f.wait||0); for(let k=0;k<n;k++) circle(g,cx-14+k*4,cy-24,1.8,'#ffd180'); }); }
+  for(const tr of trains){ const P=metroPaths[tr.line], L=lineInfo(tr.line); const [x,y,a]=metroPos(P,tr.s); g.save(); g.translate(x,y); g.rotate(a);
+    for(let c=-1;c<=1;c++){ fillRR(g,c*20-9,-7,18,14,4,'#f5f2ff'); fillRR(g,c*20-7,-4,14,4,1,L.color); }
+    g.fillStyle='rgba(255,240,180,.9)'; g.beginPath(); g.arc(tr.dir>0?30:-30,0,3,0,Math.PI*2); g.fill(); g.restore(); }
+  // 범례
+  { const lx=-cam.ox/cam.zoom+14/cam.zoom, ly=(ch-cam.oy)/cam.zoom-130/cam.zoom; g.save(); g.translate(lx,ly); g.scale(1/cam.zoom,1/cam.zoom);
+    fillRR(g,0,0,150,78,10,'rgba(20,26,46,.9)'); METRO_LINES.forEach((L,i)=>{ fillRR(g,12,12+i*21,26,8,4,L.color); g.fillStyle='#e8e0ff'; g.font=`bold 12px ${FONT}`; g.textAlign='left'; g.textBaseline='middle'; g.fillText(`${L.name} · 역 ${metroStations(L.id).length}곳`,46,16+i*21); }); g.restore(); }
+  if(!S.facilities.some(f=>f.type==='metro')){ g.fillStyle='rgba(220,210,255,.85)'; g.font=`bold 18px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('아직 지하철역이 없어요',W/2,H/2); }
+  const now=performance.now(); floats=floats.filter(fl=>now-fl.born<1500); g.textAlign='center'; g.textBaseline='middle';
+  for(const fl of floats){ const a=(now-fl.born)/1500, yy=fl.y-a*36; g.font=`900 13px ${FONT}`; g.globalAlpha=a<.7?1:1-(a-.7)/.3; g.fillStyle='#ffe082'; g.fillText(fl.text,fl.x,yy); } g.globalAlpha=1;
+}
+function toggleUnderground(){
+  if(!S.started) return; underground=!underground;
+  if(underground){ setMode({kind:'none'}); selId=null; deleteConfirm=false; renderInfo(); refreshDemoBar(); }
+  $('metroBtn').classList.toggle('on',underground); $('metroBtn').textContent=underground?'🏙 지도로 돌아가기':'🚇 지하철 노선 보기';
+  document.querySelector('#mapWrap').classList.toggle('underground',underground); updateHint();
+}
+
 /* ───────── 수소 버스 노선 (교통 라인) ───────── */
 const BUS_FARE=2, BUS_SPEED=2.2;
 let line={ok:false,reason:'',tiles:[],stops:[],stopAt:new Map()}, buses=[];
@@ -2214,7 +2734,7 @@ function drawStop(g,x,y,w,h,t,f){
   fillRR(g,x+10,y+21,w-20,5,2,'#b07a4f');
   g.strokeStyle='#5b6b80'; g.lineWidth=2; g.beginPath(); g.moveTo(x+w-9,y+34); g.lineTo(x+w-9,y+24); g.stroke();
   circle(g,x+w-9,y+22,5,'#ffffff'); ring(g,x+w-9,y+22,5,'#18b5a2',1.5);
-  g.fillStyle='#18b5a2'; g.font=`900 6px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('BUS',x+w-9,y+22.5);
+  g.fillStyle='#18b5a2'; g.font=`900 6px ${FONT}`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('버스',x+w-9,y+22.5);
   if(f){
     const order=lineStops().findIndex(q=>q.id===f.id)+1;
     if(order>0){ circle(g,x+11,y+10,6,'#ffffff'); ring(g,x+11,y+10,6,'#138c7e',1.5); g.fillStyle='#138c7e'; g.font=`900 8px ${FONT}`; g.fillText(String(order),x+11,y+10.5); }
@@ -2239,11 +2759,14 @@ function drawH2(g,x,y,w,h,t,f){
    ▼ 선생님: Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 아래 따옴표 안에 붙여 넣으세요. */
 const RANKING_URL = 'https://script.google.com/macros/s/AKfycbyRL5C5f0jHc5801K0aXUIqrHzS3UuZoZdWvYCm9B3rupQVmEktBc0Xo33WoZiNToKl/exec';
 /* 랭킹 도시 점수 (배점이 큰 순서)
-   ① 융합 시설: 건설 300점 + Lv.2 200점 + Lv.3 200점 (10종 × 최대 700 = 7,000점)
-   ② 퀴즈 가게: 1곳당 250점 (13종 × 250 = 3,250점) — 주거·공공·장식보다 큰 배점
-   ③ 도시 발전율: 1%당 20점 (최대 2,000점) = 도시 등급 60% + 땅 확장 20% + 재개발 20%
-   ④ 인구: 1명당 2점   ⑤ 차량: 1대당 10점   ⑥ 버스 정류장: 1곳당 20점   ⑦ 보유금: 1,000금당 1점 (최대 300점) */
-const RANK_W={fusionBuilt:300, fusionUp:200, shop:250, dev:20, pop:2, veh:10, stop:20, moneyPer:1000, moneyMax:300};
+   ① 융합 시설: 건설 300점 + Lv.2 200점 + Lv.3 200점 (18종 × 700 = 최대 12,600점)
+   ② 도시 운영: 인구 밀도 + 수익 효율 (최대 6,000점) — 같은 넓이의 땅을 얼마나 알차게 썼는지
+      · 인구 밀도: 집에 사는 인구(인구와 주거 수용 중 작은 값) ÷ 땅 칸 수 × 1,000점 (최대 3,000점)
+      · 수익 효율: 100칸당 초당 수익 × 80점 (최대 3,000점)
+   ③ 퀴즈: 퀴즈 가게 1종당 200점 + 정답 1개당 10점(100개까지) (최대 5,600점)
+   ④ 도시 발전율: 1%당 20점 (최대 2,000점)
+   ⑤ 차량: 1대당 10점 (70대까지, 최대 700점)   ⑥ 버스 정류장: 1곳당 20점 (10곳까지, 최대 200점)   ⑦ 보유금: 1,000금당 1점 (최대 300점) */
+const RANK_W={fusionBuilt:300, fusionUp:200, densityK:1000, densityMax:3000, incomeK:80, incomeMax:3000, shop:200, quiz:10, quizMax:100, dev:20, veh:10, vehMax:70, stop:20, stopMax:10, moneyPer:1000, moneyMax:300};
 function devRate(){ const st=landStage(); return Math.round((lvInfo().lv-1)/4*50 + (st>=1?15:0) + (S.redev?20:0) + (st>=2?15:0)); }
 function rankStats(){
   let fusionBuilt=0, fusionUp=0, research=0;
@@ -2252,13 +2775,22 @@ function rankStats(){
     const lv=S.facilities.filter(f=>f.type===t).reduce((m,f)=>Math.max(m,facLv(f)),0);
     if(lv>0) fusionBuilt++; if(lv>=2) fusionUp++; if(lv>=3) fusionUp++;
   }
-  const shops=QUIZ_SHOPS.filter(t=>S.facilities.some(f=>f.type===t)).length;
-  const dev=devRate(), pop=population(), vehicles=vehicleCount(), stops=S.facilities.filter(f=>f.type==='stop').length, money=Math.floor(S.money);
-  const pts={ fusion:fusionBuilt*RANK_W.fusionBuilt+fusionUp*RANK_W.fusionUp, shop:shops*RANK_W.shop, dev:dev*RANK_W.dev, pop:pop*RANK_W.pop, veh:vehicles*RANK_W.veh, stop:stops*RANK_W.stop, money:Math.min(RANK_W.moneyMax,Math.floor(money/RANK_W.moneyPer)) };
+  const shops=QUIZ_SHOPS.filter(t=>S.facilities.some(f=>f.type===t)).length, quizCorrect=S.quizCorrect||0;
+  const land=mapW*mapH, pop=population(), housed=Math.min(pop,housingCap()), ips=incomePerSec();
+  const dev=devRate(), vehicles=vehicleCount(), stops=S.facilities.filter(f=>f.type==='stop').length, money=Math.floor(S.money);
+  const density=housed/land, incomePer100=ips/(land/100);
+  const pts={
+    fusion:fusionBuilt*RANK_W.fusionBuilt+fusionUp*RANK_W.fusionUp,
+    density:Math.min(RANK_W.densityMax,Math.round(density*RANK_W.densityK)),
+    income:Math.min(RANK_W.incomeMax,Math.round(incomePer100*RANK_W.incomeK)),
+    quiz:shops*RANK_W.shop+Math.min(RANK_W.quizMax,quizCorrect)*RANK_W.quiz,
+    dev:dev*RANK_W.dev, veh:Math.min(RANK_W.vehMax,vehicles)*RANK_W.veh, stop:Math.min(RANK_W.stopMax,stops)*RANK_W.stop,
+    money:Math.min(RANK_W.moneyMax,Math.floor(money/RANK_W.moneyPer)) };
   const score=Object.values(pts).reduce((a,b)=>a+b,0);
-  return { score, fusionPts:pts.fusion, fusionBuilt, fusionUp, research, shops, shopPts:pts.shop, dev, devPts:pts.dev, pop, vehicles, stops, money, level:lvInfo().lv, expanded:expanded(), landStage:landStage(), redev:!!S.redev };
+  return { score, pts, fusionPts:pts.fusion, opsPts:pts.density+pts.income, quizPts:pts.quiz, fusionBuilt, fusionUp, research, shops, quizCorrect,
+    land, pop, housed, density:Math.round(density*100)/100, ips:Math.round(ips*10)/10, dev, vehicles, stops, money, level:lvInfo().lv, landStage:landStage(), redev:!!S.redev };
 }
-function cmpRank(a,b){ return (b.score-a.score)||(b.fusionPts-a.fusionPts)||(b.shopPts-a.shopPts)||(b.dev-a.dev)||(b.pop-a.pop)||(b.vehicles-a.vehicles)||(b.stops-a.stops)||(b.money-a.money); }
+function cmpRank(a,b){ return (b.score-a.score)||((b.fusionPts||0)-(a.fusionPts||0))||((b.opsPts||0)-(a.opsPts||0))||((b.quizPts||0)-(a.quizPts||0))||((b.dev||0)-(a.dev||0)); }
 let lastSubmitKey='', lastSubmitAt=0, rankScope='class', rankBusy=false;
 async function submitScore(silent,force){
   if(!RANKING_URL||!S.started||!S.studentId) return false;
@@ -2279,15 +2811,15 @@ async function submitScore(silent,force){
 function classPrefix(){ const s=S.studentId||''; return s.length>=4?s.slice(0,-2):''; }
 function classLabel(){ const s=S.studentId||''; if(s.length===5) return `${s[0]}학년 ${parseInt(s.slice(1,3),10)}반`; if(s.length===4) return `${s[0]}학년 ${s[1]}반`; return '우리 반'; }
 function renderRankMine(){
-  const st=rankStats();
+  const st=rankStats(), p=st.pts;
   $('rankMine').innerHTML=`<div class="rm-total"><small>내 도시 점수</small><b>${fmt(st.score)}점</b></div>
-    <div><small>① 융합 시설</small><b>${fmt(st.fusionPts)}</b><small>건설 ${st.fusionBuilt}/10 · 업그레이드 ${st.fusionUp}</small></div>
-    <div><small>② 퀴즈 가게</small><b>${fmt(st.shopPts)}</b><small>${st.shops}/${QUIZ_SHOPS.length}곳</small></div>
-    <div><small>③ 도시 발전율</small><b>${fmt(st.devPts)}</b><small>${st.dev}%</small></div>
-    <div><small>④ 인구</small><b>${fmt(st.pop*RANK_W.pop)}</b><small>${fmt(st.pop)}명</small></div>
-    <div><small>⑤ 차량</small><b>${fmt(st.vehicles*RANK_W.veh)}</b><small>${st.vehicles}대</small></div>
-    <div><small>⑥ 버스 정류장</small><b>${fmt(st.stops*RANK_W.stop)}</b><small>${st.stops}곳</small></div>
-    <div><small>⑦ 보유금</small><b>${fmt(Math.min(RANK_W.moneyMax,Math.floor(st.money/RANK_W.moneyPer)))}</b><small>${fmt(st.money)}금</small></div>`;
+    <div><small>① 융합 시설</small><b>${fmt(p.fusion)}</b><small>건설 ${st.fusionBuilt}/${FAC_ORDER.length} · 업그레이드 ${st.fusionUp}</small></div>
+    <div><small>② 도시 운영 · 인구 밀도</small><b>${fmt(p.density)}</b><small>거주 ${fmt(st.housed)}명 ÷ ${fmt(st.land)}칸 = 칸당 ${st.density}명</small></div>
+    <div><small>② 도시 운영 · 수익 효율</small><b>${fmt(p.income)}</b><small>초당 ${st.ips}금 (100칸당 ${(st.ips/(st.land/100)).toFixed(1)}금)</small></div>
+    <div><small>③ 퀴즈</small><b>${fmt(p.quiz)}</b><small>가게 ${st.shops}종 · 정답 ${st.quizCorrect}개</small></div>
+    <div><small>④ 도시 발전율</small><b>${fmt(p.dev)}</b><small>${st.dev}%</small></div>
+    <div><small>⑤ 차량 · ⑥ 정류장</small><b>${fmt(p.veh+p.stop)}</b><small>${st.vehicles}대 · ${st.stops}곳</small></div>
+    <div><small>⑦ 보유금</small><b>${fmt(p.money)}</b><small>${fmt(st.money)}금</small></div>`;
 }
 async function loadRanking(){
   if(rankBusy) return; rankBusy=true;
@@ -2305,8 +2837,8 @@ async function loadRanking(){
     status.textContent=`${lastSubmitAt?'내 점수 등록 완료 · ':''}${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준`;
     if(!list.length){ body.innerHTML='<div class="rank-msg">아직 등록된 도시가 없어요. 첫 번째 주인공이 되어 보세요!</div>'; rankBusy=false; return; }
     const medal=['🥇','🥈','🥉'];
-    body.innerHTML=`<table class="rank-table"><thead><tr><th>순위</th><th>학번</th><th style="text-align:left">도시 이름</th><th>도시 점수</th><th>① 융합 시설</th><th>② 퀴즈 가게</th><th>③ 발전율</th><th>④ 인구</th><th>⑤ 차량</th><th>⑥ 정류장</th><th>⑦ 보유금</th></tr></thead><tbody>${
-      list.map((r,i)=>`<tr class="${r.sid===S.studentId?'me':''}"><td>${i<3?`<span class="medal">${medal[i]}</span>`:i+1}</td><td>${esc(String(r.sid))}</td><td class="city">${esc(String(r.city||''))}</td><td class="score">${fmt(r.score||0)}</td><td>${r.fusionBuilt||0}개 · ↑${r.fusionUp||0}</td><td>${r.shops||0}곳</td><td>${r.dev||0}%</td><td>${fmt(r.pop||0)}명</td><td>${r.vehicles||0}대</td><td>${r.stops||0}곳</td><td>${fmt(r.money||0)}금</td></tr>`).join('')}</tbody></table>`;
+    body.innerHTML=`<table class="rank-table"><thead><tr><th>순위</th><th>학번</th><th style="text-align:left">도시 이름</th><th>도시 점수</th><th>① 융합 시설</th><th>② 도시 운영</th><th>칸당 인구</th><th>초당 수익</th><th>③ 퀴즈</th><th>④ 발전율</th></tr></thead><tbody>${
+      list.map((r,i)=>`<tr class="${r.sid===S.studentId?'me':''}"><td>${i<3?`<span class="medal">${medal[i]}</span>`:i+1}</td><td>${esc(String(r.sid))}</td><td class="city">${esc(String(r.city||''))}</td><td class="score">${fmt(r.score||0)}</td><td>${r.fusionBuilt||0}개 · ↑${r.fusionUp||0}</td><td>${fmt(r.opsPts||0)}점</td><td>${(r.density||0).toFixed?(+r.density).toFixed(2):r.density}명</td><td>${r.ips||0}금</td><td>${r.shops||0}종 · ${r.quizCorrect||0}개</td><td>${r.dev||0}%</td></tr>`).join('')}</tbody></table>`;
     const me=list.findIndex(r=>r.sid===S.studentId);
     if(me>=0) status.textContent=`내 순위 ${me+1}위 / ${list.length}명 · `+status.textContent;
   }catch(e){ body.innerHTML='<div class="rank-msg">순위를 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침을 눌러 보세요.</div>'; status.textContent=''; }
@@ -2561,7 +3093,7 @@ function quizTick(){
   const left=Math.ceil((quizCoolUntil-performance.now())/1000), n=shopsUnlocked();
   const next=n<QUIZ_SHOPS.length?FAC[QUIZ_SHOPS[n]].name:null, have=(S.quizCorrect||0)-n*QUIZ_PER_UNLOCK;
   if(left>0){ b.disabled=true; b.innerHTML=`⏳ 다음 퀴즈까지 ${left}초<small>정답 ${S.quizCorrect||0}개 · 가게 ${n}/${QUIZ_SHOPS.length} 열림</small>`; }
-  else { b.disabled=false; b.innerHTML=`📚 융합 퀴즈 풀기<small>${next?`다음 가게 <b>${next}</b>까지 정답 ${have}/${QUIZ_PER_UNLOCK}`:'모든 가게 오픈 완료! 정답 보너스 +'+fmt(quizReward())+'금'}</small>`; }
+  else { b.disabled=false; b.innerHTML=`📚 융합 퀴즈 풀기<small>가게 수익 보너스 <b>+${Math.round(quizBonus()*100)}%</b> · ${next?`다음 가게 <b>${next}</b>까지 정답 ${have}/${QUIZ_PER_UNLOCK}`:'모든 가게 오픈 완료! 정답 보너스 +'+fmt(quizReward())+'금'}</small>`; }
 }
 function showShopUnlock(type){
   const d=FAC[type], box=$('levelUp');
@@ -2601,7 +3133,7 @@ function openQuiz(){
       $('mBody').querySelectorAll('.qz-opt').forEach(x=>{ if(Q.opts[+x.dataset.i]===Q.a) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.disabled=true; });
       $('qzMsg').innerHTML=(ok?`<b style="color:var(--good)">정답! +${fmt(reward)}금</b>`:`<b style="color:var(--bad)">아쉬워요! 정답은 “${esc(Q.a)}”${hasBatchim(Q.a)?'이에요':'예요'}.</b>`)+`<br>${esc(Q.ex)}`;
       quizCoolUntil=performance.now()+QUIZ_COOL;
-      if(ok){ gain(reward); const before=shopsUnlocked(); S.quizCorrect=(S.quizCorrect||0)+1; const after=shopsUnlocked();
+      if(ok){ gain(reward); if(quizBonus()<QUIZ_BONUS_MAX) setTimeout(()=>toast(`정답 보너스! 모든 퀴즈 가게 수익 +${Math.round(QUIZ_BONUS_PER*100)}% (지금 +${Math.round(Math.min(QUIZ_BONUS_MAX,((S.quizCorrect||0))*QUIZ_BONUS_PER)*100)}%)`,'good'),300); const before=shopsUnlocked(); S.quizCorrect=(S.quizCorrect||0)+1; const after=shopsUnlocked();
         if(after>before) setTimeout(()=>{ $('modal').hidden=true; showShopUnlock(QUIZ_SHOPS[after-1]); },1600);
         refreshCards(); saveGame(false); }
       quizTick();
@@ -2645,6 +3177,8 @@ function maintainAgents(){
   quizTick();
   { const di=dayInfo(performance.now()), el=$('dayPill'); if(el) el.textContent=`${di.icon} ${di.name}`; }
   incidentTick(); if(incidents.length) renderIncidents();
+  computeMetro(); refreshMetroBox();
+  { const rate=Math.min(1.2,.15+population()/500); for(const L of METRO_LINES){ const P=metroPaths[L.id]; if(P&&P.ok&&trains.some(t=>t.line===L.id)) for(const f of P.stations) f.wait=Math.min(8,(f.wait||0)+rate*.6); } }
   updateLine();
   if(line.ok&&buses.length){ const rate=Math.min(1,.12+population()/600); for(const f of line.stops){ f.wait=Math.min(5,(f.wait||0)+rate*.5); } }
   const now=performance.now();
@@ -2657,6 +3191,7 @@ function maintainAgents(){
 }
 function updateAgents(dt){
   updateBuses(dt);
+  updateTrains(dt);
   updateIncidents(dt);
   for(const a of traffic) updateRoamer(a,dt);
   for(const a of walkers) updateRoamer(a,dt);
@@ -2732,7 +3267,7 @@ function render(t){
   ctx.setTransform(dpr*cam.zoom,0,0,dpr*cam.zoom,dpr*cam.ox,dpr*cam.oy);
   const v={x0:-cam.ox/cam.zoom,y0:-cam.oy/cam.zoom,x1:(cw-cam.ox)/cam.zoom,y1:(ch-cam.oy)/cam.zoom};
   g_shadowFrame(ctx);
-  drawWorld(ctx,t,v,true);
+  if(underground) drawUnderground(ctx,t,v); else drawWorld(ctx,t,v,true);
 }
 function g_shadowFrame(g){ g.fillStyle='rgba(30,45,70,.12)'; g.fillRect(-6,-6,viewW()+12,viewH()+12); }
 
@@ -2761,21 +3296,22 @@ function paintAt(w){
 function tryPlace(w,keep){
   const type=mode.type, d=FAC[type];
   if(!d.noResearch&&!S.researched.includes(type)){ setMode({kind:'none'}); return; }
-  if(isQuizLocked(type)||(d.unique&&S.facilities.some(q=>q.type===type))){ setMode({kind:'none'}); return; }
-  if(isLocked(type)){ toast(`도시 등급 Lv.${d.level}이 되면 지을 수 있어요.`,'bad'); setMode({kind:'none'}); return; }
+  if(isQuizLocked(type)||atLimit(type)){ if(atLimit(type)) toast(`${d.name}${hasBatchim(d.name)?'은':'는'} 최대 ${limitOf(type)}곳까지 지을 수 있어요.`,'bad'); setMode({kind:'none'}); return; }
+  if(isLocked(type)){ toast(`${lockText(type)} 지을 수 있어요.`,'bad'); setMode({kind:'none'}); return; }
   if(isFusionType(type)&&housesNeeded()>0){ housingToast(); setMode({kind:'none'}); return; }
   const tx=Math.round(w.x/TILE-d.w/2), ty=Math.round(w.y/TILE-d.h/2);
   if(d.kind==='stop'&&!canPlace(type,tx,ty,null)){ toast('버스 정류장은 도로 바로 옆 빈칸에 설치해야 해요.','bad'); return; }
   if(!canPlace(type,tx,ty,null)){ toast('여기에는 지을 수 없어요. 도로·연못·다른 시설과 겹치지 않는 초록색 위치를 고르세요.','bad'); return; }
   if(!spend(d.cost)){ toast(`자금이 ${d.cost-S.money}금 부족해서 건설하지 못했어요.`,'bad'); setMode({kind:'none'}); return; }
   clearTreesIn(tx,ty,d.w,d.h);
-  const f=makeFac(S,type,tx,ty,0,0); S.facilities.push(f);
+  const f=makeFac(S,type,tx,ty,0,0); if(type==='metro') f.line=metroLineSel; S.facilities.push(f);
   if(d.residents>0) scheduleMigration(f);
   addFloat((tx+d.w/2)*TILE,ty*TILE+10,`-${d.cost}금`,'#cf4a40');
   if(d.kind==='house') toast(housesNeeded()>0?`${d.name} 완성! 다음 시설을 지으려면 주민 ${housesNeeded()}명분의 주거가 더 필요해요.`:`${d.name} 완성! 이제 다음 융합 시설을 지을 수 있어요.`,'good');
   else if(type==='fire'||type==='police'){ const [cx,cy]=facCenter(f), n=S.facilities.filter(o=>zoneTarget(o)&&Math.hypot(facCenter(o)[0]-cx,facCenter(o)[1]-cy)<=safetyR(f)).length; toast(`${d.name} 완공! 반경 ${safetyR(f)/TILE}칸 담당 구역 안 건물 ${n}곳을 ${type==='fire'?'화재로부터':'범죄·사고로부터'} 지켜요. 주민 ${d.residents}명이 이주해 와요.`,'good'); }
   else if(d.kind==='public') toast(`${d.name} 완공! ${publicReason(type)[1]}라는 소문에 주민 ${d.residents}명이 이주해 와요.`+(d.income?` 10초마다 ${facIncome(f)}금의 수익도 생겨요.`:'')+(housesNeeded()>0?` 주거 ${housesNeeded()}명분이 더 필요해요.`:''),'good');
   else if(d.kind==='shop') toast(`${d.name} 개업! 무료로 지었고, 10초마다 ${facIncome(f)}금을 벌어요.`,'good');
+  else if(d.kind==='metro'){ const L=lineInfo(f.line), n=metroStations(f.line).length; toast(n<2?`${L.name} ${n}번 역 완공! ${L.name} 역을 1곳 더 지으면 노선이 생겨요. (🚇 버튼으로 노선 보기)`:`${L.name} ${n}번 역 완공! ${L.name}이 ${n}개 역으로 늘었어요.`+(S.facilities.some(q=>q.type==='subway')?'':' 차량기지를 지어야 열차가 달려요.'),'good'); }
   else if(d.kind==='stop'){ const n=S.facilities.filter(q=>q.type==='stop').length; toast(n<2?`버스 정류장 ${n}번 설치! 정류장을 1곳 더 설치하면 노선이 생겨요.`:`버스 정류장 ${n}번 설치! 노선이 ${n}개 정류장으로 늘어났어요.`+(h2Buses()?'':' 수소충전소를 지어야 버스가 달려요.'),'good'); }
   else if(d.kind==='decor') toast(`${d.name}${hasBatchim(d.name)?'으로':'로'} 도시를 꾸몄어요!`,'good');
   else if(type==='center') toast(`${d.name} 건설 완료! 관리 범위 안 시설 ${coveredBy(f).length}곳이 스마트 관리 혜택을 받아요.`+(housesNeeded()>0?` 다음 시설을 지으려면 주민 ${housesNeeded()}명분의 주거가 필요해요.`:''),'good');
@@ -2790,7 +3326,9 @@ canvas.addEventListener('pointerdown',e=>{
   const {sx,sy}=local(e), w=toWorld(sx,sy); hover=w;
   if(e.button===2){ if(mode.kind!=='none'){ setMode({kind:'none'}); return; } pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:true}; return; }
   if(e.button===1){ pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:true}; return; }
+  if(underground){ pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:false}; return; }
   if(mode.kind==='none'&&!fullyExpanded()&&w.x>=0&&w.y>=0&&w.x<WORLD_W&&w.y<WORLD_H&&(w.x>=mapW*TILE||w.y>=mapH*TILE)){ openExpand(); return; }
+  if(mode.kind==='demolish'){ demoBox={x0:w.x,y0:w.y,x1:w.x,y1:w.y,sx,sy,moved:false}; return; }
   if(mode.kind==='build'){ tryPlace(w,e.shiftKey); return; }
   if(mode.kind==='decor'){ painting=true; lastPaintKey=null; paintAt(w); return; }
   const f=hitFacility(w);
@@ -2806,9 +3344,17 @@ canvas.addEventListener('pointermove',e=>{
     if(!pan.moved&&Math.hypot(sx-pan.sx,sy-pan.sy)>4) pan.moved=true;
     if(pan.moved){ cam.ox=pan.ox+(sx-pan.sx); cam.oy=pan.oy+(sy-pan.sy); clampCam(); }
   } else if(painting) paintAt(w);
-  canvas.style.cursor = drag&&drag.moved?'grabbing': pan&&pan.moved?'grabbing': mode.kind==='build'?'crosshair': mode.kind==='decor'?'cell': hitFacility(w)?'grab':'default';
+  else if(demoBox){ demoBox.x1=w.x; demoBox.y1=w.y; if(Math.hypot(sx-demoBox.sx,sy-demoBox.sy)>5) demoBox.moved=true; }
+  canvas.style.cursor = mode.kind==='demolish'?'pointer': drag&&drag.moved?'grabbing': pan&&pan.moved?'grabbing': mode.kind==='build'?'crosshair': mode.kind==='decor'?'cell': hitFacility(w)?'grab':'default';
 });
 function endPointer(){
+  if(demoBox&&mode.kind==='demolish'){
+    if(demoBox.moved){
+      const x0=Math.min(demoBox.x0,demoBox.x1), x1=Math.max(demoBox.x0,demoBox.x1), y0=Math.min(demoBox.y0,demoBox.y1), y1=Math.max(demoBox.y0,demoBox.y1);
+      for(const f of S.facilities){ const d=FAC[f.type]; if(f.x*TILE<x1&&(f.x+d.w)*TILE>x0&&f.y*TILE<y1&&(f.y+d.h)*TILE>y0) mode.sel.add(f.id); }
+    } else { const f=hitFacility({x:demoBox.x0,y:demoBox.y0}); if(f){ if(mode.sel.has(f.id)) mode.sel.delete(f.id); else mode.sel.add(f.id); } }
+    demoBox=null; refreshDemoBar();
+  }
   if(drag){
     const f=getFac(drag.id);
     if(f){
@@ -2841,7 +3387,9 @@ document.addEventListener('keydown',e=>{
 /* ───────── 모드 / 안내 ───────── */
 function setMode(m){ mode=m; hover=hover; refreshCards(); refreshDecor(); updateHint(); }
 function updateHint(){
-  const h=$('hint'); h.classList.toggle('build',mode.kind!=='none');
+  const h=$('hint');
+  if(underground){ h.classList.remove('build'); h.textContent='🚇 지하철 노선 보기 — 땅속 노선과 역, 열차만 보여요 · 끌어서 이동 · 🏙 지도로 돌아가기를 누르면 원래 지도로 돌아가요'; return; } h.classList.toggle('build',mode.kind!=='none'); refreshDemoBar();
+  if(mode.kind==='demolish'){ h.textContent='철거 모드 — 건물을 클릭해 고르거나, 빈 곳에서 끌어 네모로 여러 개를 한 번에 고르세요 · 다시 클릭하면 선택 취소 · Esc: 끝내기'; return; }
   if(mode.kind==='build'){ const d=FAC[mode.type]; h.textContent=`${d.name} 건설 중 — 초록색 위치를 클릭해 설치하세요 (건설비 ${d.cost}금) · Shift+클릭: 연속 건설 · Esc 또는 오른쪽 클릭: 취소`; }
   else if(mode.kind==='decor'){ h.textContent = mode.tool==='tree'?'나무 심기 (무료) — 클릭하거나 끌어서 심어요 · Esc: 끝내기' : mode.tool==='road'?'도로 놓기 (무료) — 클릭하거나 끌어서 이어요. 자율주행 자동차는 도로를 따라 달려요 · Esc: 끝내기' : '지우개 (무료) — 나무나 도로를 클릭해서 지워요. 시설은 시설을 클릭한 뒤 철거하세요 · Esc: 끝내기'; }
   else h.textContent='시설 클릭: 정보 보기 · 시설 끌기: 이동(무료) · 빈 곳 끌기: 지도 이동 · 마우스 휠: 확대/축소';
@@ -2852,11 +3400,13 @@ function housingToast(){
 function startBuild(type){
   if(!S.started) return;
   if(type==='stop'&&!S.researched.includes('h2')){ toast('수소충전소 연구를 완료해야 버스 정류장을 건설할 수 있어요.','bad'); return; }
+  if(type==='metro'&&!S.researched.includes('subway')){ toast('스마트 지하철 차량기지를 연구해야 지하철역을 지을 수 있어요.','bad'); return; }
+  if(underground) toggleUnderground();
   if(!FAC[type].noResearch&&!S.researched.includes(type)){ selectLab(type); return; }
   if(mode.kind==='build'&&mode.type===type){ setMode({kind:'none'}); return; }
   if(isQuizLocked(type)){ toast('융합 퀴즈를 더 맞히면 열리는 가게예요. 지도 위 📚 융합 퀴즈 풀기를 눌러 보세요!','bad'); return; }
-  if(FAC[type].unique&&S.facilities.some(q=>q.type===type)){ toast(`${FAC[type].name}${hasBatchim(FAC[type].name)?'은':'는'} 도시에 하나만 지을 수 있어요.`,'bad'); return; }
-  if(isLocked(type)){ toast(`${FAC[type].name}${hasBatchim(FAC[type].name)?'은':'는'} 도시 등급 Lv.${FAC[type].level} ${LEVELS[FAC[type].level-1].name}이 되면 열려요.`,'bad'); return; }
+  if(atLimit(type)){ const L=limitOf(type); toast(L===1?`${FAC[type].name}${hasBatchim(FAC[type].name)?'은':'는'} 도시에 하나만 지을 수 있어요.`:`${FAC[type].name}${hasBatchim(FAC[type].name)?'은':'는'} 최대 ${L}곳까지 지을 수 있어요. (지금 ${countOf(type)}곳)`,'bad'); return; }
+  if(isLocked(type)){ toast(`${FAC[type].name}${hasBatchim(FAC[type].name)?'은':'는'} ${lockText(type)} 열려요.`,'bad'); return; }
   if(isFusionType(type)&&housesNeeded()>0){ housingToast(); return; }
   if(S.money<FAC[type].cost){ toast(`자금이 ${FAC[type].cost-S.money}금 부족해요. 시설에서 수익이 생길 때까지 기다려 보세요.`,'bad'); return; }
   selId=null; deleteConfirm=false; renderInfo(); setMode({kind:'build',type});
@@ -2874,8 +3424,8 @@ function paintIllu(cv,kind,W,H){
 }
 function extraCard(type){
   const d=FAC[type], card=document.createElement('div'); card.className='fac-card'; card.tabIndex=0;
-  const meta = d.kind==='shop' ? `<span>건설 <b>무료</b></span><span>수익 <b>+${d.income}금</b>/10초</span><span>1곳만</span>` : d.kind==='stop' ? `<span>건설 <b>${d.cost}금</b></span><span>도로 바로 옆에 설치</span><span>승객 1명당 <b>${BUS_FARE}금</b></span>` : d.kind==='house' ? `<span>건설 <b>${d.cost}금</b></span><span>수익 <b>없음</b></span><span>주민 <b>${d.cap}명</b> 수용</span>`
-                                : d.kind==='public' ? `<span>건설 <b>${fmt(d.cost)}금</b></span><span>${d.tax?'세금 <b>인구 10명당 1금</b>':d.income?`수익 <b>+${d.income}금</b>/10초`:'수익 없음'}</span><span>주민 <b>+${d.residents}명</b></span>`
+  const meta = d.kind==='metro' ? `<span>건설 <b>${d.cost}금</b></span><span>어디든 설치</span><span>역세권 주거 <b>+25%</b></span>` : d.kind==='shop' ? `<span>건설 <b>무료</b></span><span>수익 <b>+${Math.round(d.income*(1+quizBonus())*(1+lvInfo().bonus))}금</b>/10초</span><span>최대 <b>${limitOf(type)}곳</b></span>` : d.kind==='stop' ? `<span>건설 <b>${d.cost}금</b></span><span>도로 바로 옆에 설치</span><span>승객 1명당 <b>${BUS_FARE}금</b></span>` : d.kind==='house' ? `<span>건설 <b>${d.cost}금</b></span><span>수익 <b>없음</b></span><span>주민 <b>${d.cap}명</b> 수용</span>`
+                                : d.kind==='public' ? `<span>건설 <b>${fmt(d.cost)}금</b></span>${isFinite(limitOf(type))&&limitOf(type)>1?`<span>최대 <b>${limitOf(type)}곳</b></span>`:''}<span>${d.tax?'세금 <b>인구 10명당 1금</b>':d.income?`수익 <b>+${d.income}금</b>/10초`:'수익 없음'}</span><span>주민 <b>+${d.residents}명</b></span>`
                                 : `<span>건설 <b>${d.cost}금</b></span><span>장식 · 수익 없음</span>`;
   card.innerHTML=`<canvas class="fac-illu"></canvas><div><div class="fac-name">${d.name}</div><div class="fac-meta">${meta}</div><span class="fac-status done"></span><button class="fac-btn" type="button"></button></div>`;
   paintIllu(card.querySelector('canvas'),type,60,50);
@@ -2943,13 +3493,14 @@ function refreshCards(){
     const b=mode.kind==='build'&&mode.type===type, locked=isLocked(type), n=housesNeeded();
     r.card.classList.toggle('building',b); r.card.classList.toggle('locked',locked);
     setBuildBtn(r.btn,type,true,b);
-    if(locked){ r.status.textContent=`잠김 · Lv.${d.level} ${LEVELS[d.level-1].name}`; r.status.classList.remove('done'); r.status.classList.add('lock'); continue; }
+    if(locked){ r.status.textContent=d.needRedev&&!S.redev?'잠김 · 도시 재개발 후':`잠김 · Lv.${d.level} ${LEVELS[d.level-1].name}`; r.status.classList.remove('done'); r.status.classList.add('lock'); continue; }
     r.status.classList.remove('lock');
     if(d.kind==='shop'){ const lockedQ=isQuizLocked(type), c=S.facilities.some(f=>f.type===type); r.card.classList.toggle('locked',lockedQ); r.status.classList.toggle('lock',lockedQ); r.status.classList.toggle('done',!lockedQ);
-      r.status.textContent=lockedQ?`🔒 퀴즈 정답 ${(QUIZ_SHOPS.indexOf(type)+1)*QUIZ_PER_UNLOCK-(S.quizCorrect||0)}개 더 맞히면 열려요`:(c?'운영 중':'무료로 지을 수 있어요'); continue; }
+      r.status.textContent=lockedQ?`🔒 퀴즈 정답 ${(QUIZ_SHOPS.indexOf(type)+1)*QUIZ_PER_UNLOCK-(S.quizCorrect||0)}개 더 맞히면 열려요`:(c?`${countOf(type)}/${limitOf(type)}곳 운영 중`:`무료 · 최대 ${limitOf(type)}곳`); continue; }
+    if(d.kind==='metro'){ const c=countOf('metro'), ready=S.researched.includes('subway'); r.status.textContent=!ready?'잠김 · 지하철 연구 필요':c?`역 ${c}곳 · 역세권 주거 +25%`:'건설 가능 · 어디든 설치'; r.status.classList.toggle('done',ready); r.status.classList.toggle('lock',!ready); r.card.classList.toggle('locked',!ready); continue; }
     if(d.kind==='stop'){ const c=S.facilities.filter(f=>f.type==='stop').length; const ready=S.researched.includes('h2'); r.status.textContent=!ready?'잠김 · 수소충전소 연구 필요':c?`정류장 ${c}곳 설치`:'건설 가능 · 도로 옆 설치'; r.status.classList.toggle('done',ready); r.status.classList.toggle('lock',!ready); r.card.classList.toggle('locked',!ready); continue; }
     if(d.kind==='house'){ r.status.textContent=n>0?`주거 ${n}명분 부족!`:`주거 ${houseCount()}곳 · ${housingCap()}명 수용`; r.status.classList.toggle('done',n===0); }
-    else { const c=S.facilities.filter(f=>f.type===type).length; r.status.textContent=c?`${c}개 설치`:'해금됨'; r.status.classList.add('done'); }
+    else { const c=S.facilities.filter(f=>f.type===type).length, L=limitOf(type); r.status.textContent=isFinite(L)?(c?`${c}/${L}곳 설치`:`해금됨 · 최대 ${L}곳`):(c?`${c}개 설치`:'해금됨'); r.status.classList.add('done'); }
   }
   if(labBuildBtn&&document.body.contains(labBuildBtn)){ const b=mode.kind==='build'&&mode.type===labType; setBuildBtn(labBuildBtn,labType,true,b); }
 }
@@ -2959,9 +3510,10 @@ function setBuildBtn(btn,type,done,building){
   if(!done){ btn.textContent='연구하기'; btn.disabled=false; if(isFac) btn.classList.add('research'); return; }
   if(building){ btn.textContent='건설 취소'; btn.disabled=false; btn.classList.add(isFac?'cancel':'gold'); return; }
   if(isQuizLocked(type)){ btn.textContent='🔒 퀴즈로 해금'; btn.disabled=true; return; }
-  if(d.unique&&S.facilities.some(q=>q.type===type)&&!building){ btn.textContent='이미 있어요 (1곳만)'; btn.disabled=true; return; }
-  if(isLocked(type)){ btn.textContent=`Lv.${d.level}에서 해금`; btn.disabled=true; return; }
+  if(atLimit(type)&&!building){ const L=limitOf(type); btn.textContent=L===1?'이미 있어요 (1곳만)':`최대 ${L}곳 다 지었어요`; btn.disabled=true; return; }
+  if(isLocked(type)){ btn.textContent=d.needRedev&&!S.redev?'재개발 후 해금':`Lv.${d.level}에서 해금`; btn.disabled=true; return; }
   if(type==='stop'&&!S.researched.includes('h2')){ btn.textContent='수소충전소 연구 후 해금'; btn.disabled=true; return; }
+  if(type==='metro'&&!S.researched.includes('subway')){ btn.textContent='지하철 연구 후 해금'; btn.disabled=true; return; }
   if(isFusionType(type)&&housesNeeded()>0){ btn.textContent=`주거 ${housesNeeded()}명분 부족`; btn.disabled=true; return; }
   if(S.money>=d.cost){ btn.textContent=isFac?'건설하기':`건설하기 (${d.cost}금)`; btn.disabled=false; if(!isFac) btn.classList.add('primary'); }
   else { btn.textContent=`${fmt(d.cost-S.money)}금 부족`; btn.disabled=true; }
@@ -3132,14 +3684,22 @@ const info=$('info');
 function renderInfo(){
   const f=selId!==null?getFac(selId):null;
   if(!f){ selId=null; info.hidden=true; info.innerHTML=''; return; }
-  const d=FAC[f.type], refund=Math.floor(invested(f)*.5);
+  const d=FAC[f.type], refund=demoCost(f);   // 철거 비용
   info.hidden=false;
-  if(d.kind==='shop'){
+  if(d.kind==='metro'){
+    info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${stationLabel(f)}</b><small>건설비 ${d.cost}금 · 지하철</small></div><button class="ip-x" aria-label="닫기">×</button></div>
+      <p class="ip-val">${d.desc}</p>
+      <div class="ip-row"><span>기다리는 승객</span><span>${Math.floor(f.wait||0)}명</span></div>
+      <div class="ip-row"><span>누적 승객 (전체 노선)</span><span>${fmt(S.metroRiders||0)}명</span></div>
+      <div class="ip-row"><span>노선 바꾸기</span><span class="ml-pick">${METRO_LINES.map(L=>`<button type="button" class="ml-btn${(f.line||1)===L.id?' on':''}" data-l="${L.id}" style="--c:${L.color}">${L.name}</button>`).join('')}</span></div>
+      <p class="ip-tip">노선은 땅속에 있어 지도에는 보이지 않아요. 🚇 지하철 노선 보기로 확인하세요. 같은 노선 안에서는 지은 순서대로 이어져요.</p>
+      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
+  } else if(d.kind==='shop'){
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>퀴즈 가게 · 무료</small></div><button class="ip-x" aria-label="닫기">×</button></div>
       <p class="ip-val">${d.desc}</p>
       <div class="ip-row"><span>수익</span><b>+${facIncome(f)}금 / 10초</b></div><div class="ip-bar"><i id="ipBar"></i></div><div class="ip-next" id="ipNext"></div>
-      <p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료). 철거하면 다시 무료로 지을 수 있어요.</p>
-      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요?</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기</button>`}</div>`;
+      <p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료). 철거하면 철거 비용이 들고, 다시 무료로 지을 수 있어요.</p>
+      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   } else if(d.kind==='stop'){
     const order=lineStops().findIndex(q=>q.id===f.id)+1;
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${order}번 ${d.name}</b><small>건설비 ${d.cost}금 · 교통 라인</small></div><button class="ip-x" aria-label="닫기">×</button></div>
@@ -3148,7 +3708,7 @@ function renderInfo(){
       <div class="ip-row"><span>누적 승객 (전체 노선)</span><span>${fmt(S.riders||0)}명</span></div>
       <p class="ip-val" style="font-weight:800;color:${line.ok&&buses.length?'var(--good)':'var(--bad)'}">${!S.facilities.some(q=>q.type==='h2')?'수소충전소를 지어야 버스가 달려요.':line.ok?`수소 버스 ${buses.length}대가 노선을 돌고 있어요.`:line.reason}</p>
       <p class="ip-tip">끌어서 옮길 수 있어요. 정류장 번호는 설치한 순서예요.</p>
-      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? ${refund}금을 돌려받아요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (+${refund}금 반환)</button>`}</div>`;
+      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   } else if(d.kind==='public'){
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>건설비 ${fmt(d.cost)}금 · ${d.income?'문화 시설':'공공 시설'}</small></div><button class="ip-x" aria-label="닫기">×</button></div>
       <p class="ip-val">${d.desc}</p>
@@ -3157,11 +3717,11 @@ function renderInfo(){
       ${d.income?`<div class="ip-row"><span>수익</span><b>+${facIncome(f)}금 / 10초${lvInfo().bonus?` (등급 +${Math.round(lvInfo().bonus*100)}%)`:''}</b></div><div class="ip-bar"><i id="ipBar"></i></div><div class="ip-next" id="ipNext"></div>`:''}
       <p class="ip-val" style="font-weight:800;color:var(--good)">${d.income?`${josa(publicReason(f.type)[0],'이','가')} 좋아져 주민이 늘고, ${josaRo(publicReason(f.type)[2]||'운영')} 수익도 생겨요.`:`수익은 없지만 ${josa(publicReason(f.type)[0],'이','가')} 좋아져 주민이 늘고, 도로 위 차량도 늘어나요.`}</p>
       <p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료).</p>
-      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? ${fmt(refund)}금을 돌려받고, 주민 ${f.residents}명이 이사를 가요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (+${fmt(refund)}금 반환)</button>`}</div>`;
+      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들고, 주민 ${f.residents}명이 이사를 가요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   } else if(d.kind==='decor'){
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>건설비 ${d.cost}금 · 장식</small></div><button class="ip-x" aria-label="닫기">×</button></div>
       <p class="ip-val">${d.desc}</p><p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료).</p>
-      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? ${refund}금을 돌려받아요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (+${refund}금 반환)</button>`}</div>`;
+      <div class="ip-actions">${deleteConfirm?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`:`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   } else if(d.kind==='house'){
     const n=housesNeeded();
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>건설비 ${d.cost}금 · 수익 없음 · 주민 ${d.cap}명</small></div><button class="ip-x" aria-label="닫기">×</button></div>
@@ -3171,8 +3731,8 @@ function renderInfo(){
       <p class="ip-val" style="font-weight:800;color:${n>0?'var(--bad)':'var(--good)'}">${n>0?`주민 ${n}명분의 주거가 더 필요해요.`:'모든 주민이 살 집이 있어요.'}</p>
       <p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료).</p>
       <div class="ip-actions">${deleteConfirm
-        ?`<div class="ip-confirm">정말 철거할까요? ${refund}금을 돌려받아요. 집이 부족해지면 새 시설을 지을 수 없어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`
-        :`<button class="btn danger" id="ipDel">철거하기 (+${refund}금 반환)</button>`}</div>`;
+        ?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들어요. 집이 부족해지면 새 시설을 지을 수 없어요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`
+        :`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   } else
   info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>건설비 ${d.cost}금</small></div><button class="ip-x" aria-label="닫기">×</button></div>
     <div class="ip-row"><span>수익</span><b>+${facIncome(f)}금 / 10초${lvInfo().bonus?` (등급 +${Math.round(lvInfo().bonus*100)}%)`:''}</b></div>
@@ -3185,10 +3745,11 @@ function renderInfo(){
     ${f.type==='robot'?`<div class="ip-serv">${SERVICES.map(s=>`<span style="background:${s[1]}">${s[0]}</span>`).join('')}</div>`:''}
     <p class="ip-tip">시설을 끌어서 다른 곳으로 옮길 수 있어요. 이동은 무료이고, 수익 타이머와 레벨도 그대로 이어져요.</p>
     <div class="ip-actions">${deleteConfirm
-      ?`<div class="ip-confirm">정말 철거할까요? 건설·업그레이드에 쓴 ${fmt(invested(f))}금의 50%인 ${fmt(refund)}금을 돌려받아요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`
-      :`<button class="btn danger" id="ipDel">철거하기 (+${refund}금 반환)</button>`}</div>`;
+      ?`<div class="ip-confirm">정말 철거할까요? 철거 비용 ${fmt(refund)}금이 들고, 건설·업그레이드에 쓴 돈은 돌려받지 못해요.</div><button class="btn danger" id="ipYes">철거하기</button><button class="btn" id="ipNo">취소</button>`
+      :`<button class="btn danger" id="ipDel">철거하기 (비용 ${fmt(refund)}금)</button>`}</div>`;
   { const sf=safetyNote(f); if(sf) info.querySelector('.ip-head').insertAdjacentHTML('afterend',`<div class="ip-smart on" style="background:var(--panel2);color:var(--ink)">${sf}</div>`); }
   { const sn=smartNote(f); if(sn) info.querySelector('.ip-head').insertAdjacentHTML('afterend',`<div class="ip-smart${sn.on?' on':''}">${sn.text}</div>`); }
+  info.querySelectorAll('.ml-btn').forEach(b=>b.onclick=()=>{ f.line=+b.dataset.l; computeMetro(); refreshMetroBox(); renderInfo(); saveGame(false); });
   paintIllu(info.querySelector('canvas'),f.type,58,48);
   info.querySelector('.ip-x').onclick=()=>{ selId=null; deleteConfirm=false; renderInfo(); };
   if(deleteConfirm){ $('ipYes').onclick=()=>demolish(f.id); $('ipNo').onclick=()=>{ deleteConfirm=false; renderInfo(); }; }
@@ -3206,15 +3767,62 @@ function updateInfoLive(){
   const ub=$('ipUp'); if(ub){ const c=upCost(f); if(c!=null){ const ok=S.money>=c; ub.disabled=!ok; ub.textContent=ok?`Lv.${facLv(f)+1} 업그레이드 (${fmt(c)}금)`:`업그레이드 ${fmt(c)}금 · ${fmt(c-S.money)}금 부족`; } }
   const rs=$('ipRes'), dd=FAC[f.type]; if(rs) rs.textContent=`${f.residents}/${dd.residents}명${f.residents<dd.residents?' (이주 중)':''}`;
 }
+/* 철거 비용: 돈을 돌려받지 않고, 건물 크기와 투자 금액에 따라 철거 비용을 내요.
+   철거 비용 = 땅 1칸당 10금, 또는 건설·업그레이드 비용의 20% 중 더 큰 금액 */
+function demoCost(f){ const d=FAC[f.type]; return Math.max(d.w*d.h*10, Math.round(invested(f)*0.2)); }
 function demolish(id){
   const i=S.facilities.findIndex(f=>f.id===id); if(i<0) return;
-  const f=S.facilities[i], d=FAC[f.type], refund=Math.floor(invested(f)*.5);
+  const f=S.facilities[i], d=FAC[f.type], cost=demoCost(f);
+  if(!spend(cost)){ toast(`철거 비용 ${fmt(cost)}금이 부족해서 철거할 수 없어요. (${fmt(cost-S.money)}금 부족)`,'bad'); deleteConfirm=false; renderInfo(); return; }
   S.facilities.splice(i,1);
-  gain(refund); addFloat((f.x+d.w/2)*TILE,f.y*TILE+10,`+${refund}금 반환`,'#23885a');
+  addFloat((f.x+d.w/2)*TILE,f.y*TILE+10,`철거 비용 -${fmt(cost)}금`,'#cf4a40');
   if(f.residents>0) addFloat((f.x+d.w/2)*TILE,f.y*TILE+34,`-${f.residents}명 이사`,'#7a4fd6',true);
   selId=null; deleteConfirm=false; renderInfo(); refreshStats(); refreshCards();
-  toast(`${d.name}을(를) 철거하고 ${refund}금을 돌려받았어요.`.replace('을(를)',hasBatchim(d.name)?'을':'를'),'good');
+  toast(`${d.name}을(를) 철거했어요. 철거 비용 ${fmt(cost)}금을 냈어요.`.replace('을(를)',hasBatchim(d.name)?'을':'를'),'good');
   saveGame(false);
+}
+
+/* ───────── 여러 건물 한 번에 철거 ─────────
+   철거 모드: 건물을 하나씩 클릭하거나, 빈 곳에서 끌어 네모로 묶어 선택 → 한 번에 철거 (돌려받는 돈 없이 철거 비용을 내요) */
+let demoBox=null;
+function demoSel(){ return mode.kind==='demolish'?mode.sel:new Set(); }
+function toggleDemolishMode(){
+  if(!S.started) return;
+  if(mode.kind==='demolish'){ setMode({kind:'none'}); return; }
+  selId=null; deleteConfirm=false; renderInfo(); setMode({kind:'demolish',sel:new Set()});
+}
+function refreshDemoBar(){
+  const bar=$('demoBar'); if(!bar) return;
+  if(mode.kind!=='demolish'){ bar.hidden=true; $('demoBtn').classList.remove('on'); $('demoBtn').textContent='🧹 여러 건물 철거'; return; }
+  const ids=[...mode.sel].filter(id=>getFac(id)); mode.sel=new Set(ids);
+  const refund=ids.reduce((n,id)=>n+demoCost(getFac(id)),0);   // 철거 비용 합계
+  bar.hidden=false; $('demoBtn').classList.add('on'); $('demoBtn').textContent='🧹 철거 모드 끄기';
+  bar.innerHTML=`<span>🧹 <b>${ids.length}곳</b> 선택 · 철거 비용 <b>${fmt(refund)}금</b>${refund>S.money?' <b>(자금 부족)</b>':''}</span>
+    <button class="btn danger" id="demoGo" ${ids.length&&refund<=S.money?'':'disabled'}>선택한 건물 철거</button>
+    <button class="btn" id="demoClear" ${ids.length?'':'disabled'}>선택 비우기</button>
+    <button class="btn" id="demoCancel">끝내기</button>`;
+  $('demoGo').onclick=confirmDemolishMany; $('demoClear').onclick=()=>{ mode.sel.clear(); refreshDemoBar(); }; $('demoCancel').onclick=()=>setMode({kind:'none'});
+}
+function confirmDemolishMany(){
+  const fs=[...mode.sel].map(getFac).filter(Boolean); if(!fs.length) return;
+  const refund=fs.reduce((n,f)=>n+demoCost(f),0), people=fs.reduce((n,f)=>n+(f.residents||0),0);
+  const names={}; fs.forEach(f=>{ const nm=FAC[f.type].name; names[nm]=(names[nm]||0)+1; });
+  openModal(`건물 ${fs.length}곳을 철거할까요?`,`<p>${Object.entries(names).map(([n,c])=>`${esc(n)}${c>1?` ×${c}`:''}`).join(', ')}</p>
+    <p>철거 비용 <b>${fmt(refund)}금</b>을 내야 하고, 건설·업그레이드에 쓴 돈은 돌려받지 못해요.${people?` 이 건물에 살던 주민 <b>${fmt(people)}명</b>이 이사를 가요.`:''}</p><p class="note">철거한 건물은 되돌릴 수 없어요.</p>`,[
+    {label:'취소'},{label:`${fs.length}곳 철거하기`,cls:'danger',onClick:()=>demolishMany(fs.map(f=>f.id))}]);
+}
+function demolishMany(ids){
+  let total=0, n=0;
+  for(const id of ids){
+    const i=S.facilities.findIndex(f=>f.id===id); if(i<0) continue;
+    const f=S.facilities[i], d=FAC[f.type], cost=demoCost(f);
+    if(!spend(cost)){ toast(`철거 비용이 부족해서 일부만 철거했어요.`,'bad'); break; }
+    S.facilities.splice(i,1); total+=cost; n++;
+    addFloat((f.x+d.w/2)*TILE,f.y*TILE+10,`-${fmt(cost)}금`,'#cf4a40');
+  }
+  selId=null; deleteConfirm=false; renderInfo(); refreshStats(); refreshCards();
+  toast(`건물 ${n}곳을 철거했어요. 철거 비용 ${fmt(total)}금을 냈어요.`,'good');
+  setMode({kind:'none'}); saveGame(false);
 }
 
 /* ───────── PNG 저장 ───────── */
@@ -3240,6 +3848,8 @@ function exportPNG(){
   }catch(e){ toast('이미지를 저장하지 못했어요.','bad'); }
 }
 $('pngBtn').onclick=exportPNG;
+$('metroBtn').onclick=toggleUnderground;
+$('demoBtn').onclick=toggleDemolishMode;
 $('rankBtn').onclick=openRanking;
 $('quizCenter').onclick=openQuiz;
 $('rankClose').onclick=()=>{ $('rankModal').hidden=true; };
