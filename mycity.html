@@ -230,7 +230,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .inc-item.bad small{color:var(--bad);font-weight:800}
 .inc-item.go{border-color:var(--accent)}
 .inc-item.ok{border-color:var(--good);background:var(--good-soft)}
-.day-pill{display:inline-flex;align-items:center;cursor:default}
+.day-pill{display:inline-flex;align-items:center;cursor:pointer}
+.day-pill.off{background:#fff8e1;color:#8a6d00}
 .quiz-center{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:5;border:none;border-radius:16px;padding:9px 18px 8px;font-weight:900;font-size:14px;color:#2b1d00;background:linear-gradient(135deg,#ffd45c,#ffb347);box-shadow:0 8px 20px rgba(0,0,0,.22);cursor:pointer;text-align:center;line-height:1.3}
 .quiz-center small{display:block;font-size:11.5px;font-weight:700}
 .quiz-center:not(:disabled){animation:qzPulse2 1.6s ease-in-out infinite}
@@ -425,7 +426,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         <button class="tool" id="zoomIn" title="확대" aria-label="확대">＋</button>
         <button class="tool" id="zoomOut" title="축소" aria-label="축소">－</button>
         <button class="tool" id="zoomFit">전체 보기</button>
-        <span class="tool day-pill" id="dayPill">☀️ 낮</span>
+        <button class="tool day-pill" id="dayPill" title="눌러서 밤 모드를 켜고 끌 수 있어요">☀️ 낮</button>
         <button class="tool" id="rangeBtn" title="스마트 도시 관리 센터(청록)·소방서(빨강)·경찰서(파랑)의 구역을 보여 줘요">관리·안전 구역 보기</button>
         <button class="tool" id="expandBtn" title="50,000금으로 동쪽·남쪽 땅을 넓혀요">🗺 땅 넓히기 (50,000금)</button>
         <button class="tool" id="redevBtn" title="200,000금으로 도시 건물을 세련된 외형으로 바꿔요">🏙 도시 재개발 (200,000금)</button>
@@ -776,8 +777,8 @@ const UP_NOTE={
   h2:['',"수소 버스 1대를 더 운행해요.","수전해 설비를 늘려 그린 수소를 만들고, 수소 버스 1대를 더 운행해요."],
   health:['',"원격 진료실을 열어 의사와 화상으로 건강 상담을 해요.","인공지능 건강 분석으로 주민 한 사람 한 사람에게 맞춘 건강 관리를 해요."],
   biolab:['',"실험실을 늘려 신약 후보 물질을 더 빠르게 찾아요.","자동화 실험 로봇을 들여 신약 개발 기간을 크게 줄여요."],
-  fire:['',"소방차와 장비를 늘려 담당 구역이 반경 9칸으로 넓어져요.","드론 화재 감시 시스템으로 담당 구역이 반경 11칸까지 넓어져요."],
-  police:['',"순찰차를 늘려 담당 구역이 반경 9칸으로 넓어져요.","지능형 CCTV 관제로 담당 구역이 반경 11칸까지 넓어져요."],
+  fire:['',"소방차와 장비를 늘려 담당 구역이 반경 11칸으로 넓어져요.","드론 화재 감시 시스템으로 담당 구역이 반경 13칸까지 넓어져요."],
+  police:['',"순찰차를 늘려 담당 구역이 반경 11칸으로 넓어져요.","지능형 CCTV 관제로 담당 구역이 반경 13칸까지 넓어져요."],
   uam:['',"비행체 1대를 더 운항해요.","비행체 1대를 더 운항해 모두 3대가 하늘을 날아요."]
 };
 const facLv = f => f.lv||1;
@@ -804,20 +805,23 @@ function quizBonus(){ return Math.min(QUIZ_BONUS_MAX,(S.quizCorrect||0)*QUIZ_BON
 function baseIncome(f){ const d=FAC[f.type]; if(d.kind==='shop') return d.income*(1+quizBonus()); return d.tax?Math.min(40,Math.max(d.income,Math.floor(population()/10))):d.income; }   // 시청 세금은 최대 40금
 function incomeAt(f,lv){ const cl=coverLv(f); return Math.round(baseIncome(f)*UP_MULT[lv-1]*(1+lvInfo().bonus)*(1+(cl?CENTER_BONUS[cl-1]:0))); }
 /* 소방서·경찰서 담당 구역 (반경 7칸) */
-const SAFETY_RS=[280,360,440];   // 소방서·경찰서 레벨별 담당 반경: 7칸 → 9칸 → 11칸
+const SAFETY_RS=[360,440,520];   // 소방서·경찰서 레벨별 담당 반경: 9칸 → 11칸 → 13칸
+/* 점(px,py)에서 건물 네모까지의 가장 가까운 거리 — 건물 일부라도 원 안에 들어오면 담당 구역 */
+function distToFac(px,py,f){ const d=FAC[f.type], x0=f.x*TILE, y0=f.y*TILE, x1=(f.x+d.w)*TILE, y1=(f.y+d.h)*TILE; return Math.hypot(Math.max(x0-px,0,px-x1),Math.max(y0-py,0,py-y1)); }
+function stationCovers(st,f){ const [cx,cy]=facCenter(st); return distToFac(cx,cy,f)<=safetyR(st); }
 const safetyR=f=>SAFETY_RS[Math.min(3,Math.max(1,(f&&f.lv)||1))-1];
 const isStation=t=>t==='fire'||t==='police';
 const ZONE={ center:{col:'30,150,135'}, fire:{col:'229,72,77'}, police:{col:'47,111,240'} };
 function zoneOf(f){ const z=ZONE[f.type]; if(!z) return null; return {col:z.col, R:f.type==='center'?CENTER_R[(f.lv||1)-1]:safetyR(f)}; }
 function zoneTarget(o){ const k=FAC[o.type].kind; return (k==='fusion'||k==='public'||k==='house'||k==='shop')&&o.type!=='fire'&&o.type!=='police'; }
-function coveredByStation(type,wx,wy){ return S.facilities.filter(st=>st.type===type&&Math.hypot(facCenter(st)[0]-wx,facCenter(st)[1]-wy)<=safetyR(st)); }
+function coveredByStation(type,wx,wy,f){ return S.facilities.filter(st=>st.type===type&&(f?stationCovers(st,f):Math.hypot(facCenter(st)[0]-wx,facCenter(st)[1]-wy)<=safetyR(st))); }
 function safetyNote(f){
   if(f.type==='fire'||f.type==='police'){
-    const [cx,cy]=facCenter(f), n=S.facilities.filter(o=>zoneTarget(o)&&Math.hypot(facCenter(o)[0]-cx,facCenter(o)[1]-cy)<=safetyR(f)).length;
+    const [cx,cy]=facCenter(f), n=S.facilities.filter(o=>zoneTarget(o)&&distToFac(cx,cy,o)<=safetyR(f)).length;
     return `<b>${f.type==='fire'?'🚒 소방':'🚓 치안'} 담당 구역 반경 ${safetyR(f)/TILE}칸</b> · 구역 안 건물 ${n}곳을 지켜요`;
   }
   if(!zoneTarget(f)) return null;
-  const [cx,cy]=facCenter(f), fi=coveredByStation('fire',cx,cy).length>0, po=coveredByStation('police',cx,cy).length>0;
+  const [cx,cy]=facCenter(f), fi=coveredByStation('fire',cx,cy,f).length>0, po=coveredByStation('police',cx,cy,f).length>0;
   return `${fi?'🚒 소방 구역 <b>안</b>':'🚒 소방 구역 <b style="color:var(--bad)">밖</b>'} · ${po?'🚓 치안 구역 <b>안</b>':'🚓 치안 구역 <b style="color:var(--bad)">밖</b>'}`;
 }
 function smartNote(f){
@@ -833,11 +837,15 @@ function smartNote(f){
 function facIncome(f){ return incomeAt(f,facLv(f)); }
 /* 업그레이드 융합 도전: Lv.2 ← 기술 조합 다시 맞추기 / Lv.3 ← 기술의 역할 연결하기 */
 const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+/* ▼ 소방서·경찰서 업그레이드 조건: 융합 퀴즈 누적 정답 수 (Lv.2: 10개, Lv.3: 30개) */
+const STATION_QUIZ=[0,10,30];
 function upgradeFac(id){
   const f=getFac(id); if(!f||!(isFusion(f)||isStation(f.type))) return;
   const c=upCost(f); if(c==null) return;
   if(S.money<c){ toast(`업그레이드 비용이 ${fmt(c-S.money)}금 부족해요.`,'bad'); return; }
-  if(isStation(f.type)) return performUpgrade(f);
+  if(isStation(f.type)){ const need=STATION_QUIZ[facLv(f)], q=S.quizCorrect||0;
+    if(q<need){ toast(`${FAC[f.type].name} Lv.${facLv(f)+1} 업그레이드는 융합 퀴즈 정답 ${need}개가 필요해요. ${need-q}개 더 맞혀 보세요! (📚 융합 퀴즈 풀기)`,'bad'); return; }
+    return performUpgrade(f); }
   if(!$('modal').hidden) return;
   comboChallenge(f);   // Lv.2, Lv.3 모두 기술 조합 다시 맞추기
 }
@@ -2349,7 +2357,7 @@ function drawWorld(g,t,v,ui){
     if(moving){ const df=getFac(drag.id); if(df&&ZONE[df.type]) ghostZ={type:df.type,x:drag.tx,y:drag.ty,lv:facLv(df)}; }
     if(ghostZ){ const d=FAC[ghostZ.type], z=zoneOf({type:ghostZ.type,lv:ghostZ.lv}), gx=(ghostZ.x+d.w/2)*TILE, gy=(ghostZ.y+d.h/2)*TILE; circ(gx,gy,z.R,true,z.col);
       for(const o of S.facilities){ if(o.id===(moving?drag.id:-1)) continue; if(ghostZ.type==='center'?!benefits(o):!zoneTarget(o)) continue;
-        const e=FAC[o.type]; if(Math.hypot((o.x+e.w/2)*TILE-gx,(o.y+e.h/2)*TILE-gy)<=z.R){ rr(g,o.x*TILE+1,o.y*TILE+1,e.w*TILE-2,e.h*TILE-2,9); g.strokeStyle=`rgba(${z.col},.9)`; g.lineWidth=3/Math.max(.6,cam.zoom); g.stroke(); } } }
+        const e=FAC[o.type]; if((ghostZ.type==='center'?Math.hypot((o.x+e.w/2)*TILE-gx,(o.y+e.h/2)*TILE-gy):distToFac(gx,gy,o))<=z.R){ rr(g,o.x*TILE+1,o.y*TILE+1,e.w*TILE-2,e.h*TILE-2,9); g.strokeStyle=`rgba(${z.col},.9)`; g.lineWidth=3/Math.max(.6,cam.zoom); g.stroke(); } } }
   }
   if(mode.kind==='build'&&hover&&!pan){ const d=FAC[mode.type]; const tx=Math.round(hover.x/TILE-d.w/2), ty=Math.round(hover.y/TILE-d.h/2); ghost(g,mode.type,tx,ty,canPlace(mode.type,tx,ty,null)&&S.money>=d.cost,t); }
   if(mode.kind==='demolish'){
@@ -2965,7 +2973,8 @@ function dispatchIncident(inc){
   const info=INC_INFO[inc.type], now=performance.now();
   let best=null;
   const all=S.facilities.filter(f=>f.type===info.svc);
-  const inArea = info.svc==='cityhall' ? all : all.filter(st=>Math.hypot(facCenter(st)[0]-inc.wx,facCenter(st)[1]-inc.wy)<=safetyR(st));
+  const tf=inc.facId!=null?getFac(inc.facId):null;
+  const inArea = info.svc==='cityhall' ? all : all.filter(st=>tf?stationCovers(st,tf):Math.hypot(facCenter(st)[0]-inc.wx,facCenter(st)[1]-inc.wy)<=safetyR(st));
   inc.outOfArea = all.length>0 && inArea.length===0;
   if(inc.target) for(const st of inArea){
     const [cx,cy]=facCenter(st), sr=nearestRoad(cx/TILE-.5,cy/TILE-.5); if(!sr) continue;
@@ -3002,7 +3011,10 @@ function updateIncidents(dt){
       }
       if(u.i>=P.length-1){ if(u.px==null) placeAgent(u,P[P.length-1][0],P[P.length-1][1],0,0,dt); inc.state='working'; inc.workStart=now; renderIncidents(); }
     } else if(inc.state==='working'){ if(now-inc.workStart>=INC_INFO[inc.type].work) resolveIncident(inc,true); }
-    else if(inc.state==='waiting'){ if(now>=inc.deadline) resolveIncident(inc,false); }
+    else if(inc.state==='waiting'){
+      if(!inc.retryAt||now>=inc.retryAt){ inc.retryAt=now+1000; const dl=inc.deadline; dispatchIncident(inc);
+        if(inc.state==='responding'){ const info=INC_INFO[inc.type]; toast(`${info.icon} ${info.svcName}에서 ${info.unit}이 출동했어요!`,'good'); renderIncidents(); continue; } inc.deadline=dl; }
+      if(now>=inc.deadline) resolveIncident(inc,false); }
   }
   incidents=incidents.filter(i=>!(i.state==='done'&&now-i.doneAt>4000));
 }
@@ -3011,7 +3023,7 @@ function renderIncidents(){
   const now=performance.now(), list=incidents;
   if(!list.length){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
-  box.innerHTML='<div class="inc-title">🚨 사건·사고 현황</div>'+list.map(inc=>{
+  box.innerHTML='<div class="inc-title">🚨 사건·사고 현황 · 눌러서 위치 보기</div>'+list.map(inc=>{
     const info=INC_INFO[inc.type];
     const st = inc.state==='responding'?`${info.svcName} ${info.unit} 출동 중`
       : inc.state==='working'?info.working
@@ -3020,7 +3032,7 @@ function renderIncidents(){
     const cls = inc.state==='done'?(inc.ok?'ok':'bad'):inc.state==='waiting'?'bad':'go';
     return `<button class="inc-item ${cls}" data-id="${inc.id}"><span class="inc-ic">${info.icon}</span><span><b>${esc(inc.place)} ${info.name}</b><small>${st}</small></span></button>`;
   }).join('');
-  box.querySelectorAll('.inc-item').forEach(b=>b.onclick=()=>{ const inc=incidents.find(i=>i.id===+b.dataset.id); if(!inc) return; cam.ox=cw/2-inc.wx*cam.zoom; cam.oy=ch/2-inc.wy*cam.zoom; clampCam(); });
+  box.querySelectorAll('.inc-item').forEach(b=>b.onclick=()=>{ const inc=incidents.find(i=>i.id===+b.dataset.id); if(inc) focusIncident(inc); });
 }
 /* 사건·사고 그림 */
 function drawFlame(g,x,y,sz,t,k){
@@ -3152,21 +3164,26 @@ function dayInfo(t){
   else { d=(1-(p-.9)/.1)*.55; name='새벽'; icon='🌅'; }
   return {d,name,icon};
 }
+/* 밤 모드 끄기: 이 노트북에 기억돼요 */
+let nightOn=true; try{ nightOn=localStorage.getItem('myFutureCity_night')!=='off'; }catch(e){}
+function toggleNight(){ nightOn=!nightOn; try{ localStorage.setItem('myFutureCity_night',nightOn?'on':'off'); }catch(e){} updateDayPill(); toast(nightOn?'🌙 낮과 밤이 바뀌어요.':'☀️ 밤 모드를 껐어요. 항상 낮이에요.','good'); }
+function updateDayPill(){ const el=$('dayPill'); if(!el) return; if(!nightOn){ el.textContent='☀️ 밤 모드 끔'; el.classList.add('off'); return; } el.classList.remove('off'); const di=dayInfo(performance.now()); el.textContent=`${di.icon} ${di.name}`; }
+const GLOW_SPRITES={};
+function glowSprite(col){ if(GLOW_SPRITES[col]) return GLOW_SPRITES[col]; const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d');
+  const gr=x.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,`rgba(${col},1)`); gr.addColorStop(1,`rgba(${col},0)`); x.fillStyle=gr; x.fillRect(0,0,64,64); return GLOW_SPRITES[col]=c; }
 function drawNight(g,t,v){
+  if(!nightOn) return;
   const {d}=dayInfo(performance.now()); if(d<=0.01) return;
   g.save();
   g.fillStyle=`rgba(12,20,55,${d})`; g.fillRect(0,0,WORLD_W,WORLD_H);
   const k=d/.55; g.globalCompositeOperation='lighter';
-  const glow=(x,y,r,a,col)=>{ const gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(${col},${a})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); };
-  // 가로등 (도로 3칸마다)
-  const [x0,y0,x1,y1]=tileRange(v);
-  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(S.roads[idx(x,y)]&&(x+y)%3===0) glow(x*TILE+6,y*TILE+6,22,.35*k,'255,214,140');
-  // 건물 창문 불빛
+  const glow=(x,y,r,a,col)=>{ if(a<=0.01||x+r<v.x0||x-r>v.x1||y+r<v.y0||y-r>v.y1) return; g.globalAlpha=Math.min(1,a); g.drawImage(glowSprite(col),x-r,y-r,r*2,r*2); };
+  const [x0,y0,x1,y1]=tileRange(v), step=cam.zoom<.5?6:3;
+  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(S.roads[idx(x,y)]&&(x+y)%step===0) glow(x*TILE+6,y*TILE+6,22,.35*k,'255,214,140');
   for(const f of S.facilities){ const e=FAC[f.type]; if(e.kind==='decor'&&f.type!=='tower'&&f.type!=='board'&&f.type!=='fountain') continue;
     const [cx,cy]=facCenter(f), r=Math.max(e.w,e.h)*TILE*.55; glow(cx,cy,r,.45*k,'255,196,110');
     const flick=(Math.sin(t/900+f.id)+1)/2; glow(cx+e.w*6,cy-e.h*4,r*.4,.35*k*flick,'160,220,255'); }
-  // 자동차 전조등
-  const head=(a)=>{ if(!a||a.px==null) return; const ax=a.px+Math.cos(a.ang)*16, ay=a.py+Math.sin(a.ang)*16; glow(ax,ay,16,.45*k,'255,245,200'); };
+  const head=(a)=>{ if(!a||a.px==null) return; glow(a.px+Math.cos(a.ang)*16,a.py+Math.sin(a.ang)*16,16,.45*k,'255,245,200'); };
   traffic.forEach(head); buses.forEach(head); movers.forEach(m=>{ if(m.kind==='truck') head(m); });
   S.facilities.forEach(f=>{ (f.cars||[]).forEach(h=>head(h.car)); if(f.unit) head(f.unit.car); });
   incidents.forEach(i=>head(i.unit));
@@ -3175,7 +3192,7 @@ function drawNight(g,t,v){
 function maintainAgents(){
   if(!S.started) return;
   quizTick();
-  { const di=dayInfo(performance.now()), el=$('dayPill'); if(el) el.textContent=`${di.icon} ${di.name}`; }
+  updateDayPill();
   incidentTick(); if(incidents.length) renderIncidents();
   computeMetro(); refreshMetroBox();
   { const rate=Math.min(1.2,.15+population()/500); for(const L of METRO_LINES){ const P=metroPaths[L.id]; if(P&&P.ok&&trains.some(t=>t.line===L.id)) for(const f of P.stations) f.wait=Math.min(8,(f.wait||0)+rate*.6); } }
@@ -3261,6 +3278,27 @@ function zoomAt(sx,sy,factor){
 }
 const toWorld=(sx,sy)=>({x:(sx-cam.ox)/cam.zoom,y:(sy-cam.oy)/cam.zoom});
 function local(e){ const r=canvas.getBoundingClientRect(); return {sx:e.clientX-r.left,sy:e.clientY-r.top}; }
+let incPins=[];
+function drawIncidentPins(){
+  incPins=[]; const act=incidents.filter(i=>i.state!=='done'); if(!act.length||underground) return;
+  const dpr=window.devicePixelRatio||1; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const now=performance.now(), p=(now%1200)/1200, M=34;
+  for(const inc of act){
+    const info=INC_INFO[inc.type], sx=inc.wx*cam.zoom+cam.ox, sy=inc.wy*cam.zoom+cam.oy;
+    const col=inc.state==='waiting'?'#e53935':inc.state==='working'?'#ef8a3c':'#3d6fd8';
+    const off=sx<M||sx>cw-M||sy<M+40||sy>ch-M;
+    const px=Math.min(cw-M,Math.max(M,sx)), py=Math.min(ch-M,Math.max(M+40,sy));
+    if(!off){ // 화면 안: 크게 깜빡이는 표시
+      for(let k=0;k<2;k++){ const q=(p+k/2)%1; ctx.strokeStyle=col; ctx.globalAlpha=(1-q)*.8; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(sx,sy,26+q*40,0,Math.PI*2); ctx.stroke(); }
+      ctx.globalAlpha=1;
+    } else { // 화면 밖: 가장자리에 화살표
+      const a=Math.atan2(sy-py,sx-px); ctx.save(); ctx.translate(px,py); ctx.rotate(a); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(34,0); ctx.lineTo(18,-11); ctx.lineTo(18,11); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(px,py,21,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=4; ctx.stroke();
+    ctx.font=`22px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(info.icon,px,py+1);
+    incPins.push({x:px,y:py,inc});
+  }
+}
+function focusIncident(inc){ cam.zoom=clamp(Math.max(cam.zoom,1.1),minZ(),MAXZ); cam.ox=cw/2-inc.wx*cam.zoom; cam.oy=ch/2-inc.wy*cam.zoom; clampCam(); }
 function render(t){
   const dpr=window.devicePixelRatio||1;
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -3268,6 +3306,7 @@ function render(t){
   const v={x0:-cam.ox/cam.zoom,y0:-cam.oy/cam.zoom,x1:(cw-cam.ox)/cam.zoom,y1:(ch-cam.oy)/cam.zoom};
   g_shadowFrame(ctx);
   if(underground) drawUnderground(ctx,t,v); else drawWorld(ctx,t,v,true);
+  drawIncidentPins();
 }
 function g_shadowFrame(g){ g.fillStyle='rgba(30,45,70,.12)'; g.fillRect(-6,-6,viewW()+12,viewH()+12); }
 
@@ -3308,7 +3347,7 @@ function tryPlace(w,keep){
   if(d.residents>0) scheduleMigration(f);
   addFloat((tx+d.w/2)*TILE,ty*TILE+10,`-${d.cost}금`,'#cf4a40');
   if(d.kind==='house') toast(housesNeeded()>0?`${d.name} 완성! 다음 시설을 지으려면 주민 ${housesNeeded()}명분의 주거가 더 필요해요.`:`${d.name} 완성! 이제 다음 융합 시설을 지을 수 있어요.`,'good');
-  else if(type==='fire'||type==='police'){ const [cx,cy]=facCenter(f), n=S.facilities.filter(o=>zoneTarget(o)&&Math.hypot(facCenter(o)[0]-cx,facCenter(o)[1]-cy)<=safetyR(f)).length; toast(`${d.name} 완공! 반경 ${safetyR(f)/TILE}칸 담당 구역 안 건물 ${n}곳을 ${type==='fire'?'화재로부터':'범죄·사고로부터'} 지켜요. 주민 ${d.residents}명이 이주해 와요.`,'good'); }
+  else if(type==='fire'||type==='police'){ const [cx,cy]=facCenter(f), n=S.facilities.filter(o=>zoneTarget(o)&&distToFac(cx,cy,o)<=safetyR(f)).length; toast(`${d.name} 완공! 반경 ${safetyR(f)/TILE}칸 담당 구역 안 건물 ${n}곳을 ${type==='fire'?'화재로부터':'범죄·사고로부터'} 지켜요. 주민 ${d.residents}명이 이주해 와요.`,'good'); }
   else if(d.kind==='public') toast(`${d.name} 완공! ${publicReason(type)[1]}라는 소문에 주민 ${d.residents}명이 이주해 와요.`+(d.income?` 10초마다 ${facIncome(f)}금의 수익도 생겨요.`:'')+(housesNeeded()>0?` 주거 ${housesNeeded()}명분이 더 필요해요.`:''),'good');
   else if(d.kind==='shop') toast(`${d.name} 개업! 무료로 지었고, 10초마다 ${facIncome(f)}금을 벌어요.`,'good');
   else if(d.kind==='metro'){ const L=lineInfo(f.line), n=metroStations(f.line).length; toast(n<2?`${L.name} ${n}번 역 완공! ${L.name} 역을 1곳 더 지으면 노선이 생겨요. (🚇 버튼으로 노선 보기)`:`${L.name} ${n}번 역 완공! ${L.name}이 ${n}개 역으로 늘었어요.`+(S.facilities.some(q=>q.type==='subway')?'':' 차량기지를 지어야 열차가 달려요.'),'good'); }
@@ -3327,6 +3366,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(e.button===2){ if(mode.kind!=='none'){ setMode({kind:'none'}); return; } pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:true}; return; }
   if(e.button===1){ pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:true}; return; }
   if(underground){ pan={sx,sy,ox:cam.ox,oy:cam.oy,moved:false}; return; }
+  { const pin=incPins.find(q=>Math.hypot(q.x-sx,q.y-sy)<=24); if(pin){ focusIncident(pin.inc); return; } }
   if(mode.kind==='none'&&!fullyExpanded()&&w.x>=0&&w.y>=0&&w.x<WORLD_W&&w.y<WORLD_H&&(w.x>=mapW*TILE||w.y>=mapH*TILE)){ openExpand(); return; }
   if(mode.kind==='demolish'){ demoBox={x0:w.x,y0:w.y,x1:w.x,y1:w.y,sx,sy,moved:false}; return; }
   if(mode.kind==='build'){ tryPlace(w,e.shiftKey); return; }
@@ -3713,7 +3753,7 @@ function renderInfo(){
     info.innerHTML=`<div class="ip-head"><canvas></canvas><div><b>${d.name}</b><small>건설비 ${fmt(d.cost)}금 · ${d.income?'문화 시설':'공공 시설'}</small></div><button class="ip-x" aria-label="닫기">×</button></div>
       <p class="ip-val">${d.desc}</p>
       <div class="ip-row"><span>이주한 주민</span><span id="ipRes"></span></div>
-      ${isStation(f.type)?`<div class="ip-up"><div class="ip-lv"><span class="stars">${'★'.repeat(facLv(f))}${'☆'.repeat(3-facLv(f))}</span><b>Lv.${facLv(f)}</b><span class="ip-upinfo">${facLv(f)<3?`다음 레벨 구역 <b>반경 ${SAFETY_RS[facLv(f)]/TILE}칸</b>`:'최고 레벨'}</span></div>${facLv(f)<3?`<div class="ip-upnote">${UP_NOTE[f.type][facLv(f)]}</div><button class="btn gold" id="ipUp"></button>`:''}</div>`:''}
+      ${isStation(f.type)?`<div class="ip-up"><div class="ip-lv"><span class="stars">${'★'.repeat(facLv(f))}${'☆'.repeat(3-facLv(f))}</span><b>Lv.${facLv(f)}</b><span class="ip-upinfo">${facLv(f)<3?`다음 레벨 구역 <b>반경 ${SAFETY_RS[facLv(f)]/TILE}칸</b>`:'최고 레벨'}</span></div>${facLv(f)<3?`<div class="ip-upnote">${UP_NOTE[f.type][facLv(f)]}</div><div class="ip-upnote"><b>업그레이드 조건</b> 융합 퀴즈 정답 <b>${STATION_QUIZ[facLv(f)]}개</b> (지금 ${S.quizCorrect||0}개)${(S.quizCorrect||0)<STATION_QUIZ[facLv(f)]?' · 지도 위 📚 융합 퀴즈 풀기로 맞혀 보세요':' ✔'}</div><button class="btn gold" id="ipUp"></button>`:''}</div>`:''}
       ${d.income?`<div class="ip-row"><span>수익</span><b>+${facIncome(f)}금 / 10초${lvInfo().bonus?` (등급 +${Math.round(lvInfo().bonus*100)}%)`:''}</b></div><div class="ip-bar"><i id="ipBar"></i></div><div class="ip-next" id="ipNext"></div>`:''}
       <p class="ip-val" style="font-weight:800;color:var(--good)">${d.income?`${josa(publicReason(f.type)[0],'이','가')} 좋아져 주민이 늘고, ${josaRo(publicReason(f.type)[2]||'운영')} 수익도 생겨요.`:`수익은 없지만 ${josa(publicReason(f.type)[0],'이','가')} 좋아져 주민이 늘고, 도로 위 차량도 늘어나요.`}</p>
       <p class="ip-tip">끌어서 옮길 수 있어요 (이동 무료).</p>
@@ -3764,7 +3804,9 @@ function updateInfoLive(){
   const bar=$('ipBar'), nx=$('ipNext'); if(!bar||!nx) return;
   bar.style.width=Math.min(100,f.elapsed/CYCLE_MS*100)+'%';
   nx.textContent=`다음 수익까지 ${Math.max(1,Math.ceil((CYCLE_MS-f.elapsed)/1000))}초`;
-  const ub=$('ipUp'); if(ub){ const c=upCost(f); if(c!=null){ const ok=S.money>=c; ub.disabled=!ok; ub.textContent=ok?`Lv.${facLv(f)+1} 업그레이드 (${fmt(c)}금)`:`업그레이드 ${fmt(c)}금 · ${fmt(c-S.money)}금 부족`; } }
+  const ub=$('ipUp'); if(ub){ const c=upCost(f); const qNeed=isStation(f.type)?STATION_QUIZ[facLv(f)]:0, q=S.quizCorrect||0;
+    if(c!=null&&q<qNeed){ ub.disabled=true; ub.textContent=`🔒 융합 퀴즈 정답 ${q}/${qNeed}개`; }
+    else if(c!=null){ const ok=S.money>=c; ub.disabled=!ok; ub.textContent=ok?`Lv.${facLv(f)+1} 업그레이드 (${fmt(c)}금)`:`업그레이드 ${fmt(c)}금 · ${fmt(c-S.money)}금 부족`; } }
   const rs=$('ipRes'), dd=FAC[f.type]; if(rs) rs.textContent=`${f.residents}/${dd.residents}명${f.residents<dd.residents?' (이주 중)':''}`;
 }
 /* 철거 비용: 돈을 돌려받지 않고, 건물 크기와 투자 금액에 따라 철거 비용을 내요.
@@ -3848,6 +3890,7 @@ function exportPNG(){
   }catch(e){ toast('이미지를 저장하지 못했어요.','bad'); }
 }
 $('pngBtn').onclick=exportPNG;
+$('dayPill').onclick=toggleNight;
 $('metroBtn').onclick=toggleUnderground;
 $('demoBtn').onclick=toggleDemolishMode;
 $('rankBtn').onclick=openRanking;
