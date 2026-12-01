@@ -103,12 +103,30 @@ button:disabled{cursor:not-allowed}
 .fixbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b82e,#2f9e5b);transition:width .15s}
 #fixGo:active{transform:scale(.96)}
 
+/* ---------- greenhouses ---------- */
+.fnrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:1px}
+.fnrow .fn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghphone{display:flex;gap:3px;background:rgba(255,255,255,.12);border-radius:10px;padding:2px;flex:none}
+.ghphone button{border:0;background:transparent;color:#cde7d8;border-radius:8px;padding:3px 8px;font-weight:800;font-size:11.5px;font-family:inherit}
+.ghphone button span{margin-left:2px;font-size:10px}
+.ghphone button.on{background:#fff;color:#17463a}
+.shopwhere{font-weight:800;color:#b4531a;margin:-6px 0 10px}
+.sitem.ghcard{border-color:#c39b2e;background:linear-gradient(160deg,#fff4cf,#fff 60%)}
 /* ---------- ranking ---------- */
 .idrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .rankbtn{background:#efe6ff!important;border-color:#d4c2f5!important;color:#5b2fa8!important}
 .rankbox{max-width:620px}
 .rtabs{margin:4px 0 10px}
 .rtabs button{color:var(--muted)}
+#rankList .rrow{padding:5px 10px;margin-bottom:4px}
+#rankList .rrow .rk{font-size:16px}
+#rankList .rrow .rn b{font-size:13.5px}
+#rankList .rrow .rn small{font-size:12px;color:var(--ink)}
+#rankList .st b{margin-left:2px}
+.rankrule{font-size:12.5px;background:var(--chip);border-radius:10px;padding:7px 10px;margin:-6px 0 8px;line-height:1.6}
+#rankList{max-height:46vh;overflow:auto;padding-right:4px}
+.rrow .st,.rme .st{display:inline-block;margin-right:8px;white-space:nowrap}
+.rme .stats{margin:4px 0;line-height:1.9;display:flex;flex-wrap:wrap;column-gap:4px}
 .rrow{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:5px;border:2px solid transparent}
 .rrow.me{border-color:var(--leaf);background:rgba(47,158,91,.12)}
 .rrow .rk{font-size:20px;font-weight:900;text-align:center}
@@ -449,9 +467,11 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
 .stock-item button{border:0;background:#dcecfb;color:#1d65a8;border-radius:7px;padding:4px 6px;font-size:10px;font-weight:800}
 .stock-item button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:1400px){.stock-item{padding:3px 5px;gap:3px}.stock-item small{font-size:10px}}
+#topStock b{white-space:normal;font-size:12px} #topStock{max-width:420px} #topStock b{max-height:48px;overflow:auto} #quizShop .mbox{max-height:90vh;overflow:auto} #startCrops{grid-template-columns:repeat(4,1fr)} #cropSel{grid-template-columns:repeat(4,1fr)} #ecoStatus{position:absolute;bottom:8px;left:8px;z-index:4;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none} #ecoStatus span{background:#fffffff0;color:#17463a;border:1px solid #a5c9ad;border-radius:9px;padding:5px 8px;font-size:12px;font-weight:bold}
 </style>
-</head>
-<body>
+<style>#knowledgeQuiz{z-index:100} #knowledgeQuiz .mbox{max-width:650px} #quizOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px} #quizOptions button{padding:15px;border:2px solid var(--line);border-radius:13px;background:var(--chip);color:var(--ink);font-size:16px;font-weight:700;text-align:left} #quizOptions button.correct{background:#d8f2e1;border-color:#2f9e5b;color:#175b36} #quizOptions button.wrong{background:#ffe1dd;border-color:#d9443a;color:#a62a20} #quizQuestion{font-size:20px;line-height:1.7;font-weight:700} #quizFeedback{line-height:1.7;font-size:16px} body.quiz-paused #farm *{animation-play-state:paused!important} @media(max-width:500px){#quizOptions{grid-template-columns:1fr}}#topStock b{white-space:normal;font-size:12px} #topStock{max-width:420px} #topStock b{max-height:48px;overflow:auto} #quizShop .mbox{max-height:90vh;overflow:auto} #startCrops{grid-template-columns:repeat(4,1fr)} #cropSel{grid-template-columns:repeat(4,1fr)} #ecoStatus{position:absolute;bottom:8px;left:8px;z-index:4;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none} #ecoStatus span{background:#fffffff0;color:#17463a;border:1px solid #a5c9ad;border-radius:9px;padding:5px 8px;font-size:12px;font-weight:bold}
+</style></head>
+<body><div id="quizShop" class="modal hidden"><div class="mbox"><h2>🌱 퀴즈 상점</h2><p class="lead">서로 다른 문제를 3개 맞힐 때마다 새로운 씨앗이 순서대로 해금돼요. 해금 후에는 기존 모종 가격으로 재배할 수 있어요.</p><div id="quizSeedList" class="shopgrid"></div><div class="mact"><button id="quizShopClose" class="go">닫기</button></div></div></div><div id="knowledgeQuiz" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="mbox"><h2 id="quizTitle">🌱 스마트팜 지식 퀴즈</h2><p class="lead" id="quizProgress"></p><p style="color:#b47a00;font-weight:800">⏸ 게임 일시 정지 · 정답을 맞히면 씨앗 해금</p><p id="quizQuestion"></p><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><div class="mact"><button id="quizResume" class="go hidden">퀴즈 상점으로 돌아가기 ▶</button></div></div></div>
 <!-- ===== title screen ===== -->
 <div id="titleScreen">
   <svg class="tbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -518,7 +538,7 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
   </div>
   <label class="switch" title="장치 사용 비용이 들지 않아요"><input type="checkbox" id="learnMode">학습 모드</label>
   <label class="switch"><input type="checkbox" id="soundOn" checked>소리</label>
-  <button class="tbtn shopbtn" id="btnShop">🛒 상점</button>
+  <button class="tbtn rankbtn" id="btnQuizShop">🌱 퀴즈 상점</button><button class="tbtn shopbtn" id="btnShop">🛒 상점</button>
   <button class="tbtn rankbtn" id="btnRank">🏆 랭킹</button>
   <button class="tbtn" id="btnNote">📖 노트</button>
   <button class="tbtn" id="btnSave">저장</button>
@@ -736,6 +756,7 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
         <g transform="translate(822,152)"><rect x="-14" y="-8" width="28" height="14" rx="7" fill="#2f8fe0"/><text y="3" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Segoe UI,sans-serif">PRO</text></g>
         <g transform="translate(752,384)"><rect x="-14" y="-8" width="28" height="14" rx="7" fill="#2f8fe0"/><text y="3" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Segoe UI,sans-serif">PRO</text></g>
       </g>
+      <g id="ghSign" pointer-events="none"><rect x="430" y="80" width="140" height="26" rx="13" fill="#fff" stroke="#2f9e5b" stroke-width="2" opacity=".92"/><text id="ghSignTxt" x="500" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#17463a" font-family="Malgun Gothic,sans-serif">🏠 1동 온실</text></g>
       <rect id="night" x="0" y="0" width="1000" height="620" fill="#0a1734" opacity="0" pointer-events="none"/>
       <g id="ledGlow" opacity="0" pointer-events="none"></g>
       <rect id="wxTint" x="0" y="0" width="1000" height="620" fill="#ff7a2c" opacity="0" pointer-events="none"/>
@@ -773,7 +794,7 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
       </span></div>
       <div class="apphead">
         <div class="t"><h1>SMART FARM CONTROL</h1><span class="live"><i id="liveDot"></i>실시간 연결</span></div>
-        <div class="fn" id="pFarm">써니의 스마트팜</div>
+        <div class="fnrow"><div class="fn" id="pFarm">써니의 스마트팜</div><div id="ghPhone" class="ghphone hidden"></div></div>
         <div class="tiles">
           <div class="tile" id="tlM"><small>토양 습도</small><b id="rM">32%</b></div>
           <div class="tile" id="tlT"><small>온실 온도</small><b id="rT">17.0℃</b></div>
@@ -990,7 +1011,8 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
 <div class="modal hidden" id="rankModal">
   <div class="mbox rankbox">
     <h2>🏆 스마트팜 랭킹</h2>
-    <p class="lead" id="rankLead">많이 벌고, 상점 장비를 모두 갖추고, 평판을 쌓은 농장이 1등이에요!</p>
+    <p class="lead" id="rankLead"></p>
+    <p class="rankrule">순위 기준: ① 🛠️ 개발도 → ② 🧠 퀴즈 정답 → ③ 📦 주문 처리 → ④ 🌱 씨앗 종류 → ⑤ ⭐ ★★★ 수확 → ⑥ 💰 보유 자금<br><small>앞 기준이 같을 때만 다음 기준으로 비교해요.</small></p>
     <div class="seg rtabs" id="rankTabs"><button data-r="cls" class="on">우리 반</button><button data-r="grade">학년 전체</button></div>
     <div id="rankList"></div>
     <div id="rankMe"></div>
@@ -1003,6 +1025,7 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
   <div class="mbox shopbox">
     <h2>🛒 장치 업그레이드 상점</h2>
     <p class="lead">수확과 주문으로 번 돈으로 새로운 기술을 설치해 보세요. 실제 스마트팜처럼 <b>설치비와 매일 드는 유지관리비</b>가 비싸니, 꼭 필요한 기술부터 골라요. 설치한 장치는 온실에 바로 나타나요. 상점은 학습 모드에서도 돈이 들어요. <b>보유 자금: <span id="shopMoney">0금</span></b></p>
+    <p id="shopWhere" class="shopwhere"></p>
     <div class="shopgrid" id="shopGrid"></div>
     <div class="mact"><button class="go" id="btnShopClose">닫기</button></div>
   </div>
@@ -1071,6 +1094,10 @@ const CROPS={
   strawberry:{name:"딸기",temp:[16,26],moist:[55,80],nutr:[40,80],days:1.6,price:64,up:[13,8,4],yield:8,unit:"개",seed:12,regrow:74,
     harvestDesc:"붉게 익은 열매만 따기"}
 };
+CROPS.cucumber={"name": "오이", "temp": [20, 28], "moist": [60, 80], "nutr": [45, 85], "days": 1.8, "price": 126, "up": [18, 12, 6], "unit": "개", "seed": 18, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 7};
+CROPS.eggplant={"name": "가지", "temp": [22, 30], "moist": [50, 75], "nutr": [45, 85], "days": 2.2, "price": 144, "up": [24, 16, 8], "unit": "개", "seed": 20, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 6};
+CROPS.cabbage={"name": "배추", "temp": [15, 22], "moist": [55, 80], "nutr": [40, 80], "days": 1.5, "price": 90, "up": [15, 10, 5], "unit": "포기", "seed": 10, "regrow": 0, "harvestDesc": "포기째 수확", "yield": 6};
+CROPS.pumpkin={"name": "호박", "temp": [20, 28], "moist": [50, 75], "nutr": [50, 90], "days": 3, "price": 160, "up": [40, 26, 14], "unit": "개", "seed": 30, "regrow": 70, "harvestDesc": "익은 열매만 따기", "yield": 4};
 const STAGES=["모종","본잎","생장","성숙"];
 const PX=[250,335,420,505,590,675], PY=428;
 const SAVE_KEY="smartFarmLab_v1";
@@ -1078,10 +1105,23 @@ const ROBOT_HOME=910;
 const BOT_STEPS=["충전소 문 열림","로봇 이동 시작","재배 구역으로 이동","성숙한 작물 탐지","로봇팔로 수확","운반 상자에 담기","충전소로 복귀"];
 const FLOW=["센서 측정","데이터 전송","기준값 비교","제어 명령","장치 작동","환경 변화","센서 재측정"];
 
+CROPS.pepper={"name": "파프리카", "temp": [22, 28], "moist": [50, 75], "nutr": [45, 85], "days": 2.3, "price": 156, "up": [26, 17, 9], "unit": "개", "seed": 24, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 6};
+CROPS.melon={"name": "멜론", "temp": [22, 30], "moist": [50, 75], "nutr": [45, 85], "days": 3, "price": 176, "up": [44, 29, 15], "unit": "개", "seed": 32, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 4};
+CROPS.watermelon={"name": "수박", "temp": [22, 30], "moist": [50, 75], "nutr": [45, 85], "days": 3.2, "price": 192, "up": [48, 32, 17], "unit": "개", "seed": 35, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 4};
+CROPS.blueberry={"name": "블루베리", "temp": [18, 26], "moist": [50, 75], "nutr": [45, 85], "days": 2.8, "price": 207, "up": [23, 15, 8], "unit": "개", "seed": 38, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 9};
+CROPS.radish={"name": "무", "temp": [15, 23], "moist": [50, 75], "nutr": [45, 85], "days": 1.6, "price": 96, "up": [16, 11, 6], "unit": "개", "seed": 12, "regrow": 0, "harvestDesc": "포기째 수확", "yield": 6};
+CROPS.scallion={"name": "대파", "temp": [15, 25], "moist": [50, 75], "nutr": [45, 85], "days": 1.4, "price": 91, "up": [13, 9, 5], "unit": "대", "seed": 10, "regrow": 0, "harvestDesc": "포기째 수확", "yield": 7};
+CROPS.orientalmelon={"name": "참외", "temp": [22, 30], "moist": [50, 75], "nutr": [45, 85], "days": 2.6, "price": 170, "up": [34, 23, 12], "unit": "개", "seed": 28, "regrow": 72, "harvestDesc": "익은 열매만 따기", "yield": 5};
+const EXTRA_ICONS={"pepper": "🫑", "melon": "🍈", "watermelon": "🍉", "blueberry": "🫐", "radish": "🌱", "scallion": "🌿", "orientalmelon": "🍈"};
+const EXTRA_COLORS={"pepper": "#e9a72d", "melon": "#c4b66c", "watermelon": "#38894c", "blueberry": "#455baf", "radish": "#f6f5e8", "scallion": "#4e9c45", "orientalmelon": "#f5cf38"};
+const BASIC_SEEDS=["tomato","strawberry","lettuce"];
+const QUIZ_SEEDS=["cabbage", "scallion", "radish", "cucumber", "eggplant", "pepper", "pumpkin", "orientalmelon", "melon", "watermelon", "blueberry"];
+function seedUnlocked(k){return BASIC_SEEDS.includes(k)||(S.unlockedSeeds||[]).includes(k);}
+function availableSeeds(){return Object.keys(CROPS).filter(seedUnlocked);}
 function freshState(name,crop,learn){
   return {
-    farm:name||"나의 스마트팜", crop:crop||"lettuce", learn:!!learn,
-    time:1/3, speed:1, money:300, harvests:0, totalQty:0, income:0,
+    farm:name||"나의 스마트팜", crop:crop||"tomato", learn:!!learn,
+    unlockedSeeds:[], quizSeen:[], quizCorrect:[], time:1/3, speed:1, money:300, harvests:0, totalQty:0, income:0,
     moist:32, temp:17, nutr:65, stock:100, growth:0, health:100, alerted:false,
     drift:0, driftT:0, lastDay:0,
     pump:false, heater:false, cooler:false, feedLeft:0,
@@ -1101,10 +1141,10 @@ function freshState(name,crop,learn){
 }
 /* 화단(베드)마다 작물·성장도·건강도를 따로 가져요. S.crop 등은 '지금 선택한 화단'을 가리켜요 */
 function makeState(o){
-  if(!Array.isArray(o.beds)||!o.beds.length) o.beds=[{crop:o.crop||"lettuce",growth:o.growth||0,health:o.health==null?100:o.health,alerted:!!o.alerted}];
+  if(!Array.isArray(o.beds)||!o.beds.length) o.beds=[{crop:o.crop||"tomato",growth:o.growth||0,health:o.health==null?100:o.health,alerted:!!o.alerted}];
   if(o.sel==null||o.sel>=o.beds.length) o.sel=0;
   ["crop","growth","health","alerted"].forEach(k=>{delete o[k];Object.defineProperty(o,k,{get(){return o.beds[o.sel][k];},set(v){o.beds[o.sel][k]=v;},configurable:true,enumerable:false});});
-  return o;
+  o.quizCorrect=Array.isArray(o.quizCorrect)?o.quizCorrect:[]; o.unlockedSeeds=Array.isArray(o.unlockedSeeds)?o.unlockedSeeds:[]; for(const b of o.beds){if(!CROPS[b.crop]){b.crop="tomato";b.growth=0;}if(QUIZ_SEEDS.includes(b.crop)&&!o.unlockedSeeds.includes(b.crop))o.unlockedSeeds.push(b.crop);} o.orders=(o.orders||[]).filter(x=>BASIC_SEEDS.includes(x.crop)||o.unlockedSeeds.includes(x.crop)); o.rainStock=Number(o.rainStock)||0;o.battery=Number(o.battery)||0;return o;
 }
 let S=makeState(freshState());
 let started=false;
@@ -1141,6 +1181,28 @@ function flower(x,y,c,center){
   return g+`<circle r="2" fill="${center}"/></g>`;
 }
 function plantSVG(crop){
+ if(crop==='radish'||crop==='scallion'){
+ const greens=(h)=>Array.from({length:7},(_,i)=>crop==='scallion'?`<path d="M${(i-3)*2} 0 Q${(i-3)*5} ${-h*.6} ${(i-3)*6} ${-h}" stroke="${i%2?'#398c46':'#75b85b'}" stroke-width="5" stroke-linecap="round" fill="none"/>`:leaf((i-3)*19,h,8,i%2?'#559c45':'#80b957')).join('');
+ const root=crop==='radish'?'<path d="M-12 -5 Q-15 10 0 25 Q15 10 12 -5Z" fill="#faf9e9" stroke="#a8b99a"/><path d="M0 25 l-2 6" stroke="#c5b89a"/>':'<path d="M-9 3 L-6 -22 L6 -22 L9 3Z" fill="#f4f5dc" stroke="#b7caa2"/>';
+ return `<g class="s1">${greens(12)}</g><g class="s2">${greens(25)}</g><g class="s3">${greens(38)}</g><g class="s4">${root}${greens(crop==='scallion'?65:45)}</g><g class="fl"/><g class="fr"/><g class="stk"/>`;
+ }
+ if(EXTRA_ICONS[crop]){
+ const bush=crop==='blueberry', vine=['melon','orientalmelon'].includes(crop), ground=crop==='watermelon', h=bush?48:ground?24:vine?88:65;
+ const spr=leaf(-45,15,6,'#80bb55')+leaf(45,15,6,'#80bb55');
+ const foliage=(z)=> (bush||ground?[-1,0,1].map(i=>`<path d="M0 0 Q${i*15} ${-z*.5} ${i*24} ${-z}" stroke="#668344" stroke-width="3" fill="none"/>`).join(''):`<path d="M0 0 Q-12 ${-z*.5} 0 ${-z}" stroke="#538a3b" stroke-width="4" fill="none"/>`)+Array.from({length:9},(_,i)=>leaf(i%2?55:-55,ground?20:25,11,i%2?'#65a849':'#8bc65b',bush||ground?(i%3-1)*15:0,-z*(i+1)/10)).join('');
+ const fruit=(x,y)=>{let f='';if(crop==='blueberry'){for(let i=0;i<7;i++)f+=`<circle cx="${(i%3-1)*7}" cy="${Math.floor(i/3)*7}" r="4.5" class="fruit" fill="${EXTRA_COLORS[crop]}" stroke="#ffffff55"/>`;}else if(crop==='orientalmelon')f=`<ellipse class="fruit" rx="12" ry="19" fill="#f5cf38" stroke="#d8a728"/><path d="M0 -17 V17 M-6 -15 Q-12 0 -6 15 M6 -15 Q12 0 6 15" stroke="#fff6ce" stroke-width="2" fill="none"/>`;else if(crop==='pepper')f=`<path class="fruit" d="M0 -8 C-18 -14 -17 20 -5 23 Q0 18 5 23 C17 20 18 -14 0 -8Z" fill="${EXTRA_COLORS[crop]}"/><path d="M0 -8 V-15" stroke="#518337" stroke-width="4"/>`;else f=`<ellipse class="fruit" rx="${ground?22:15}" ry="${ground?14:17}" fill="${EXTRA_COLORS[crop]}"/><path d="M-8 -12 Q-16 0 -8 12 M0 -15 V15 M8 -12 Q16 0 8 12" stroke="${ground?'#205b35':'#eee2a6'}" fill="none" stroke-width="2"/>`;return `<g transform="translate(${x} ${y})">${f}</g>`;};
+ return `<g class="s1">${spr}</g><g class="s2">${foliage(h*.5)}</g><g class="s3">${foliage(h)}</g><g class="s4"></g><g class="fl">${flower(-12,-h*.7,'#fff1aa','#e0a020')}</g><g class="fr">${ground?fruit(0,-10):fruit(-13,-h*.65)+fruit(15,-h*.35)}</g><g class="stk">${vine?'<path d="M-22 0 V-105 H22 V0 M-22 -65 H22" stroke="#a78253" stroke-width="3" fill="none"/>':''}</g>`;
+ }
+
+ if(["cucumber","eggplant","cabbage","pumpkin"].includes(crop)){
+ const cab=crop==="cabbage", tall=crop==="cucumber", h=tall?110:crop==="eggplant"?78:35;
+ const spr=leaf(-45,15,6,"#80bb55")+leaf(45,15,6,"#80bb55");
+ const foliage=(height)=>`<path d="M0 0 Q-8 ${-height/2} 0 ${-height}" stroke="#4d873a" stroke-width="4" fill="none"/>`+Array.from({length:6},(_,i)=>leaf(i%2?55:-55,25,13,i%2?"#579d42":"#82bd55",0,-height*(i+1)/7)).join("");
+ const cabbage=Array.from({length:9},(_,i)=>leaf((i-4)*12,48-Math.abs(i-4)*3,17,i%2?"#cce89b":"#78ad48")).join("");
+ const fruit=(x,y)=>`<g transform="translate(${x} ${y})">`+(crop==="cucumber"?`<rect x="-6" y="-4" width="12" height="33" rx="6" fill="#438e32" stroke="#28652c"/><path d="M-2 0 V23" stroke="#a1ce68"/>`:crop==="eggplant"?`<path d="M0 0 C-8 4 -15 24 -5 30 C12 36 17 12 5 0Z" fill="#65358c"/><path d="M-7 2 L0 -5 L8 3 L0 7Z" fill="#639644"/>`:`<ellipse rx="20" ry="14" fill="#ef9226"/><ellipse rx="10" ry="14" fill="#ffb342" stroke="#d47a22"/><path d="M0 -12 V-20" stroke="#547c35" stroke-width="5"/>`)+`</g>`;
+ return `<g class="s1">${spr}</g><g class="s2">${foliage(h*.5)}</g><g class="s3">${foliage(h)}</g><g class="s4">${cab?cabbage:""}</g><g class="fl">${cab?"":flower(-12,-h*.65,crop==="eggplant"?"#b98ce4":"#ffe05a","#e0a020")}</g><g class="fr">${cab?"":crop==="pumpkin"?fruit(0,-8):fruit(-13,-h*.65)+fruit(15,-h*.35)}</g><g class="stk">${tall?'<path d="M10 0 V-125" stroke="#a78253" stroke-width="4"/>':""}</g>`;
+ }
+
   if(crop==="lettuce"){
     let s1=`<path d="M0 0 L0 -6" stroke="#7cbf4a" stroke-width="2"/>`+leaf(-55,12,5,"#a6dc6e",0,-5)+leaf(55,12,5,"#a6dc6e",0,-5);
     let s2="";[-62,-22,22,62].forEach((a,i)=>s2+=leaf(a,22,9,i%2?"url(#gLetL)":"url(#gLetD)"));
@@ -1175,11 +1237,11 @@ function rows(){return 1+(has("bed2")?1:0)+(has("bed3")?1:0);}
 function seedCost(k){return CROPS[k].seed;}
 function ensureBeds(copy){
   while(S.beds.length<rows()){
-    const used=S.beds.map(b=>b.crop), pick=Object.keys(CROPS).find(k=>!used.includes(k))||S.beds[0].crop;
+    const used=S.beds.map(b=>b.crop), pick=availableSeeds().find(k=>!used.includes(k))||S.beds[0].crop;
     S.beds.push(copy?Object.assign({},S.beds[0]):{crop:pick,growth:0,health:100,alerted:false,free:true});
   }
 }
-function cropH(c){return c==="lettuce"?28:c==="tomato"?60:8;}
+function cropH(c){return ({lettuce:28,tomato:60,strawberry:8,cucumber:60,eggplant:40,cabbage:28,pumpkin:8,pepper:40,melon:55,watermelon:8,blueberry:30,orientalmelon:55,radish:35,scallion:50})[c]||8;}
 function readyBeds(){return S.beds.map((b,r)=>b.growth>=100?r:-1).filter(r=>r>=0);}
 function gradeOf(h){return GRADES.find(g=>h>=g.min);}
 function ensureStressFilter(r){
@@ -1222,7 +1284,7 @@ function buildPlants(){
   }
 }
 function fadeIn(g,s){return clamp((g-s+3)/6,0,1);}
-const RIPEN={tomato:["#7bbf3a","#f2a531","#e53b2c"],strawberry:["#cfe7a6","#f6efcf","#e8304a"]};
+const RIPEN={...Object.fromEntries(Object.entries(EXTRA_COLORS).map(([k,v])=>[k,["#91b94b",v,v]])),pumpkin:["#91b94b","#ef9226","#ef9226"],cabbage:["#91b94b","#b5d878","#b5d878"],eggplant:["#91b94b","#65358c","#65358c"],cucumber:["#91b94b","#438e32","#438e32"],tomato:["#7bbf3a","#f2a531","#e53b2c"],strawberry:["#cfe7a6","#f6efcf","#e8304a"]};
 function hex2rgb(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
 function mix(c1,c2,t){const a=hex2rgb(c1),b=hex2rgb(c2);return `rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(",")})`;}
 function mix3(arr,t){return t<.5?mix(arr[0],arr[1],t*2):mix(arr[1],arr[2],(t-.5)*2);}
@@ -1233,9 +1295,9 @@ function bedLook(r){
   const wilt=Math.max(dryness,clamp((60-b.health)/60,0,1)*.6);
   const sc=.62+.38*Math.min(g,100)/100;
   let a;
-  if(crop==="lettuce") a={s1:1-fadeIn(g,25),s2:fadeIn(g,25)*(1-fadeIn(g,50)),s3:fadeIn(g,50)*(1-fadeIn(g,75)),s4:fadeIn(g,75),fl:0,fr:0,stk:0};
-  else a={s1:1-fadeIn(g,25),s2:fadeIn(g,25)*(1-fadeIn(g,50)),s3:fadeIn(g,50),s4:0,fl:fadeIn(g,50)*(1-fadeIn(g,82)),fr:fadeIn(g,76),stk:crop==="tomato"?fadeIn(g,22):0};
-  const fcol=crop==="lettuce"?null:mix3(RIPEN[crop],clamp((g-80)/20,0,1));
+  if(["lettuce","cabbage","radish","scallion"].includes(crop)) a={s1:1-fadeIn(g,25),s2:fadeIn(g,25)*(1-fadeIn(g,50)),s3:fadeIn(g,50)*(1-fadeIn(g,75)),s4:fadeIn(g,75),fl:0,fr:0,stk:0};
+  else a={s1:1-fadeIn(g,25),s2:fadeIn(g,25)*(1-fadeIn(g,50)),s3:fadeIn(g,50),s4:0,fl:fadeIn(g,50)*(1-fadeIn(g,82)),fr:fadeIn(g,76),stk:(crop==="tomato"||crop==="cucumber"||crop==="orientalmelon"||crop==="melon")?fadeIn(g,22):0};
+  const fcol=(["lettuce","cabbage","radish","scallion"].includes(crop))?null:mix3(RIPEN[crop],clamp((g-80)/20,0,1));
   return {g,crop,wilt,sc,a,fcol};
 }
 function renderPlants(){
@@ -1247,7 +1309,7 @@ function renderPlants(){
     const lean=(i%2?1:-1)*3*wilt;
     p.pin.setAttribute("transform",`rotate(${lean}) scale(${sc},${sc*(1-.16*wilt)})`);
     for(const k in a){ if(p.parts[k]) p.parts[k].setAttribute("opacity",a[k].toFixed(2)); }
-    if(picked[i]){ if(crop==="lettuce") p.outer.setAttribute("opacity","0"); else p.parts.fr.setAttribute("opacity","0"); }
+    if(picked[i]){ if(["lettuce","cabbage","radish","scallion"].includes(crop)) p.outer.setAttribute("opacity","0"); else p.parts.fr.setAttribute("opacity","0"); }
     else p.outer.setAttribute("opacity","1");
     if(fcol) p.fruits.forEach(f=>f.setAttribute("fill",fcol));
     p.outer.classList.toggle("ripe",g>=100&&!picked[i]);
@@ -1291,7 +1353,11 @@ function buildStatics(){
 }
 
 /* ================== CROP ICONS ================== */
-function cropIcon(c){
+function cropIcon(c){if(EXTRA_ICONS[c])return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><text x="24" y="35" font-size="30" text-anchor="middle">${EXTRA_ICONS[c]}</text></svg>`;
+ if(c==="pumpkin")return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><text x="24" y="35" font-size="31" text-anchor="middle">🎃</text></svg>`;
+ if(c==="cabbage")return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><text x="24" y="35" font-size="31" text-anchor="middle">🥬</text></svg>`;
+ if(c==="eggplant")return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><text x="24" y="35" font-size="31" text-anchor="middle">🍆</text></svg>`;
+ if(c==="cucumber")return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><text x="24" y="35" font-size="31" text-anchor="middle">🥒</text></svg>`;
   if(c==="lettuce") return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#eaf7e1"/><g transform="translate(24,36)">${[-70,-35,0,35,70].map(a=>frill(a,22,10,"url(#gLetD)","#357f2e")).join("")}${[-25,0,25].map(a=>frill(a,15,7,"#d8f5a2","#9ccf6a")).join("")}</g></svg>`;
   if(c==="tomato") return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fdeae6"/><circle cx="24" cy="27" r="13" fill="#e53b2c"/><ellipse cx="19" cy="22" rx="4" ry="2.6" fill="#fff" opacity=".45"/><path d="M24 14 l-6 -3 l5 4 l-1 -6 l2 5 l5 -4 l-3 6 l6 1z" fill="#3d9a3a"/></svg>`;
   return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fde6ea"/><path d="M24 15 C33 15 36 22 34 28 C32 35 26 40 24 41 C22 40 16 35 14 28 C12 22 15 15 24 15Z" fill="#e8304a"/><g fill="#ffe28a"><circle cx="20" cy="23" r="1.1"/><circle cx="28" cy="23" r="1.1"/><circle cx="24" cy="29" r="1.1"/><circle cx="20" cy="33" r="1"/><circle cx="28" cy="33" r="1"/></g><path d="M16 15 L24 10 L32 15 L27 17 L24 13 L21 17Z" fill="#3d9a3a"/></svg>`;
@@ -1299,18 +1365,19 @@ function cropIcon(c){
 
 /* ================== UI HELPERS ================== */
 function toast(msg,type=""){
+  if(BG_NAME) msg=`[${BG_NAME}] `+msg;
   const t=document.createElement("div"); t.className="toast "+type; t.textContent=msg; $("toast").appendChild(t);
   setTimeout(()=>{t.style.transition="opacity .4s";t.style.opacity="0";setTimeout(()=>t.remove(),400);},2600);
   while($("toast").children.length>3) $("toast").firstChild.remove();
 }
 function clock(){const f=S.time%1;const m=Math.floor(f*1440);return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;}
 function dayNum(){return Math.floor(S.time)+1;}
-function addLog(msg){S.log.unshift({t:`${dayNum()}일 ${clock()}`,m:msg}); if(S.log.length>30) S.log.pop(); renderLog();}
+function addLog(msg){if(BG_NAME)msg=`[${BG_NAME}] `+msg;S.log.unshift({t:`${dayNum()}일 ${clock()}`,m:msg}); if(S.log.length>30) S.log.pop(); renderLog();}
 function renderLog(){$("logList").innerHTML=S.log.slice(0,12).map(l=>`<li><em>${l.t}</em>${l.m}</li>`).join("")||`<li>아직 기록이 없어요. 장치를 작동해 보세요.</li>`;}
 
 /* flow animation */
 let flowTimer=null;
-function runFlow(msg,steps){
+function runFlow(msg,steps){if(BG)return;
   steps=steps||[0,1,2,3,4,5,6];
   const nodes=[...document.querySelectorAll(".fnode")];
   clearInterval(flowTimer); nodes.forEach(n=>n.classList.remove("on","ping"));
@@ -1322,14 +1389,14 @@ function runFlow(msg,steps){
     else{clearInterval(flowTimer);flowTimer=null;nodes.forEach(n=>n.classList.remove("on"));}
   },330);
 }
-function pingFlow(){
+function pingFlow(){if(BG)return;
   if(flowTimer) return;
   const nodes=document.querySelectorAll(".fnode");
   nodes[0].classList.add("ping");nodes[1].classList.add("ping");nodes[6].classList.add("ping");
   setTimeout(()=>{nodes[0].classList.remove("ping");nodes[1].classList.remove("ping");nodes[6].classList.remove("ping");},450);
 }
-function wifiPulse(){const w=$("wifi");w.classList.remove("send");void w.getBoundingClientRect();w.classList.add("send");const d=$("liveDot");d.classList.remove("blink");void d.offsetWidth;d.classList.add("blink");}
-function ctrlText(t){$("ctrlTxt").textContent=t;}
+function wifiPulse(){if(BG)return;const w=$("wifi");w.classList.remove("send");void w.getBoundingClientRect();w.classList.add("send");const d=$("liveDot");d.classList.remove("blink");void d.offsetWidth;d.classList.add("blink");}
+function ctrlText(t){if(BG)return;$("ctrlTxt").textContent=t;}
 
 /* ================== MONEY ================== */
 let brokeWarned=false;
@@ -1368,26 +1435,36 @@ function setCooler(on,src){
 }
 function feed(src){
   if(S.feedLeft>0) return false;
-  if(S.stock<8){ toast("영양액 저장량이 부족해요. ‘영양액 보충’을 눌러 채워 주세요.","warn"); return false; }
-  S.stock-=8; S.feedLeft=15;
+  if(S.stock<(has("recycle")?4:8)){ toast("영양액 저장량이 부족해요. ‘영양액 보충’을 눌러 채워 주세요.","warn"); return false; }
+  S.stock-=(has("recycle")?4:8); S.feedLeft=15;
   addLog(`${src==="auto"?"[자동] ":"[수동] "}영양액 공급 (+15)`);
   return true;
 }
 
 /* ================== UPGRADES ================== */
 const UPGRADES=[
+{id:"autonutri",icon:"🧪",name:"자동 영양액 공급 장치",price:250,upkeep:3,eff:"영양 부족 시 자동 공급",desc:"설치하면 자동 공급을 사용할 수 있어요."},
+{id:"rainwater",icon:"💧",name:"빗물 재활용 시스템",price:300,upkeep:2,eff:"저장된 빗물로 무료 급수",desc:"장마에 빗물을 모아 급수에 사용해요."},
+{id:"recycle",icon:"♻️",name:"양액 순환 시스템",price:400,upkeep:3,eff:"영양액 소비량과 보충 비용 절반",desc:"양액을 정화해 다시 사용해요."},
+{id:"ess",icon:"🔋",name:"태양광 에너지 저장 장치",price:450,upkeep:3,req:"solar",eff:"밤에도 저장 전력으로 전기료 절약",desc:"낮에 충전하고 밤에 사용해요."},
+{id:"cold",icon:"❄️",name:"스마트 저온 창고",price:500,upkeep:4,eff:"모든 작물 판매 및 납품 개당 +1금",desc:"신선도를 유지해 더 높은 가격에 판매해요."},
   {id:"bed2",icon:"🧱",name:"화단 추가 ①",price:250,upkeep:4,eff:"화단이 2개가 되어 두 가지 작물을 함께 키울 수 있어요.",desc:"온실 하나라 온도·습도는 함께 써요. 적정 환경이 비슷한 작물끼리 심어야 둘 다 잘 자라요. 작물이 늘면 물·영양분도 빨리 줄어요."},
-  {id:"bed3",icon:"🏗️",name:"화단 추가 ②",price:450,upkeep:6,req:"bed2",eff:"화단이 3개가 되어 세 작물을 모두 키울 수 있어요.",desc:"대규모 농장 완성! 대형 마트·수출 회사의 큰 주문이 들어와요."},
+  {id:"bed3",icon:"🏗️",name:"화단 추가 ②",price:450,upkeep:6,req:"bed2",eff:"화단이 3개가 되어 서로 다른 작물 3종을 동시에 키울 수 있어요.",desc:"대규모 농장 완성! 대형 마트·수출 회사의 큰 주문이 들어와요."},
   {id:"drone",icon:"🚁",name:"방제 드론",price:180,upkeep:3,eff:"해충을 자동으로 찾아 퇴치해요.",desc:"카메라로 해충을 찾아 필요한 곳에만 약을 뿌리는 드론이에요. 약을 덜 쓰는 정밀 농업 기술이에요."},
   {id:"autoharv",icon:"🤖",name:"자동 수확 시스템",price:250,upkeep:4,eff:"작물이 다 익으면 로봇이 스스로 수확해요.",desc:"카메라 센서가 익은 정도를 판단해 로봇에 수확 명령을 내려요. 사람 손 없이 돌아가는 완전 자동화예요."},
   {id:"sensor",icon:"📡",name:"정밀 센서",price:80,upkeep:1,eff:"센서가 2배 자주 측정해요.",desc:"측정이 잦아지면 자동 제어가 더 빨리 반응해 기준값을 넘는 시간이 줄어요."},
-  {id:"solar",icon:"☀️",name:"태양광 패널",price:160,upkeep:2,eff:"물·전기 사용 비용이 절반으로 줄어요.",desc:"햇빛으로 전기를 만들어 펌프와 냉난방 장치에 써요. 신재생 에너지 기술이에요."},
+  {id:"solar",icon:"☀️",name:"태양광 패널",price:160,upkeep:2,eff:"낮에 물·전기 사용 비용이 절반으로 줄어요.",desc:"햇빛으로 전기를 만들어 펌프와 냉난방 장치에 써요. 신재생 에너지 기술이에요."},
   {id:"curtain",icon:"🧣",name:"보온 커튼",price:100,upkeep:1,eff:"밤에 온실 열이 덜 빠져나가요.",desc:"밤이 되면 커튼이 펼쳐져 난방 효율이 좋아지고 한파에 강해져요."},
   {id:"shade",icon:"🕶️",name:"차광막",price:100,upkeep:1,eff:"햇빛 열을 절반으로 줄여요.",desc:"강한 햇빛을 가려 낮과 폭염 때 온실이 덜 뜨거워져요."},
   {id:"led",icon:"💡",name:"LED 생장등",price:200,upkeep:3,eff:"밤과 흐린 날에도 성장이 느려지지 않아요.",desc:"식물이 광합성에 쓰는 빛을 비춰 줘요. 빛이 부족한 장마에 특히 좋아요."},
   {id:"turbo",icon:"⚡",name:"고속 수확 로봇",price:100,upkeep:2,eff:"수확 로봇이 1.7배 빨라져요.",desc:"모터와 경로 계획 프로그램을 업그레이드한 로봇이에요."}
 ];
-const has=id=>!!(S.up&&S.up[id]);
+/* 설치한 기술은 그 온실에만 적용돼요. 단, 저온 창고는 창고(모든 온실 공용)에 붙어 있어 어느 온실에서 사도 공용이에요 */
+const GLOBAL_UP=["cold"];
+const has=id=>{ if(S.up&&S.up[id]) return true;
+  if(GLOBAL_UP.includes(id)&&S.ghs) return S.ghs.some((g,i)=>i!==S.ghActive&&g.up&&g.up[id]);
+  return false; };
+function allUps(){ if(!S.ghs||!S.ghs.length) return [S.up||{}]; return S.ghs.map((g,i)=>i===S.ghActive?(S.up||{}):(g.up||{})); }
 function buildUpgradeArt(){
   const roofY=x=>{const t=(x-40)/920;return 130-240*t*(1-t);};
   // solar panels on left roof
@@ -1409,13 +1486,17 @@ function buildUpgradeArt(){
 }
 function renderShop(){
   $("shopMoney").textContent=Math.floor(S.money)+"금";
-  $("shopGrid").innerHTML=UPGRADES.map(u=>{const own=has(u.id);const short=u.price-Math.floor(S.money);const lock=u.req&&!has(u.req);
-    return `<div class="sitem ${own?"own":""}"><div class="si"><span>${u.icon}</span><div><b>${u.name}</b><br><small>${u.price}금</small></div></div><p class="eff">${u.eff}</p><p>${u.desc}</p><p class="upk">🔧 유지관리비 하루 ${u.upkeep}금</p><button data-u="${u.id}" ${own||short>0||lock?"disabled":""}>${own?"✅ 설치 완료":lock?"🔒 먼저 ‘화단 추가 ①’ 설치":short>0?`${short}금 더 필요해요`:`설치하기 (${u.price}금)`}</button></div>`;}).join("");
+  ensureGhs();
+  if($("shopWhere")) $("shopWhere").textContent=S.ghs.length>1?`🏠 지금 ${ghName(S.ghActive)}에 설치돼요. 다른 온실은 그 온실로 이동해서 따로 사야 해요.`:"";
+  const ghN=S.ghs.length, ghShort=GH_PRICE-Math.floor(S.money);
+  const ghCard=`<div class="sitem ghcard ${ghN>=GH_MAX?"own":""}"><div class="si"><span>🏗️</span><div><b>온실 한 동 더 짓기</b><br><small>${GH_PRICE}금</small></div></div><p class="eff">온실이 ${ghN+1}동이 되어 작물을 따로 키울 수 있어요.</p><p>새 온실은 빈 땅에서 시작해요. 온도·습도·작물·장치가 모두 따로이고, 상점 기술도 그 온실에 새로 설치해야 해요. 스마트폰 위쪽 ‘온실1 / 온실2’ 버튼으로 오가며 관리해요.</p><p class="upk">🔧 기본 관리비 하루 ${GH_UPKEEP}금 (+ 그 온실의 자동 제어 유지비)</p><button data-gh="build" ${ghN>=GH_MAX||ghShort>0?"disabled":""}>${ghN>=GH_MAX?"✅ 증축 완료":ghShort>0?`${ghShort}금 더 필요해요`:`증축하기 (${GH_PRICE}금)`}</button></div>`;
+  $("shopGrid").innerHTML=ghCard+UPGRADES.map(u=>{const own=has(u.id);const short=u.price-Math.floor(S.money);const lock=u.req&&!has(u.req);
+    return `<div class="sitem ${own?"own":""}"><div class="si"><span>${u.icon}</span><div><b>${u.name}</b><br><small>${u.price}금</small></div></div><p class="eff">${u.eff}</p><p>${u.desc}</p><p class="upk">🔧 유지관리비 하루 ${u.upkeep}금</p><button data-u="${u.id}" ${own||short>0||lock?"disabled":""}>${own?"✅ 설치 완료":lock?`🔒 먼저 ${UPGRADES.find(x=>x.id===u.req).name} 설치`:short>0?`${short}금 더 필요해요`:`설치하기 (${u.price}금)`}</button></div>`;}).join("");
 }
 function buyUpgrade(id){
   const u=UPGRADES.find(x=>x.id===id); if(!u||has(id)||S.money<u.price||(u.req&&!has(u.req))) return;
   if((id==="bed2"||id==="bed3")&&bot.busy){toast("수확 로봇이 돌아온 뒤에 확장할 수 있어요.","warn");return;}
-  S.money-=u.price; S.up[id]=true;
+  S.money-=u.price; S.up[id]=true; if(id==="autonutri")S.nAuto=true;lastOrderKey="";
   addLog(`${u.name} 설치 (-${u.price}금)`); toast(`${u.icon} ${u.name} 설치 완료! ${u.eff}`,"ok"); sfx("level");
   renderShop(); renderUpList(); sendStatus("shop");
   if(id==="sensor") wifiPulse();
@@ -1428,11 +1509,12 @@ function buyUpgrade(id){
   if(id==="autoharv") renderRanges();
 }
 /* ================== 유지관리비 ================== */
-const AUTO_FEE=[["wAuto","자동 급수 시스템",2],["tAuto","자동 온도 관리",3],["nAuto","영양액 자동 공급",1]];
+const AUTO_FEE=[["wAuto","자동 급수 시스템",2],["tAuto","자동 온도 관리",3]];
 function upkeepItems(){
   const L=[];
   AUTO_FEE.forEach(([k,n,c])=>{if(S[k])L.push([n,c]);});
-  UPGRADES.forEach(u=>{if(has(u.id))L.push([u.icon+" "+u.name,u.upkeep]);});
+  if(S.annex) L.push(["🏗️ 증축 온실 기본 관리비",GH_UPKEEP]);
+  UPGRADES.forEach(u=>{if(S.up&&S.up[u.id])L.push([u.icon+" "+u.name,u.upkeep]);});   // 이 온실에 설치한 기술만
   return L;
 }
 function upkeepPerDay(){return upkeepItems().reduce((a,x)=>a+x[1],0);}
@@ -1508,11 +1590,12 @@ function renderWeatherUI(){
 }
 
 /* ================== ORDERS ================== */
-const CUSTOMERS={
+const CUSTOMERS={pumpkin:[["🏪","호박 전문 가게","신선한 호박가 필요해요!"],["🍽️","식당","호박 요리를 만들어요!"]],cabbage:[["🏪","배추 전문 가게","신선한 배추가 필요해요!"],["🍽️","식당","배추 요리를 만들어요!"]],eggplant:[["🏪","가지 전문 가게","신선한 가지가 필요해요!"],["🍽️","식당","가지 요리를 만들어요!"]],cucumber:[["🏪","오이 전문 가게","신선한 오이가 필요해요!"],["🍽️","식당","오이 요리를 만들어요!"]],
   lettuce:[["🏫","학교 급식실","비빔밥에 넣을 상추가 필요해요!"],["🥗","샐러드 카페","아삭한 샐러드를 만들고 싶어요."],["👵","반찬 가게 할머니","쌈 채소로 팔 거란다."],["🛒","동네 마트","채소 코너를 채워 주세요."]],
   tomato:[["🍕","피자 가게","직접 토마토소스를 끓일 거예요!"],["🏫","학교 급식실","샐러드용 토마토 부탁해요."],["🛒","동네 마트","빨갛게 익은 토마토가 필요해요."],["🍝","파스타 식당","생토마토 파스타 재료예요."]],
   strawberry:[["🍰","케이크 가게","생크림 케이크에 올릴 딸기예요!"],["🧃","과일 주스 가게","딸기 주스를 만들 거예요."],["🛒","동네 마트","딸기 특가 행사를 해요."],["🎁","선물 가게","예쁜 딸기 선물 상자를 만들어요."]]
 };
+for(const k of Object.keys(EXTRA_ICONS))CUSTOMERS[k]=[["🏪","동네 마트",CROPS[k].name+" 주문합니다!"],["🍽️","식당",CROPS[k].name+" 요리 재료가 필요해요!"]];
 const GRADE_REQ=["★★★ 최상품만","★★☆ 상품 이상","품질 상관없음"];
 const GSTAR=["★★★","★★☆","★☆☆"];
 /* 단골 손님: 같은 손님 주문을 3번 완료하면 단골이 되어 보상 +20% */
@@ -1528,14 +1611,14 @@ const VIPS=[
 function vipUnlocked(){return VIPS.filter(v=>S.rep>=v.rep);}
 function newVipOrder(){
   const pool=vipUnlocked().filter(v=>!S.orders.some(o=>o.who===v.who)); if(!pool.length) return null;
-  const v=pool[Math.floor(Math.random()*pool.length)], crop=v.crops[Math.floor(Math.random()*v.crops.length)], c=CROPS[crop];
+  const v=pool[Math.floor(Math.random()*pool.length)], crop=v.crops.filter(seedUnlocked)[Math.floor(Math.random()*v.crops.filter(seedUnlocked).length)], c=CROPS[crop];
   const mult=v.big?Math.max(2,rows()*2):1+Math.floor(Math.random()*2);
   const reward=Math.round(c.yield*mult*c.up[0]*v.k/5)*5;
   return {id:++S.oseq,crop,qty:c.yield*mult,prog:0,g:0,reward,av:v.av,who:v.who,say:v.say,vip:true,repBonus:v.bonus};
 }
 function newOrder(force){
   if(!force&&!S.orders.some(o=>o.vip)&&vipUnlocked().length&&Math.random()<.35){const vo=newVipOrder(); if(vo) return vo;}
-  const ks=Object.keys(CROPS);const crop=force||ks[Math.floor(Math.random()*ks.length)];const c=CROPS[crop];
+  const ks=availableSeeds();const crop=force||ks[Math.floor(Math.random()*ks.length)];const c=CROPS[crop];
   const maxM=rows()*2; const mult=Math.random()<.4?1:2+Math.floor(Math.random()*(maxM-1)); const r=Math.random(); const g=r<.3?2:r<.72?1:0;
   const BIG=[["🏬","대형 마트","전국 매장에 깔 만큼 대량으로 필요해요!"],["🚢","농산물 수출 회사","해외로 수출할 물량이에요."],["🍱","도시락 공장","하루에 도시락 수천 개를 만들어요."]];
   const cu=mult>=3?BIG[Math.floor(Math.random()*BIG.length)]:CUSTOMERS[crop][Math.floor(Math.random()*CUSTOMERS[crop].length)];
@@ -1549,12 +1632,13 @@ function orderTick(){
 /* 창고 */
 function inv(c){if(!S.inv)S.inv={};if(!S.inv[c])S.inv[c]=[0,0,0];return S.inv[c];}
 function invTotal(c){return inv(c).reduce((a,b)=>a+b,0);}
-function unitPrice(c,gi){return CROPS[c].up[gi];}
-function priceLine(k){const c=CROPS[k];return c.up.map((p,gi)=>`${GSTAR[gi]} ${p}금`).join(" · ")+` (1${c.unit})`;}
+function unitPrice(c,gi){return CROPS[c].up[gi]+(has("cold")?1:0);}
+function priceLine(k){const c=CROPS[k];return c.up.map((p,gi)=>`${GSTAR[gi]} ${unitPrice(k,gi)}금`).join(" · ")+` (1${c.unit})`;}
 function marketValue(c){return Math.round(inv(c).reduce((a,n,gi)=>a+n*unitPrice(c,gi),0));}
 function availFor(o){const v=inv(o.crop);let n=0;for(let gi=0;gi<=o.g;gi++)n+=v[gi];return n;}
 function earn(n){const b=levelOf(S.income);S.money+=n;S.income+=n;const a=levelOf(S.income);
   if(a>b) setTimeout(()=>{toast(`🎉 농장 레벨 ${a} 달성!`,"ok");addLog(`농장 레벨 ${a} 달성`);sfx("level");},900);}
+function orderReward(o){return o.reward+(has("cold")?o.qty:0);}
 function deliver(id){
   const o=S.orders.find(x=>x.id===id); if(!o) return;
   const c=CROPS[o.crop], v=inv(o.crop); let need=o.qty-o.prog, put=0;
@@ -1565,11 +1649,11 @@ function deliver(id){
   if(o.prog>=o.qty){
     S.orders=S.orders.filter(x=>x!==o); S.orderNext=Math.max(S.orderNext,S.time+0.3);
     const repBefore=S.rep, repGain=(3-o.g)+(o.repBonus||0);
-    earn(o.reward); S.rep+=repGain; S.ordersDone++;
+    earn(orderReward(o)); S.rep+=repGain; S.ordersDone++;
     if(!S.cust) S.cust={}; S.cust[o.who]=custN(o.who)+1;
     const nowLoyal=!o.vip&&S.cust[o.who]===LOYAL_N;
-    celebrate(o.vip?"👑 VIP 주문 완료!":"주문 완료!",`${o.av} ${o.who} · 평판 +${repGain}`,`+${o.reward}금`); confetti(500,300,o.vip?60:34); sfx("win");
-    addLog(`주문 완료: ${o.who} ${c.name} ${o.qty}${c.unit}, +${o.reward}금`); sendStatus("order");
+    celebrate(o.vip?"👑 VIP 주문 완료!":"주문 완료!",`${o.av} ${o.who} · 평판 +${repGain}`,`+${orderReward(o)}금`); confetti(500,300,o.vip?60:34); sfx("win");
+    addLog(`주문 완료: ${o.who} ${c.name} ${o.qty}${c.unit}, +${orderReward(o)}금`); sendStatus("order");
     let delay=2300;
     if(nowLoyal){setTimeout(()=>{celebrate("단골 손님이 생겼어요!",`${o.av} ${o.who}`,"⭐ 단골");sfx("level");toast(`⭐ ${o.who}이(가) 단골이 됐어요! 앞으로 이 손님 주문은 보상이 20% 더 많아요.`,"ok");addLog(`단골 손님: ${o.who}`);},delay);delay+=2300;}
     VIPS.forEach(v=>{if(repBefore<v.rep&&S.rep>=v.rep){setTimeout(()=>{celebrate("VIP 손님 해금!",`${v.av} ${v.who}`,"👑");confetti(500,300,50);sfx("level");toast(`👑 평판 ${v.rep} 달성! ${v.who}이(가) 최상품을 찾아와요. 보상이 아주 커요!`,"ok");addLog(`VIP 해금: ${v.who}`);
@@ -1585,8 +1669,8 @@ function sellCrop(cr){
 }
 let lastOrderKey="";
 function renderOrders(){
-  const ks=Object.keys(CROPS);
-  const key=JSON.stringify(S.inv)+S.orders.map(o=>o.id+":"+o.prog).join("|")+"r"+S.rep+JSON.stringify(S.cust||{});
+  const ks=availableSeeds();
+  const key=availableSeeds().join()+JSON.stringify(S.inv)+S.orders.map(o=>o.id+":"+o.prog).join("|")+"r"+S.rep+JSON.stringify(S.cust||{});
   const ready=S.orders.filter(o=>availFor(o)>0).length;
   $("oBadge").textContent=ready||S.orders.length; $("oBadge").classList.toggle("hot",ready>0);
   $("oRep").textContent="★ "+S.rep; $("oDone").textContent=S.ordersDone+"건";
@@ -1601,7 +1685,7 @@ function renderOrders(){
   $("orderList").innerHTML=S.orders.length?S.orders.map(o=>{const c=CROPS[o.crop];const av=availFor(o);const need=o.qty-o.prog;const put=Math.min(av,need);
     const mv=Math.round(o.qty*unitPrice(o.crop,Math.min(o.g,1)));
     const n=custN(o.who), tag=o.vip?`<span class="otag vip">👑 VIP · 평판 +${3+(o.repBonus||0)}</span>`:isLoyal(o.who)?`<span class="otag loyal">⭐ 단골${o.loyal?" · 보상 +20%":""}</span>`:`<span class="otag">${"♥".repeat(n)}${"♡".repeat(LOYAL_N-n)} 단골까지 ${LOYAL_N-n}번</span>`;
-    return `<div class="card order ${av?"match":""} ${o.vip?"vip":""}"><div class="ohead"><span class="oav">${o.av}</span><div><b>${o.who}</b>${tag}<small>“${o.say}”</small></div><span class="orew">+${o.reward}금</span></div>
+    return `<div class="card order ${av?"match":""} ${o.vip?"vip":""}"><div class="ohead"><span class="oav">${o.av}</span><div><b>${o.who}</b>${tag}<small>“${o.say}”</small></div><span class="orew">+${orderReward(o)}금</span></div>
     <div class="oreq">${cropIcon(o.crop)}${c.name} ${o.qty}${c.unit} · ${GRADE_REQ[o.g]}</div>
     <div class="hbar"><span>납품</span><div class="tr"><i style="width:${o.prog/o.qty*100}%;background:#f5b82e"></i></div><em>${o.prog}/${o.qty}</em></div>
     <button class="act ${av?"green":"ghost"} wide" data-deliver="${o.id}" ${av?"":"disabled"}>${av?`📦 납품하기 (${put}${c.unit} 보내기)`:`창고에 맞는 ${c.name}가 없어요`}</button>
@@ -1611,7 +1695,8 @@ function renderOrders(){
 /* ================== PESTS ================== */
 function bugSpot(){
   if(!SLOTS.length) return {x:500,y:400};
-  const sl=SLOTS[Math.floor(Math.random()*SLOTS.length)], b=S.beds[sl.r];
+  const ok=SLOTS.filter(x=>x.r<S.beds.length); if(!ok.length) return {r:0,x:500,y:400};
+  const sl=ok[Math.floor(Math.random()*ok.length)], b=S.beds[sl.r];
   const h=b.crop==="lettuce"?30:b.crop==="tomato"?100:34;
   return {r:sl.r,x:Math.round(sl.x+(Math.random()*36-18)*sl.k),y:Math.round(sl.y-(8+Math.random()*h*Math.min(1,.4+b.growth/100))*sl.k)};
 }
@@ -1628,8 +1713,8 @@ function killBug(id,byDrone){
   const i=S.bugs.findIndex(b=>b.id===id); if(i<0) return;
   const b=S.bugs[i]; S.bugs.splice(i,1); lastBugKey=""; S.bugsCaught++;
   const g=$("floats");
-  if(byDrone){const d=svgEl("g",{transform:`translate(${b.x},${b.y-22})`},g);d.innerHTML=`<g class="drone"><rect x="-12" y="-4" width="24" height="8" rx="4" fill="#2c3e48"/><line x1="-18" y1="-6" x2="-6" y2="-6" stroke="#5d6d7a" stroke-width="2"/><line x1="6" y1="-6" x2="18" y2="-6" stroke="#5d6d7a" stroke-width="2"/><circle cx="0" cy="6" r="3" fill="#5ff2ff"/></g>`;setTimeout(()=>d.remove(),700);}
-  const sq=svgEl("g",{transform:`translate(${b.x},${b.y})`},g);svgEl("circle",{r:9,fill:"#b9e27a",class:"squash"},sq);setTimeout(()=>sq.remove(),500);
+  if(byDrone&&!BG){const d=svgEl("g",{transform:`translate(${b.x},${b.y-22})`},g);d.innerHTML=`<g class="drone"><rect x="-12" y="-4" width="24" height="8" rx="4" fill="#2c3e48"/><line x1="-18" y1="-6" x2="-6" y2="-6" stroke="#5d6d7a" stroke-width="2"/><line x1="6" y1="-6" x2="18" y2="-6" stroke="#5d6d7a" stroke-width="2"/><circle cx="0" cy="6" r="3" fill="#5ff2ff"/></g>`;setTimeout(()=>d.remove(),700);}
+  if(!BG){const sq=svgEl("g",{transform:`translate(${b.x},${b.y})`},g);svgEl("circle",{r:9,fill:"#b9e27a",class:"squash"},sq);setTimeout(()=>sq.remove(),500);}
   if(!byDrone){earn(1);floatText("+1금",b.x,b.y-12,"small");sfx("pick",S.bugsCaught%6);}
   if(!S.bugs.length){S.bugNext=S.time+.9+Math.random()*.9;toast(byDrone?"🚁 방제 드론이 해충을 모두 퇴치했어요!":"🎉 해충 퇴치 완료! 작물이 다시 건강해져요.","ok");addLog(byDrone?"드론 방제 완료":"해충 퇴치 완료");}
 }
@@ -1707,16 +1792,118 @@ function envFactors(crop){
   const fit=(v,[lo,hi],soft)=>v>=lo&&v<=hi?1:Math.max(0,1-(v<lo?lo-v:v-hi)/soft);
   return {m:fit(S.moist,c.moist,30),t:fit(S.temp,c.temp,12),n:fit(S.nutr,c.nutr,40)};
 }
-let sampleAcc=0;
+/* ================== 온실 여러 동 ==================
+   S에는 '지금 보고 있는 온실'의 환경이 들어 있어요.
+   다른 온실의 환경은 S.ghs[번호]에 보관하고, 잠깐씩 바꿔 끼워서 계산해요.
+   설치한 기술(S.up)·창고·돈·주문·날씨는 모든 온실이 함께 써요. */
+const GH_PRICE=5000, GH_UPKEEP=8, GH_MAX=2;
+const GH_KEYS=["up","moist","temp","nutr","stock","pump","heater","cooler","feedLeft","wMode","wAuto","wStart","wStop","tMode","tAuto","tMin","tMax","nAuto","nThr","acc","read","beds","sel","bugs","bugSeq","bugNext","bugGrow","droneNext","fault","faultNext","maintAcc","lastBill","lastDay","sampleAcc","rainStock","battery","annex"];
+let BG=false, BG_NAME="";
+function ghName(i){return `온실${i+1}`;}
+function storeGh(i){const g=S.ghs[i]||(S.ghs[i]={});GH_KEYS.forEach(k=>{g[k]=S[k];});}
+function loadGh(i){const g=S.ghs[i];GH_KEYS.forEach(k=>{if(k in g)S[k]=g[k];});}
+function ensureGhs(){
+  if(!Array.isArray(S.ghs)||!S.ghs.length){S.ghs=[{}];S.ghActive=0;storeGh(0);}
+  if(S.ghActive==null||S.ghActive>=S.ghs.length)S.ghActive=0;
+  if(S.sampleAcc==null)S.sampleAcc=0;
+  // 예전 저장 파일: 기술이 모든 온실 공용이었다면 → 온실1 것으로 옮기고, 증축 온실은 새로 사도록
+  if(!("up" in S.ghs[0])){const shared=S.up||{};S.ghs.forEach((g,i)=>{g.up=i===0?shared:{};});S.up=S.ghs[S.ghActive].up;}
+}
+function newGhState(){
+  const beds=[{crop:availableSeeds()[0],growth:0,health:100,alerted:false,free:true}];   // 새 온실은 빈 땅에서 시작: 첫 모종은 무료로 직접 골라 심어요
+  return {up:{},moist:45,temp:S.temp,nutr:60,stock:100,pump:false,heater:false,cooler:false,feedLeft:0,
+    wMode:"manual",wAuto:false,wStart:40,wStop:60,tMode:"manual",tAuto:false,tMin:20,tMax:26,nAuto:false,nThr:45,
+    acc:{water:0,heat:0,cool:0},read:{m:45,t:S.temp,n:60,g:0},beds,sel:0,
+    bugs:[],bugSeq:0,bugNext:S.time+1.5,bugGrow:0,droneNext:0,fault:null,faultNext:S.time+2.5,
+    maintAcc:0,lastBill:0,lastDay:Math.floor(S.time),sampleAcc:0,rainStock:0,battery:0,annex:true};
+}
+/* 보이지 않는 온실도 시간은 흘러요 */
+function simulateOthers(dt){
+  if(!S.ghs||S.ghs.length<2) return;
+  const a=S.ghActive;
+  storeGh(a);
+  for(let i=0;i<S.ghs.length;i++){ if(i===a) continue;
+    loadGh(i); ensureBeds(false); BG=true; BG_NAME=ghName(i);
+    try{ simulate(dt); } finally { BG=false; BG_NAME=""; storeGh(i); }
+  }
+  loadGh(a);
+}
+/* 보이지 않는 온실의 자동 수확 (로봇 애니메이션 없이 바로 창고로) */
+function harvestInstantBG(){
+  const got=[];
+  readyBeds().forEach(r=>{
+    const b=S.beds[r], c=CROPS[b.crop], g=gradeOf(b.health), gi=GRADES.indexOf(g), qty=c.yield;
+    S.harvests++; S.totalQty+=qty; inv(b.crop)[gi]+=qty; if(gi===0) S.star3=(S.star3||0)+qty; S.badges[b.crop]=true;
+    if(c.regrow===0){ if(!S.learn&&S.money>=seedCost(b.crop)) S.money-=seedCost(b.crop); b.growth=0; } else b.growth=c.regrow;
+    b.alerted=false; got.push(`${c.name} ${qty}${c.unit} ${g.stars}`);
+  });
+  if(got.length){toast(`🤖 자동 수확: ${got.join(" · ")} → 창고`,"ok");addLog(`자동 수확 ${got.join(", ")}`);lastOrderKey="";}
+}
+function switchGh(i){
+  if(!S.ghs||i===S.ghActive||!S.ghs[i]) return;
+  if(bot.busy){toast("수확 로봇이 돌아온 뒤에 다른 온실로 이동할 수 있어요.","warn");return;}
+  storeGh(S.ghActive); loadGh(i); S.ghActive=i;
+  ensureBeds(false); buildPlants(); lastPlantKey=""; lastStress=-1; lastBugKey=""; picked.fill(false);
+  packets.forEach(k=>k.el.remove()); packets.length=0;
+  syncControls(); renderRanges(); renderBedBar(); renderUpList(); renderGhTabs(true); renderCropSel();
+  if(!$("shopModal").classList.contains("hidden")) renderShop();
+  $("msTxt").textContent=Math.round(S.read.m)+"%"; $("tsTxt").textContent=Math.round(S.read.t)+"°";
+  $("ghSignTxt").textContent=`🏠 ${ghName(i)}`;
+  $("hvResult").classList.add("hidden");
+  ctrlText(S.pump?"PUMP ON":S.heater?"HEAT ON":S.cooler?"COOL ON":"READY");
+  document.querySelectorAll(".fnode").forEach(n=>n.classList.remove("on","ping"));
+  $("flowMsg").textContent=`${ghName(i)}의 센서가 측정을 시작했어요.`;
+  toast(`🏠 ${ghName(i)}로 왔어요.`,"ok"); sfx("ready");
+}
+function ghStatus(i){
+  const g=i===S.ghActive?S:S.ghs[i]; if(!g||!g.beds) return "";
+  const icons=[];
+  if(g.fault&&g.fault.alarmed) icons.push("🔧");
+  if(g.bugs&&g.bugs.length) icons.push("🐛");
+  if(g.beds.some(b=>b.growth>=100)) icons.push("✅");
+  return icons.join("");
+}
+let lastGhKey="";
+function renderGhTabs(force){
+  const el=$("ghPhone"); if(!el) return;
+  const sign=$("ghSign"); if(sign) sign.style.display=(S.ghs&&S.ghs.length>1)?"":"none";
+  if(!S.ghs||S.ghs.length<2){el.classList.add("hidden");return;}
+  const key=S.ghActive+":"+S.ghs.map((_,i)=>ghStatus(i)).join("|");
+  if(!force&&key===lastGhKey) return; lastGhKey=key;
+  el.classList.remove("hidden");
+  el.innerHTML=S.ghs.map((_,i)=>`<button data-gh="${i}" class="${i===S.ghActive?"on":""}" title="${ghName(i)}로 이동">${ghName(i)}${ghStatus(i)?`<span>${ghStatus(i)}</span>`:""}</button>`).join("");
+}
+function buyGreenhouse(){
+  ensureGhs();
+  if(S.ghs.length>=GH_MAX) return;
+  if(bot.busy){toast("수확 로봇이 돌아온 뒤에 지을 수 있어요.","warn");return;}
+  if(S.money<GH_PRICE){toast(`온실을 지으려면 ${GH_PRICE}금이 필요해요.`,"warn");return;}
+  S.money-=GH_PRICE; storeGh(S.ghActive); S.ghs.push(newGhState());
+  addLog(`${ghName(S.ghs.length-1)} 증축 (-${GH_PRICE}금)`); sendStatus("shop");
+  $("shopModal").classList.add("hidden");
+  switchGh(S.ghs.length-1);
+  celebrate("온실 증축 완료!",`🏠 ${ghName(S.ghActive)}이 생겼어요 · 첫 모종은 무료`,"🏗️"); confetti(500,300,60); sfx("level");
+  document.querySelector('#tabs button[data-p="home"]').click();
+  const pb=$("btnPlant"); setTimeout(()=>{pb.scrollIntoView({block:"center",behavior:"smooth"});pb.classList.remove("flash");void pb.offsetWidth;pb.classList.add("flash");},500);
+  setTimeout(()=>toast(`🌱 ${ghName(S.ghActive)}은 빈 땅이에요! 키울 작물을 골라 ‘새로 심기’를 눌러요 (첫 모종 무료).`,"ok"),2600);
+  setTimeout(()=>toast(`🛒 상점 기술과 자동 제어도 ${ghName(S.ghActive)}에 새로 갖춰야 해요.`,"warn"),5200);
+}
+
 function simulate(dt){ // dt in game days
-  S.time+=dt;
+  if(!BG) S.time+=dt;
   const dn=Math.floor(S.time);
   if(dn!==S.lastDay){S.lastDay=dn;S.driftT=(Math.random()*6-3);settleDay();}
   S.maintAcc=(S.maintAcc||0)+upkeepPerDay()*dt;
   S.drift+=(S.driftT-S.drift)*Math.min(1,dt*2);
-  wxTick(dt); orderTick(); bugTick(dt); faultTick();
-  const wx=wxNow(), costK=has("solar")?.5:1;
+  if(!BG){ wxTick(dt); orderTick(); } bugTick(dt); faultTick();
+  const wx=wxNow();
   const out=outsideTemp(), sun=daylight();
+ if(has("rainwater")&&S.wx&&S.wx.t==="rain")S.rainStock=Math.min(100,S.rainStock+120*dt);
+ if(has("ess")&&sun>.05)S.battery=Math.min(100,S.battery+100*sun*wx.sunK*dt);
+ const demand=(S.heater?12:0)+(S.cooler?6:0)+(S.pump?10:0);
+ const stored=has("ess")&&sun<=.05&&S.battery>0&&demand>0;
+ if(stored)S.battery=Math.max(0,S.battery-demand*dt*3);
+ const costK=stored?.25:has("solar")&&sun>.05?.5:1;
   const eq=out+7*sun*wx.sunK*(has("shade")?.5:1);
   const kLoss=(sun<.05&&has("curtain"))?2.2:4;
   // devices costs
@@ -1728,7 +1915,7 @@ function simulate(dt){ // dt in game days
   const scale=1+.3*(rows()-1);
   const loss=(18+Math.max(0,S.temp-18)*1.8+10*size)*wx.dryK*scale;
   S.moist-=loss*dt;
-  if(S.pump){const pr=(S.fault&&S.fault.t==="pump")?.25:1;const add=Math.max(0,Math.min(150*pr*dt,100-S.moist));S.moist+=150*pr*dt; payAcc("water",Math.max(add,30*dt)*0.1*costK); }
+  if(S.pump){const pr=(S.fault&&S.fault.t==="pump")?.25:1;const add=Math.max(0,Math.min(150*pr*dt,100-S.moist));S.moist+=150*pr*dt; const used=Math.min(S.rainStock,add);S.rainStock-=used;payAcc("water",Math.max(0,Math.max(add,30*dt)-used)*0.1*costK); }
   S.moist=clamp(S.moist,0,100);
   // nutrients
   if(S.feedLeft>0){const a=Math.min(S.feedLeft,300*dt);S.nutr+=a;S.feedLeft-=a;}
@@ -1738,7 +1925,7 @@ function simulate(dt){ // dt in game days
   S.beds.forEach((b,r)=>{
     const f=envFactors(b.crop), env=f.m*f.t*f.n;
     const bugsHere=S.bugs.filter(x=>(x.r||0)===r).length;
-    const rate=(b.growth<100&&!bot.busy)?100/CROPS[b.crop].days*(.25+.75*env)*(.6+.4*b.health/100)*light:0;
+    const rate=(b.growth<100&&(BG||!bot.busy))?100/CROPS[b.crop].days*(.25+.75*env)*(.6+.4*b.health/100)*light:0;
     rateSum+=rate;
     b.growth=Math.min(100,b.growth+rate*dt);
     if(env>=.75&&!bugsHere) b.health+=25*dt; else if(env<.75) b.health-=(.75-env)*40*dt;
@@ -1748,23 +1935,25 @@ function simulate(dt){ // dt in game days
       toast(`${S.beds.length>1?`화단 ${r+1}의 `:""}${CROPS[b.crop].name} 수확 준비 완료! ‘로봇 수확’을 눌러 보세요.`,"ok");addLog(`${S.beds.length>1?`화단 ${r+1} `:""}${CROPS[b.crop].name} 수확 가능`);sfx("ready");}
   });
   S.nutr-=(6+rateSum/S.beds.length*.05)*dt*scale; S.nutr=clamp(S.nutr,0,100);
-  if(has("autoharv")&&canHarvest()) startHarvest(true);
+  if(has("autoharv")){ if(BG){ if(readyBeds().length) harvestInstantBG(); } else if(canHarvest()) startHarvest(true); }
   // sampling
-  sampleAcc+=dt;
-  if(sampleAcc>=(has("sensor")?1/120:1/60)){sampleAcc=0;sample();}
+  S.sampleAcc=(S.sampleAcc||0)+dt;
+  if(S.sampleAcc>=(has("sensor")?1/120:1/60)){S.sampleAcc=0;sample();}
 }
 
 /* sensor sampling + auto control */
 const packets=[];
-function sendPacket(pathId,color){packets.push({p:$(pathId),t:0,c:color,el:svgEl("circle",{r:4,fill:color,stroke:"#fff","stroke-width":1.5},$("packets"))});}
+function sendPacket(pathId,color){if(BG)return;packets.push({p:$(pathId),t:0,c:color,el:svgEl("circle",{r:4,fill:color,stroke:"#fff","stroke-width":1.5},$("packets"))});}
 function sample(){
   S.read={m:S.moist,t:S.temp,n:S.nutr,g:S.growth};
   if(S.fault&&S.fault.t==="soil") S.read.m=S.fault.val;
   if(S.fault&&S.fault.t==="temp") S.read.t=S.temp+6;
+  if(!BG){
   sendPacket("sigSoil","#2f8fe0"); sendPacket("sigTemp","#f07a2c");
   ["msPing","tsPing"].forEach(id=>{const e=$(id);e.setAttribute("opacity","1");setTimeout(()=>e.setAttribute("opacity","0"),180);});
   $("msTxt").textContent=Math.round(S.read.m)+"%";
   $("tsTxt").textContent=Math.round(S.read.t)+"°";
+  }
   wifiPulse(); pingFlow();
   const m=Math.round(S.read.m), t=S.read.t;
   if(S.wMode==="auto"&&S.wAuto){
@@ -1778,7 +1967,7 @@ function sample(){
     else if(S.heater&&t>=offH){setHeater(false,"auto");runFlow(`온실 온도 <b>${t.toFixed(1)}℃</b> → 설정 범위 안으로 들어옴 → <b>온풍기 OFF</b>`);ctrlText("HEAT OFF");}
     else if(S.cooler&&t<=offC){setCooler(false,"auto");runFlow(`온실 온도 <b>${t.toFixed(1)}℃</b> → 설정 범위 안으로 들어옴 → <b>환기 팬 OFF</b>`);ctrlText("COOL OFF");}
   }
-  if(S.nAuto&&S.feedLeft<=0&&Math.round(S.read.n)<S.nThr){
+  if(has("autonutri")&&S.nAuto&&S.feedLeft<=0&&Math.round(S.read.n)<S.nThr){
     if(feed("auto")) runFlow(`영양 상태 <b>${Math.round(S.read.n)}%</b> &lt; 공급 기준 <b>${S.nThr}%</b> → 공급 명령 → <b>영양액 공급 장치 ON</b>`);
   }
 }
@@ -1846,7 +2035,7 @@ function updateRobot(now){
     fi.setAttribute("fill",itemColor(bot.fly.crop));fi.setAttribute("r",bot.fly.crop==="lettuce"?9:6);fi.setAttribute("opacity","1");}
   else fi.setAttribute("opacity","0");
 }
-function itemColor(c){c=c||bot.lastCrop||S.crop;return c==="lettuce"?"#6cc24a":c==="tomato"?"#e53b2c":"#e8304a";}
+function itemColor(c){c=c||bot.lastCrop||S.crop;if(EXTRA_COLORS[c])return EXTRA_COLORS[c];if(c==="pumpkin")return "#ef9226";if(c==="cabbage")return "#b5d878";if(c==="eggplant")return "#65358c";if(c==="cucumber")return "#438e32";return c==="lettuce"?"#6cc24a":c==="tomato"?"#e53b2c":"#e8304a";}
 function drawBasket(){
   const g=$("basket");g.innerHTML="";
   for(let i=0;i<Math.min(bot.basket,6);i++) svgEl("circle",{cx:11+(i%3)*8,cy:486-Math.floor(i/3)*5,r:(bot.lastCrop||S.crop)==="lettuce"?4.5:3.5,fill:itemColor(),stroke:"#fff","stroke-width":.8},g);
@@ -1858,14 +2047,14 @@ function drawCrate(){
 function canHarvest(){return !bot.busy&&S.beds.some(b=>b.growth>=100);}
 const GRADES=[{min:80,name:"최상품",stars:"★★★"},{min:50,name:"상품",stars:"★★☆"},{min:0,name:"보통",stars:"★☆☆"}];
 function grade(){return gradeOf(S.health);}
-function expected(){const c=CROPS[S.crop];const g=grade();const gi=GRADES.indexOf(g);const q=c.yield;return {qty:q,rev:q*c.up[gi],g,gi,unit:c.up[gi]};}
+function expected(){const c=CROPS[S.crop];const g=grade();const gi=GRADES.indexOf(g);const q=c.yield;return {qty:q,rev:q*unitPrice(S.crop,gi),g,gi,unit:unitPrice(S.crop,gi)};}
 const LEVELS=[0,60,150,300,500,800,1200,1700,2400,3200,4200];
 function levelOf(inc){let l=1;LEVELS.forEach((v,i)=>{if(inc>=v)l=i+1;});return Math.min(l,LEVELS.length);}
 function finishHarvest(){
   const res=[]; let canOrder=0;
   for(const r of (bot.rows||[])){
-    const b=S.beds[r], c=CROPS[b.crop], g=gradeOf(b.health), gi=GRADES.indexOf(g), qty=c.yield, rev=qty*c.up[gi];
-    S.harvests++; S.totalQty+=qty; inv(b.crop)[gi]+=qty; S.badges[b.crop]=true;
+    const b=S.beds[r], c=CROPS[b.crop], g=gradeOf(b.health), gi=GRADES.indexOf(g), qty=c.yield, rev=qty*unitPrice(b.crop,gi);
+    S.harvests++; S.totalQty+=qty; inv(b.crop)[gi]+=qty; if(gi===0) S.star3=(S.star3||0)+qty; S.badges[b.crop]=true;
     canOrder+=S.orders.filter(o=>o.crop===b.crop&&gi<=o.g).length;
     let extra="";
     if(c.regrow===0){
@@ -1881,7 +2070,7 @@ function finishHarvest(){
   const multi=S.beds.length>1;
   $("hvResult").innerHTML=`<h4>수확 완료!</h4>`+res.map(x=>`<div class="hvbed"><div class="grade">${x.g.stars}<span>${multi?`화단 ${x.r+1} · `:""}${x.c.name} ${x.g.name}</span></div>
     <div class="row"><span>창고에 보관</span><span class="big">+${x.qty}${x.c.unit}</span></div>
-    <div class="row"><span>시장에 팔면</span><b>${x.rev}금 <small style="font-weight:400;color:#6b8075">(1${x.c.unit} ${x.c.up[x.gi]}금 × ${x.qty})</small></b></div>
+    <div class="row"><span>시장에 팔면</span><b>${x.rev}금 <small style="font-weight:400;color:#6b8075">(1${x.c.unit} ${x.c.up[x.gi]+(has("cold")?1:0)}금 × ${x.qty})</small></b></div>
     <div class="row"><span>다음</span><b>${x.extra}</b></div></div>`).join("")+
     `<div class="row"><span>납품할 수 있는 주문</span><b>${canOrder}개</b></div><button class="act sun wide" id="goOrder">📦 손님 주문으로 가서 납품하기</button>`;
   $("hvResult").classList.remove("hidden");
@@ -1905,20 +2094,20 @@ function pickPop(i,tx,ty){
   sparkle(tx,ty);
   sfx("pick",i%6);
 }
-function sparkle(x,y){
+function sparkle(x,y){if(BG)return;
   const g=$("floats");
   for(let k=0;k<(6);k++){const a=k/(6)*Math.PI*2;const e=svgEl("g",{transform:`translate(${x},${y})`},g);svgEl("path",{d:"M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5Z",fill:"#fff6a8",class:"spark",style:`--sx:${Math.cos(a)*30}px;--sy:${Math.sin(a)*30}px`},e);setTimeout(()=>e.remove(),700);}
 }
-function confetti(x,y,n){
+function confetti(x,y,n){if(BG)return;
   const g=$("floats"),cols=["#ffd23f","#ff6b6b","#5fe08f","#4fb3ff","#ff9a4d","#c38cff"];
   for(let k=0;k<n;k++){const e=svgEl("g",{transform:`translate(${x},${y})`},g);svgEl("rect",{x:-3,y:-5,width:6,height:10,rx:1.5,fill:cols[k%cols.length],class:"conf",style:`--cx:${(Math.random()-.5)*260}px;--cy:${-80-Math.random()*160}px;--cr:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s`},e);setTimeout(()=>e.remove(),1700);}
 }
-function celebrate(t1,t2,t3){
+function celebrate(t1,t2,t3){if(BG)return;
   const b=$("celebrate");b.innerHTML=`<div class="c1">${t1}</div><div class="c2">${t2}</div><div class="c3">${t3}</div>`;
   b.classList.remove("show");void b.offsetWidth;b.classList.add("show");
 }
 function renderBadges(){
-  const list=[["lettuce","상추"],["tomato","토마토"],["strawberry","딸기"]];
+  const list=Object.keys(CROPS).map(k=>[k,CROPS[k].name]);
   $("badges").innerHTML=list.map(([k,n])=>`<div class="bd ${S.badges&&S.badges[k]?"got":""}">${cropIcon(k)}<small>${n}</small></div>`).join("");
 }
 /* sound */
@@ -1933,11 +2122,13 @@ function sfx(kind,i=0){
   else if(kind==="level"){[784,988,1175,1568].forEach((f,k)=>tone(f,.25,"square",.06,k*.1));}
   else if(kind==="ready"){tone(880,.15,"sine",.1);tone(1320,.2,"sine",.08,.12);}
 }
-function floatText(t,x,y,kind){const e=svgEl("text",{x,y,"text-anchor":"middle",class:"floattxt"+(kind?" "+kind:"")},$("floats"));e.textContent=t;setTimeout(()=>e.remove(),1900);}
+function floatText(t,x,y,kind){if(BG)return;const e=svgEl("text",{x,y,"text-anchor":"middle",class:"floattxt"+(kind?" "+kind:"")},$("floats"));e.textContent=t;setTimeout(()=>e.remove(),1900);}
 
 /* ================== RENDER (farm visuals) ================== */
 const SKY={dayT:"#7cc6ff",dayB:"#e2f5ff",nightT:"#14213d",nightB:"#34507a",dusk:"#ffbf86"};
 function renderFarm(){
+ let eco=$("ecoStatus");if(!eco){eco=document.createElement("div");eco.id="ecoStatus";$("farmWrap").appendChild(eco);}
+ eco.innerHTML=[has("autonutri")?`🧪 자동 영양 ${S.nAuto?"ON":"OFF"}`:"",has("rainwater")?`💧 빗물 ${Math.round(S.rainStock)}%`:"",has("recycle")?"♻️ 양액 절약 50%":"",has("ess")?`🔋 저장 전력 ${Math.round(S.battery)}%`:"",has("cold")?"❄️ 판매 +1금/개":""].filter(Boolean).map(x=>`<span>${x}</span>`).join("");
   const f=S.time%1, d=daylight();
   const dusk=clamp(1-Math.abs(d-0.12)/0.14,0,1)*(d>0?1:0);
   $("sky1").setAttribute("stop-color",mix(SKY.nightT,SKY.dayT,clamp(d*2.2,0,1)));
@@ -2030,7 +2221,7 @@ function renderUI(){
   // top
   $("tDay").textContent=`재배 ${dayNum()}일 차`; $("tClock").textContent=clock(); $("pClock").textContent=clock();
   $("tMoney").textContent=Math.floor(S.money)+"금";
-  for(const [crop,id] of [["lettuce","stockLettuce"],["tomato","stockTomato"],["strawberry","stockStrawberry"]]) $(id).textContent=invTotal(crop);
+  $("topStock").querySelector("b").textContent=availableSeeds().map(k=>CROPS[k].name+" "+invTotal(k)).join(" · ");
   $("topStock").title=Object.keys(CROPS).map(k=>`${CROPS[k].name} ${invTotal(k)}${CROPS[k].unit}`).join(", ")+" — 판매·납품은 스마트폰 ‘손님 주문’에서"; $("tHarv").textContent=S.harvests+"회"; $("tLv").textContent="Lv."+levelOf(S.income);
   const [st,lv]=farmStatus();
   const envEl=$("tEnv"); envEl.className="stat env "+(lv==="good"?"good":lv==="warn"?"warn":"bad"); $("tEnvTxt").textContent=st;
@@ -2085,21 +2276,21 @@ function renderUI(){
   $("nStock").textContent=Math.round(S.stock)+"%";
   setPill($("nState"),S.feedLeft>0?"공급 중":"대기",S.feedLeft>0?"on":"");
   $("nWarn").textContent=r.n>85?"영양 과잉! 너무 많이 주면 작물에 해로워요.":r.n<c.nutr[0]-8?"영양 부족! 성장이 느려지고 있어요.":S.stock<16?"영양액 저장량이 얼마 남지 않았어요.":"";
-  $("nFeed").disabled=S.feedLeft>0||S.stock<8;
-  $("nRefill").textContent=S.learn?"영양액 보충 (무료)":"영양액 보충 (20금)"; $("nRefill").disabled=S.stock>=100;
-  $("nAuto").checked=S.nAuto;
-  $("nRule").innerHTML=S.nAuto?`영양 상태 &lt; <b>${S.nThr}%</b> → 영양액 15 자동 공급 (저장량 8% 사용)<br><span style="color:#b4531a">🔧 유지관리비 하루 1금</span>`:`자동 공급이 꺼져 있어요. 켜면 유지관리비가 하루 1금 들어요.`;
+  $("nFeed").disabled=S.feedLeft>0||S.stock<(has("recycle")?4:8);
+  $("nRefill").textContent=S.learn?"영양액 보충 (무료)":`영양액 보충 (${has("recycle")?10:20}금)`; $("nRefill").disabled=S.stock>=100;
+  $("nAuto").checked=S.nAuto&&has("autonutri");$("nAuto").disabled=!has("autonutri");
+  $("nRule").innerHTML=!has("autonutri")?"상점에서 자동 영양액 공급 장치를 설치하세요.":S.nAuto?`영양 상태 &lt; <b>${S.nThr}%</b> → 영양액 15 자동 공급 (저장량 ${has("recycle")?4:8}% 사용)<br><span style="color:#b4531a">🔧 설비 유지관리비 하루 3금</span>`:`자동 공급이 꺼져 있어요. 설치한 장치의 유지관리비는 하루 3금이에요.`;
   // harvest
   $("hvCrop").textContent=c.name; $("hvG").textContent=Math.floor(S.growth)+"%";
   setPill($("hvReady"),S.growth>=100?"수확 가능":"아직 자라는 중",S.growth>=100?"on":"");
   const ex=expected();
-  $("hvPrice").innerHTML=GRADES.map((g,gi)=>`<div class="${gi===ex.gi?"on":""}"><span>${g.stars}</span><b>${c.up[gi]}금</b><small>${g.name} · 건강도 ${g.min}%↑</small></div>`).join("");
+  $("hvPrice").innerHTML=GRADES.map((g,gi)=>`<div class="${gi===ex.gi?"on":""}"><span>${g.stars}</span><b>${c.up[gi]+(has("cold")?1:0)}금</b><small>${g.name} · 건강도 ${g.min}%↑</small></div>`).join("");
   $("hvExp").textContent=S.growth>=100?`${ex.qty}${c.unit} · ${ex.g.name} (시장가 ${ex.rev}금)`:`성장 ${Math.floor(S.growth)}% — 조금만 기다려요`;
   $("hvGrade").textContent=`${ex.g.stars} ${ex.g.name}`;
   const flv=levelOf(S.income), lo=LEVELS[flv-1], hi=LEVELS[flv]; $("lvTxt").textContent=`농장 레벨 ${flv}`;
   $("lvNext").textContent=hi?`다음 레벨까지 ${hi-S.income}금`:"최고 레벨!"; $("lvBar").style.width=(hi?((S.income-lo)/(hi-lo)*100):100)+"%";
   document.querySelector('#tabs button[data-p="harv"]').classList.toggle("ready",canHarvest());
-  renderOrders(); renderWeatherUI(); renderCost();
+  renderOrders(); renderWeatherUI(); renderCost(); renderGhTabs();
   if(++bedBarTick%4===0) renderBedBar();
   $("btnPlant").textContent=`${S.beds.length>1?`화단 ${S.sel+1}에 `:""}새로 심기 · ${CROPS[selCrop].name} 모종 ${(S.learn||S.beds[S.sel].free)?"(무료)":seedCost(selCrop)+"금"}`;
   $("btnShop").classList.toggle("can",UPGRADES.some(u=>!has(u.id)&&S.money>=u.price));
@@ -2118,9 +2309,9 @@ function renderRanges(){
   $("cropIco").innerHTML=cropIcon(S.crop);
   $("cropRanges").innerHTML=`게임 속 적정 범위 — 온도 ${c.temp[0]}~${c.temp[1]}℃, 토양 습도 ${c.moist[0]}~${c.moist[1]}%, 영양 ${c.nutr[0]}~${c.nutr[1]}%<br>💰 등급별 값: ${priceLine(S.crop)}<br>수확까지 약 ${Math.round(c.days*60)}초(1배속, 좋은 환경)<br><b>🏭 화단 ${rows()}개 · 이 화단에서 한 번에 ${c.yield}${c.unit} 수확${has("autoharv")?" · 🤖 자동 수확 ON":""}</b>`;
 }
-let selCrop="lettuce";
+let selCrop="tomato";
 function renderCropSel(){
-  $("cropSel").innerHTML=Object.keys(CROPS).map(k=>`<button data-c="${k}" class="${k===selCrop?"on":""}">${cropIcon(k)}${CROPS[k].name}<small>모종 ${seedCost(k)}금</small></button>`).join("");
+  $("cropSel").innerHTML=availableSeeds().map(k=>`<button data-c="${k}" class="${k===selCrop?"on":""}">${cropIcon(k)}${CROPS[k].name}<small>모종 ${seedCost(k)}금</small></button>`).join("");
 }
 
 /* ================== EVENTS ================== */
@@ -2162,7 +2353,7 @@ function bindEvents(){
   $("tApply").addEventListener("click",()=>{const a=+$("tlR").value,b=+$("thR").value;if(a>=b)return;S.tMin=a;S.tMax=b;S.tAuto=true;addLog(`자동 온도 관리 ON (${a}~${b}℃)`);toast(`자동 온도 관리 적용: ${a}~${b}℃`,"ok");runFlow(`스마트폰에서 <b>목표 범위 ${a}~${b}℃</b> 저장 → 제어 장치가 다음 측정값부터 비교해요`,[1,2]);});
   // nutrient
   $("nFeed").addEventListener("click",()=>{if(feed("manual")){runFlow(`스마트폰 <b>영양액 공급</b> 명령 → 제어 장치 → <b>영양 공급 장치 ON</b> → 영양 상태 상승`,[1,3,4,5]);wifiPulse();}});
-  $("nRefill").addEventListener("click",()=>{ if(S.stock>=100)return; if(!spend(20)){toast("자금이 부족해요. 학습 모드를 켜면 무료로 보충할 수 있어요.","bad");return;} S.stock=Math.min(100,S.stock+50); addLog(`영양액 보충 (${S.learn?"무료":"-20금"})`); toast("영양액 탱크를 보충했어요.","ok");});
+  $("nRefill").addEventListener("click",()=>{ if(S.stock>=100)return; if(!spend(has("recycle")?10:20)){toast("자금이 부족해요. 학습 모드를 켜면 무료로 보충할 수 있어요.","bad");return;} S.stock=Math.min(100,S.stock+50); addLog(`영양액 보충 (${S.learn?"무료":"-20금"})`); toast("영양액 탱크를 보충했어요.","ok");});
   $("nAuto").addEventListener("change",e=>{S.nAuto=e.target.checked;addLog(`영양액 자동 공급 ${S.nAuto?"ON":"OFF"} (기준 ${S.nThr}%)`);});
   $("ntR").addEventListener("input",e=>{S.nThr=+e.target.value;$("ntV").textContent=S.nThr+"%";});
   // crop / plant
@@ -2186,13 +2377,14 @@ function bindEvents(){
   $("rankTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rankTab=b.dataset.r;[...$("rankTabs").children].forEach(x=>x.classList.toggle("on",x===b));renderRank();});
   $("rankModal").addEventListener("click",e=>{if(e.target.id==="rankModal")$("rankModal").classList.add("hidden");});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&started)sendStatus("leave");});
+  $("ghPhone").addEventListener("click",e=>{const b=e.target.closest("[data-gh]");if(b)switchGh(+b.dataset.gh);});
   $("btnShop").addEventListener("click",()=>{renderShop();$("shopModal").classList.remove("hidden");});
   $("btnShopClose").addEventListener("click",()=>$("shopModal").classList.add("hidden"));
   $("pn-order").addEventListener("click",e=>{const d=e.target.closest("[data-deliver]");if(d){deliver(+d.dataset.deliver);return;}
-    const sl=e.target.closest("[data-sell]");if(!sl||sl.disabled)return;const k=sl.dataset.sell,c=CROPS[k];const bd=inv(k).map((n,gi)=>n?`${GSTAR[gi]} ${n}${c.unit} × ${c.up[gi]}금 = ${n*c.up[gi]}금`:"").filter(Boolean).join("<br>");
+    const sl=e.target.closest("[data-sell]");if(!sl||sl.disabled)return;const k=sl.dataset.sell,c=CROPS[k];const bd=inv(k).map((n,gi)=>n?`${GSTAR[gi]} ${n}${c.unit} × ${c.up[gi]+(has("cold")?1:0)}금 = ${n*unitPrice(k,gi)}금`:"").filter(Boolean).join("<br>");
     askConfirm("🏪",`창고의 <b>${c.name} ${invTotal(k)}${c.unit}</b>를<br>시장에 모두 팔까요? <b>+${marketValue(k)}금</b><br><small style="font-weight:600;color:#b47a00">${bd}</small><br><small style="font-weight:400;color:var(--muted)">주문에 납품하면 더 많이 받을 수 있어요.</small>`,()=>sellCrop(k));});
   $("hvResult").addEventListener("click",e=>{if(e.target.closest("#goOrder"))document.querySelector('#tabs button[data-p="order"]').click();});
-  $("shopModal").addEventListener("click",e=>{if(e.target.id==="shopModal"){$("shopModal").classList.add("hidden");return;}const b=e.target.closest("button[data-u]");if(b)buyUpgrade(b.dataset.u);});
+  $("shopModal").addEventListener("click",e=>{if(e.target.id==="shopModal"){$("shopModal").classList.add("hidden");return;}if(e.target.closest("button[data-gh]")){buyGreenhouse();return;}const b=e.target.closest("button[data-u]");if(b)buyUpgrade(b.dataset.u);});
   $("btnNote").addEventListener("click",()=>{$("noteModal").classList.remove("hidden");});
   $("btnNoteClose").addEventListener("click",()=>$("noteModal").classList.add("hidden"));
   $("noteModal").addEventListener("click",e=>{if(e.target.id==="noteModal")$("noteModal").classList.add("hidden");});
@@ -2201,6 +2393,7 @@ function bindEvents(){
 let askCb=null;
 function askConfirm(icon,msg,yes){$("askIcon").textContent=icon;$("askMsg").innerHTML=msg;askCb=yes;$("askModal").classList.remove("hidden");$("askYes").focus();}
 function tryPlant(k){
+  if(!seedUnlocked(k)){toast("퀴즈 상점에서 먼저 씨앗을 해금하세요.","warn");return;}
   const c=CROPS[k];
   if(bot.busy){toast("수확 로봇이 일하는 중이에요. 로봇이 돌아온 뒤 다시 눌러 주세요.","warn");return;}
   if(!S.learn&&S.money<seedCost(k)){toast(`${c.name} 모종은 ${seedCost(k)}금이에요. 자금이 부족해요. 학습 모드를 켜면 무료로 심을 수 있어요.`,"bad");return;}
@@ -2232,19 +2425,24 @@ function renderBedBar(){
 }
 
 /* ================== 점수 · 랭킹 ================== */
-/* 농장 점수 = 번 돈(누적) + 상점 장비 가격 합 + 전부 구매 보너스 300 + 평판×10 */
-function scoreInfo(){
-  const owned=UPGRADES.filter(u=>has(u.id)), equip=owned.reduce((a,u)=>a+u.price,0), all=owned.length===UPGRADES.length;
-  const earned=Math.round(S.income||0), rep=(S.rep||0)*10, bonus=all?300:0;
-  return {earned,equip,count:owned.length,max:UPGRADES.length,bonus,rep,total:earned+equip+bonus+rep};
+/* 랭킹 순서: ① 개발도(상점 구매 개수 + 온실 증축) → ② 퀴즈 정답 → ③ 손님 주문 처리 → ④ 키워 낸 씨앗 종류 → ⑤ ★★★ 수확량 → ⑥ 보유 자금
+   앞 기준이 같을 때만 다음 기준으로 비교해요 */
+const RANK_KEYS=[["dev","개발도","🛠️",""],["quiz","퀴즈 정답","🧠","개"],["orders","주문 처리","📦","건"],["seeds","씨앗 종류","🌱","종"],["star3","★★★ 수확","⭐","개"],["money","보유 자금","💰","금"]];
+function rankStats(){
+  const ups=allUps(), dev=ups.reduce((a,u)=>a+UPGRADES.filter(x=>u[x.id]).length,0)+(((S.ghs&&S.ghs.length)||1)-1);
+  return {dev, devMax:UPGRADES.length*GH_MAX+(GH_MAX-1),
+    quiz:(S.quizCorrect||[]).length, orders:S.ordersDone||0,
+    seeds:Object.keys(CROPS).filter(k=>S.badges&&S.badges[k]).length, seedsMax:Object.keys(CROPS).length,
+    star3:S.star3||0, money:Math.floor(S.money||0)};
 }
+function scoreInfo(){const r=rankStats();return {total:r.dev,count:r.dev,max:r.devMax};}
 const SESSION=Math.random().toString(36).slice(2,8);
 let lastSend=0;
 function sendStatus(ev){
   if(!RANK_URL||!S.sid) return;
   lastSend=performance.now();
-  const sc=scoreInfo();
-  const body=JSON.stringify({sid:S.sid,nick:S.farm,farm:S.farm,score:sc.total,earned:sc.earned,equip:sc.count,rep:S.rep||0,level:levelOf(S.income),harvests:S.harvests,orders:S.ordersDone||0,ev:ev||"tick",session:SESSION});
+  const r=rankStats();
+  const body=JSON.stringify({sid:S.sid,farm:S.farm,dev:r.dev,quiz:r.quiz,orders:r.orders,seeds:r.seeds,star3:r.star3,money:r.money,level:levelOf(S.income),gh:(S.ghs&&S.ghs.length)||1,ev:ev||"tick",session:SESSION});
   try{
     if(ev==="leave"&&navigator.sendBeacon){navigator.sendBeacon(RANK_URL,new Blob([body],{type:"text/plain"}));return;}
     fetch(RANK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}).catch(()=>{});
@@ -2252,24 +2450,27 @@ function sendStatus(ev){
 }
 let rankTab="cls", rankData=null;
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderMyScore(gap){
-  const sc=scoreInfo();
-  $("rankMe").innerHTML=`<div class="rme"><b>내 농장 점수</b> (${esc(S.sid||"")} · ${esc(S.farm)})<br>
-    💰 번 돈 ${sc.earned}점 + 🛒 장비 ${sc.equip}점 (${sc.count}/${sc.max}개)${sc.bonus?" + 🏆 스마트팜 완성 300점":""} + ⭐ 평판 ${S.rep||0}×10 = ${sc.rep}점<br>
-    <span class="tot">합계 ${sc.total}점</span>${gap?` <span class="gap">· 한 칸 위까지 ${gap}점!</span>`:""}
-    ${sc.count<sc.max?`<br><small>상점 장비를 ${sc.max-sc.count}개 더 사면 완성 보너스 300점을 받아요.</small>`:""}</div>`;
+function statLine(o,compact){return RANK_KEYS.map(([k,n,ic,u])=>compact?`<span class="st" title="${n}">${ic}<b>${Number(o[k]||0).toLocaleString()}</b></span>`:`<span class="st">${ic} ${n} <b>${Number(o[k]||0).toLocaleString()}${u}</b></span>`).join("");}
+function renderMyScore(ahead){
+  const r=rankStats();
+  let tip="";
+  if(ahead&&ahead.key){const K=RANK_KEYS.find(x=>x[0]===ahead.key);const before=RANK_KEYS.slice(0,RANK_KEYS.findIndex(x=>x[0]===ahead.key)).map(x=>x[1]);
+    tip=`<div class="gap">⬆️ 한 칸 위 친구보다 <b>${K[1]} ${Number(ahead.diff).toLocaleString()}${K[3]||""}</b> 부족해요${before.length?` (${before.join("·")}는 같아요)`:""}</div>`;}
+  $("rankMe").innerHTML=`<div class="rme"><b>내 기록</b> (${esc(S.sid||"")} · ${esc(S.farm)})<div class="stats">${statLine(r)}</div>
+    <small>🛠️ 개발도 = 상점에서 산 기술 수(온실마다 따로 셈) + 온실 증축 · 최대 ${r.devMax} / 🌱 씨앗 종류 = 수확까지 키워 낸 작물 ${r.seeds}/${r.seedsMax}종</small>${tip}</div>`;
 }
 function renderRank(){
   const L=$("rankList");
-  if(!RANK_URL){L.innerHTML=`<div class="rmsg">아직 랭킹 서버가 연결되지 않았어요.<br>선생님이 랭킹 주소를 연결하면 반 친구들과 순위를 비교할 수 있어요.</div>`;renderMyScore(0);return;}
-  if(!rankData){L.innerHTML=`<div class="rmsg">순위를 불러오는 중…</div>`;renderMyScore(0);return;}
-  if(rankData.error){L.innerHTML=`<div class="rmsg">순위를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</div>`;renderMyScore(0);return;}
+  if(!RANK_URL){L.innerHTML=`<div class="rmsg">아직 랭킹 서버가 연결되지 않았어요.<br>선생님이 랭킹 주소를 연결하면 반 친구들과 순위를 비교할 수 있어요.</div>`;renderMyScore(null);return;}
+  if(!rankData){L.innerHTML=`<div class="rmsg">순위를 불러오는 중…</div>`;renderMyScore(null);return;}
+  if(rankData.error){L.innerHTML=`<div class="rmsg">순위를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</div>`;renderMyScore(null);return;}
   const d=rankData[rankTab]||{top:[]};
-  $("rankLead").textContent=`${rankTab==="cls"?(rankData.clsName||"우리 반"):(S.sid?S.sid[0]+"학년 전체":"학년 전체")} · ${d.total||0}명 참여 · 1분마다 갱신돼요`;
+  $("rankLead").textContent=`${rankTab==="cls"?(rankData.clsName||"우리 반"):(S.sid?S.sid[0]+"학년 전체":"학년 전체")} · ${d.total||0}명 참여 · 1분마다 갱신`;
   const medal=i=>i===1?"🥇":i===2?"🥈":i===3?"🥉":i;
-  L.innerHTML=(d.top&&d.top.length?d.top.map(r=>`<div class="rrow ${r.me?"me":""}"><span class="rk">${medal(r.rank)}</span><span class="rn"><b>${esc(r.sid||"")} · ${esc(r.farm||r.nick)}${r.me?" (나)":""}</b><small>🛒 ${r.equip}/${UPGRADES.length} · ⭐ 평판 ${r.rep} · Lv.${r.level}</small></span><span class="rs">${Number(r.score).toLocaleString()}점</span></div>`).join(""):`<div class="rmsg">아직 기록이 없어요.</div>`)+
-    (d.myRank>10?`<div class="rrow me"><span class="rk">${d.myRank}</span><span class="rn"><b>${esc(S.sid)} · ${esc(S.farm)} (나)</b><small>${d.total}명 중 ${d.myRank}위</small></span><span class="rs">${Number(rankData.best||0).toLocaleString()}점</span></div>`:"");
-  renderMyScore(d.gap||0);
+  const row=(r,me)=>`<div class="rrow ${me?"me":""}"><span class="rk">${medal(r.rank)}</span><span class="rn"><b>${esc(r.sid||"")} · ${esc(r.farm||"")}${me?" (나)":""}</b><small>${statLine(r,true)}</small></span></div>`;
+  L.innerHTML=(d.top&&d.top.length?d.top.map(r=>row(r,r.me)).join(""):`<div class="rmsg">아직 기록이 없어요.</div>`)+
+    (d.myRank>d.top.length&&d.mine?row(Object.assign({rank:d.myRank},d.mine),true):"");
+  renderMyScore(d.ahead);
 }
 function loadRank(){
   rankData=null; renderRank();
@@ -2282,6 +2483,7 @@ function loadRank(){
 
 /* ================== SAVE / LOAD ================== */
 function save(){
+  if(S.ghs) storeGh(S.ghActive);
   try{ const o=JSON.parse(JSON.stringify(S)); o.pump=o.heater=o.cooler=false; o.feedLeft=0; localStorage.setItem(SAVE_KEY,JSON.stringify(o)); toast("농장을 저장했어요. 같은 컴퓨터·브라우저에서 이어 할 수 있어요.","ok"); }
   catch(e){ toast("이 환경에서는 저장할 수 없어요. 파일을 내려받아 Chrome이나 Edge에서 열어 주세요.","warn"); }
 }
@@ -2308,8 +2510,8 @@ function initTitle(){
   setTimeout(()=>$("btnPlay").focus(),100);
 }
 function initStart(){
-  let sc="lettuce", sm="biz";
-  $("startCrops").innerHTML=Object.keys(CROPS).map(k=>{const c=CROPS[k];return `<button data-c="${k}" class="${k===sc?"on":""}">${cropIcon(k)}<b>${c.name}</b>${c.temp[0]}~${c.temp[1]}℃<br>★★★ ${c.up[0]}금 · ★☆☆ ${c.up[2]}금 (1${c.unit})<br>수확까지 약 ${Math.round(c.days*60)}초</button>`;}).join("");
+  let sc="tomato", sm="biz";
+  $("startCrops").innerHTML=BASIC_SEEDS.map(k=>{const c=CROPS[k];return `<button data-c="${k}" class="${k===sc?"on":""}">${cropIcon(k)}<b>${c.name}</b>${c.temp[0]}~${c.temp[1]}℃<br>★★★ ${c.up[0]}금 · ★☆☆ ${c.up[2]}금 (1${c.unit})<br>수확까지 약 ${Math.round(c.days*60)}초</button>`;}).join("");
   $("startCrops").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sc=b.dataset.c;[...$("startCrops").children].forEach(x=>x.classList.toggle("on",x===b));});
   $("startMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sm=b.dataset.m;[...$("startMode").children].forEach(x=>x.classList.toggle("on",x===b));});
   const saved=loadSaved();
@@ -2329,8 +2531,10 @@ function initStart(){
 }
 function begin(cont){
   $("startModal").classList.add("hidden");
+  ensureGhs(); if(S.ghActive>0||S.ghs.length>1){ /* 저장된 활성 온실 그대로 */ }
+  setTimeout(()=>{renderGhTabs(true);$("ghSignTxt").textContent=`🏠 ${ghName(S.ghActive)}`;},50);
   setTimeout(()=>sendStatus(cont?"continue":"join"),1500);
-  ensureBeds(true); buildPlants(); renderRanges(); syncControls(); renderBedBar(); sampleAcc=0; S.read={m:S.moist,t:S.temp,n:S.nutr,g:S.growth};
+  ensureBeds(true); buildPlants(); renderRanges(); syncControls(); renderBedBar(); S.sampleAcc=0; S.read={m:S.moist,t:S.temp,n:S.nutr,g:S.growth};
   $("msTxt").textContent=Math.round(S.moist)+"%"; $("tsTxt").textContent=Math.round(S.temp)+"°";
   if(!cont) addLog(`${S.farm} 개장! ${CROPS[S.crop].name} 모종을 심었어요.`);
   if(!S.orders.length){S.orders.push(newOrder(S.crop));S.orders.push(newOrder());S.orderNext=S.time+0.6;}
@@ -2339,17 +2543,51 @@ function begin(cont){
   started=true;
 }
 
+
+const QUIZ_BANK = [["스마트팜은 기계 및 자동화 설비를 설치해야 하므로 ( )이 많이 든다.", "초기 자금", "수확량", "노동 시간", "재배 면적"], ["스마트팜을 처음 구축할 때 필요한 센서와 제어 장치는 ( ) 비용을 증가시킨다.", "설비 설치", "작물 판매", "수확 보상", "시장 거래"], ["자동화 설비를 도입하기 전에 필요한 ( )을 확보해야 한다.", "투자 자금", "수확 기록", "판매 등급", "토양 수분"], ["스마트팜의 경제적 단점 중 하나는 높은 ( ) 부담이다.", "초기 투자 비용", "노동력 절약", "생산성 향상", "원격 제어"], ["수확 로봇을 이용하면 사람이 직접 수행하는 ( )을 줄일 수 있다.", "노동력", "센서 데이터", "작물 품질", "자동화 수준"], ["자동화 장치를 이용하여 단위 시간에 생산하는 농작물의 양을 늘리는 것은 ( ) 향상에 해당한다.", "생산성", "유지비", "설치비", "통신비"], ["반복적인 수확 작업을 기계가 수행하도록 하는 기술은 ( ) 기술이다.", "로봇 자동화", "에너지 저장", "데이터 전송", "태양광 발전"], ["로봇과 자동화 장치를 활용하면 노동력을 절약하고 ( )을 높일 수 있다.", "생산성", "초기 비용 부담", "수작업 비율", "노동 시간"], ["햇빛을 이용해 전기를 생산하는 기술은 ( )이다.", "태양광 발전", "에너지 저장", "원격 제어", "자동 급수"], ["생산한 전기를 나중에 사용하기 위해 보관하는 기술은 ( ) 기술이다.", "에너지 저장", "토양 측정", "작물 분석", "자동 수확"], ["태양광 발전과 에너지 저장 기술은 ( ) 에너지 활용에 도움이 된다.", "지속 가능한", "화석 연료 기반", "일회용", "비재생"], ["재생에너지를 활용하면 농장 운영이 ( )에 주는 영향을 줄이는 데 도움이 된다.", "환경", "학번", "판매 등급", "농장 이름"], ["농장 밖에서도 스마트폰으로 장치를 조작하는 것은 ( )이다.", "원격 제어", "수동 현장 작업", "에너지 저장", "작물 수확"], ["스마트 기기를 이용해 물과 전기의 낭비를 줄이는 것은 ( )의 효율적 관리에 해당한다.", "자원", "학번", "판매 가격", "농장 이름"], ["농장에 직접 가지 않고 재배 상태를 확인하는 데 활용할 수 있는 것은 ( )이다.", "스마트 기기", "수확 바구니", "모종 삽", "포장 상자"], ["스마트폰으로 급수 장치에 명령을 보내는 것은 ( ) 관리의 사례이다.", "원격", "수작업", "현장 전용", "종이 기록"], ["온도와 토양 수분 등의 정보를 측정하는 장치는 ( )이다.", "센서", "수확 로봇", "온풍기", "물탱크"], ["센서를 이용하면 농작물의 재배 환경을 ( )으로 파악할 수 있다.", "실시간", "수확 후에만", "연말에만", "설치 전에만"], ["토양의 수분 상태를 파악하려면 ( ) 센서를 활용한다.", "토양 수분", "조도", "소리", "거리"], ["온실 내부의 온도를 측정하는 장치는 ( ) 센서이다.", "온도", "토양 수분", "조도", "거리"], ["센서가 측정한 정보를 모으는 과정은 ( )이다.", "데이터 수집", "작물 판매", "로봇 수확", "설비 수리"], ["센서 측정값을 설정한 기준과 비교하여 장치를 작동시키는 것은 ( )이다.", "자동 제어", "태양광 발전", "시장 판매", "에너지 저장"], ["고장 난 자동화 장치를 수리하는 데 필요한 비용은 ( )에 해당한다.", "유지관리비", "판매 수익", "수확 보상", "초기 판매금"], ["스마트팜은 설비 점검과 부품 교체로 인해 ( )이 많이 들 수 있다.", "유지관리비용", "수확 보너스", "작물 판매량", "재배 면적"], ["스마트팜 설비를 설치한 후에도 지속적으로 필요한 활동은 ( )이다.", "점검 및 유지관리", "초기 부지 선정", "농장 이름 결정", "최초 설계"], ["농장 운영 중 전기 사용과 장치 수리에 드는 비용은 ( )이다.", "운영 및 유지관리 비용", "작물 판매 수익", "수확 보상", "초기 부지 구입비"], ["농작물 생산량과 품질에 관한 기록을 비교하고 해석하는 과정은 ( )이다.", "데이터 분석", "자동 급수", "태양광 발전", "에너지 저장"], ["수확한 농작물의 개수에 관한 데이터는 ( )을 파악하는 데 활용된다.", "생산량", "설치 면적", "통신 속도", "전기 요금"], ["수확한 작물의 등급별 기록을 분석하면 농작물의 ( )을 파악할 수 있다.", "품질", "초기 자금", "통신 거리", "설비 설치 시간"], ["재배 환경과 수확 결과의 데이터를 분석하면 앞으로의 ( )을 개선하는 데 도움이 된다.", "재배 방법", "농장 이름", "학번", "로봇 외관"], ["스마트팜에서 빗물을 모아 급수에 다시 활용하면 ( ) 사용량을 줄일 수 있다.", "수돗물", "영양액", "씨앗", "농약"], ["태양광으로 생산한 전기를 나중에 사용하기 위해 ( )에 저장한다.", "에너지 저장 장치", "온도 센서", "수확 로봇", "차광막"], ["저온 창고는 수확한 농작물의 ( ) 유지에 도움을 준다.", "신선도", "발아율", "재배 면적", "토양 수분"]];
+let quizActive=false, quizPreviousSpeed=1, quizAnswered=false;
+function quizShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderQuizShop(){
+ const next=QUIZ_SEEDS.find(k=>!seedUnlocked(k)); const count=S.quizCorrect.length;
+ $("quizSeedList").innerHTML=`<div style="grid-column:1/-1;font-weight:bold">누적 정답 ${count}/${QUIZ_BANK.length} · 다음 씨앗까지 ${next?Math.max(0,3-count%3):0}문제</div>`+QUIZ_SEEDS.map((k,i)=>`<div class="sitem ${seedUnlocked(k)?"own":""}"><div class="si">${cropIcon(k)}<b>${CROPS[k].name}</b></div><p>모종 가격 ${seedCost(k)}금 · 정답 ${3*(i+1)}개</p><button data-unlock="${k}" ${k!==next?"disabled":""}>${seedUnlocked(k)?"✓ 해금 완료":k===next?"🔒 퀴즈 도전":"🔒 순서대로 해금"}</button></div>`).join("");
+}
+$("btnQuizShop").onclick=()=>{if(!started)return;renderQuizShop();$("quizShop").classList.remove("hidden");};
+$("quizShopClose").onclick=()=>$("quizShop").classList.add("hidden");
+$("quizSeedList").onclick=e=>{const b=e.target.closest("[data-unlock]");if(!b||b.disabled)return;if(bot.busy){toast("수확 로봇 작업이 끝난 뒤 도전하세요.","warn");return;}$("quizShop").classList.add("hidden");showKnowledgeQuiz(b.dataset.unlock);};
+function showKnowledgeQuiz(k){
+ if(quizActive||!QUIZ_SEEDS.includes(k)||seedUnlocked(k))return;
+ if(!Array.isArray(S.quizSeen))S.quizSeen=[];
+ let remaining=QUIZ_BANK.map((_,i)=>i).filter(i=>!S.quizCorrect.includes(i)&&!S.quizSeen.includes(i));
+ if(!remaining.length){S.quizSeen=[];remaining=QUIZ_BANK.map((_,i)=>i).filter(i=>!S.quizCorrect.includes(i));if(!remaining.length)return;}
+ const idx=remaining[Math.floor(Math.random()*remaining.length)], q=QUIZ_BANK[idx];
+ quizActive=true;quizAnswered=false;quizPreviousSpeed=S.speed;S.speed=0;S.quizElapsed=0;
+ document.body.classList.add('quiz-paused');
+ $('quizProgress').textContent=`${CROPS[k].name} 씨앗 해금 도전 (${S.quizCorrect.length%3}/3) · 빈칸에 들어갈 알맞은 말을 고르세요.`;
+ $('quizQuestion').textContent=q[0];$('quizFeedback').textContent='';$('quizResume').classList.add('hidden');
+ const opts=$('quizOptions');opts.replaceChildren();
+ quizShuffle(q.slice(1)).forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}. ${v}`;b.dataset.answer=v;opts.appendChild(b);b.addEventListener('click',()=>{
+ if(quizAnswered)return;quizAnswered=true;S.quizSeen.push(idx);
+ const correct=v===q[1];if(correct){S.quizCorrect.push(idx);if(S.quizCorrect.length%3===0){S.unlockedSeeds.push(k);addLog('퀴즈 정답: '+CROPS[k].name+' 씨앗 해금');renderCropSel();}sfx('win');}
+ [...opts.children].forEach(el=>{el.disabled=true;if(el.dataset.answer===q[1])el.classList.add('correct');else if(el===b)el.classList.add('wrong');});
+ $('quizFeedback').textContent=(correct?(seedUnlocked(k)?'정답! '+CROPS[k].name+' 씨앗을 해금했어요. ':'정답! 다음 씨앗까지 '+(3-S.quizCorrect.length%3)+'문제. '):'아쉬워요! 정답은 '+q[1]+'입니다. ')+q[0].replace('( )',q[1]);
+ renderUI();$('quizResume').classList.remove('hidden');$('quizResume').focus();
+ });});
+ $('knowledgeQuiz').classList.remove('hidden');renderUI();opts.firstElementChild.focus();
+}
+$('quizResume').addEventListener('click',()=>{if(!quizActive||!quizAnswered)return;quizActive=false;S.speed=quizPreviousSpeed;document.body.classList.remove('quiz-paused');$('knowledgeQuiz').classList.add('hidden');renderQuizShop();$('quizShop').classList.remove('hidden');renderUI();});
+document.addEventListener('keydown',e=>{if(!quizActive)return;if(e.key==='Tab'){const a=[...$('knowledgeQuiz').querySelectorAll('button:not(:disabled):not(.hidden)')];if(a.length){const i=a.indexOf(document.activeElement);a[(i+(e.shiftKey?-1:1)+a.length)%a.length].focus();}e.preventDefault();}else if(!$('knowledgeQuiz').contains(document.activeElement)){e.preventDefault();e.stopImmediatePropagation();}},true);
+
 /* ================== LOOP ================== */
 let last=performance.now(), uiAcc=0;
 function loop(now){
   const dtR=Math.min(.1,(now-last)/1000); last=now;
   if(started){
-    if(S.speed>0){ const dt=dtR*S.speed/60; // 60 real seconds = 1 game day
+    if(!quizActive&&S.speed>0){ const dt=dtR*S.speed/60; // 60 real seconds = 1 game day
       // sub-step for stability at 3x
-      const n=Math.ceil(S.speed); for(let i=0;i<n;i++) simulate(dt/n); }
+      const n=Math.ceil(S.speed); for(let i=0;i<n;i++){ simulate(dt/n); simulateOthers(dt/n); } }
     uiAcc+=dtR; if(uiAcc>.15){uiAcc=0;renderUI();}
   }
-  updateRobot(now); renderFarm();
+  if(!quizActive){updateRobot(now); renderFarm();}
   if(started&&RANK_URL&&now-lastSend>60000) sendStatus("tick");
   requestAnimationFrame(loop);
 }
