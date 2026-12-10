@@ -112,6 +112,25 @@ button:disabled{cursor:not-allowed}
 .ghphone button.on{background:#fff;color:#17463a}
 .shopwhere{font-weight:800;color:#b4531a;margin:-6px 0 10px}
 .sitem.ghcard{border-color:#c39b2e;background:linear-gradient(160deg,#fff4cf,#fff 60%)}
+/* ---------- fullscreen ---------- */
+.fullbtn{position:fixed;top:10px;right:10px;z-index:95;border:2px solid #cfe0d4;background:#17463a;color:#fff;border-radius:12px;padding:7px 11px;font-weight:900;font-size:13px;font-family:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.fullbtn:hover{background:#2f9e5b}
+#topbar{padding-right:136px!important}
+@media (max-width:1700px){ .fullbtn{padding:7px 0;width:40px;font-size:0} .fullbtn::before{content:"⛶";font-size:19px} body.isfull .fullbtn::before{content:"✕"} #topbar{padding-right:58px!important} .farmname input{width:84px!important} .farmname small{display:none} }
+@media (max-width:1440px){ #topbar .switch{font-size:0;gap:0} #topbar .lbl{display:none} #topbar{gap:4px!important} }
+/* ---------- hall of fame ---------- */
+.hall{background:linear-gradient(160deg,#fff4cf,#fffaf0 60%);border:2px solid #f1d27a;border-radius:16px;padding:10px 12px;margin:0 0 10px}
+.hall h3{margin:0 0 7px;font-size:15px;color:#8a5a00}
+.hall h3 small{font-weight:600;color:#a98a4a;font-size:11.5px;margin-left:6px}
+.hallg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hy{background:#fff;border-radius:12px;padding:7px 8px;text-align:center;border:1px solid #f1e2ad;line-height:1.35}
+.hy.now{border:2px solid #f5b82e}
+.hy .yr{font-size:11.5px;font-weight:800;color:#a98a4a}
+.hy .sid{font-size:20px;font-weight:900;color:#17463a;letter-spacing:.03em}
+.hy .fm{font-size:12px;font-weight:700;color:#3f5a4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hy .hs{font-size:11px;color:#5b7568;margin-top:3px}
+.hy .hs b{color:#17463a}
+.hy.empty .sid{font-size:13px;color:#b9b09d;font-weight:700}
 /* ---------- ranking ---------- */
 .idrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .rankbtn{background:#efe6ff!important;border-color:#d4c2f5!important;color:#5b2fa8!important}
@@ -124,7 +143,7 @@ button:disabled{cursor:not-allowed}
 #rankList .rrow .rn small{font-size:12px;color:var(--ink)}
 #rankList .st b{margin-left:2px}
 .rankrule{font-size:12.5px;background:var(--chip);border-radius:10px;padding:7px 10px;margin:-6px 0 8px;line-height:1.6}
-#rankList{max-height:46vh;overflow:auto;padding-right:4px}
+#rankList{max-height:34vh;overflow:auto;padding-right:4px}
 .rrow .st,.rme .st{display:inline-block;margin-right:8px;white-space:nowrap}
 .rme .stats{margin:4px 0;line-height:1.9;display:flex;flex-wrap:wrap;column-gap:4px}
 .rrow{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:5px;border:2px solid transparent}
@@ -488,7 +507,8 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
 </style>
 <style>#knowledgeQuiz{z-index:100} #knowledgeQuiz .mbox{max-width:650px} #quizOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px} #quizOptions button{padding:15px;border:2px solid var(--line);border-radius:13px;background:var(--chip);color:var(--ink);font-size:16px;font-weight:700;text-align:left} #quizOptions button.correct{background:#d8f2e1;border-color:#2f9e5b;color:#175b36} #quizOptions button.wrong{background:#ffe1dd;border-color:#d9443a;color:#a62a20} #quizQuestion{font-size:20px;line-height:1.7;font-weight:700} #quizFeedback{line-height:1.7;font-size:16px} body.quiz-paused #farm *{animation-play-state:paused!important} @media(max-width:500px){#quizOptions{grid-template-columns:1fr}}#topStock b{white-space:normal;font-size:12px} #topStock{max-width:420px} #topStock b{max-height:48px;overflow:auto} #quizShop .mbox{max-height:90vh;overflow:auto} #startCrops{grid-template-columns:repeat(4,1fr)} #cropSel{grid-template-columns:repeat(4,1fr)} #ecoStatus{position:absolute;bottom:8px;left:8px;z-index:4;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none} #ecoStatus span{background:#fffffff0;color:#17463a;border:1px solid #a5c9ad;border-radius:9px;padding:5px 8px;font-size:12px;font-weight:bold}
 </style></head>
-<body><div id="quizShop" class="modal hidden"><div class="mbox qshop"><button id="quizShopClose" class="xclose" aria-label="닫기">✕</button><h2>🌱 퀴즈 상점</h2><p class="lead">온실 화면에서 깜빡이는 노란 <b>❓ 퀴즈</b> 버튼을 눌러 풀어요. 정답 3개마다 다음 씨앗이 자동으로 열려요.</p><div id="quizSeedList"></div></div></div><div id="knowledgeQuiz" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="mbox"><h2 id="quizTitle">🌱 스마트팜 지식 퀴즈</h2><p class="lead" id="quizProgress"></p><p style="color:#b47a00;font-weight:800">⏸ 게임 일시 정지 · 정답을 맞히면 씨앗 해금</p><p id="quizQuestion"></p><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><div class="mact"><button id="quizResume" class="go hidden">게임으로 돌아가기 ▶</button></div></div></div>
+<body>
+<button id="btnFull" class="fullbtn" title="전체화면" aria-label="전체화면">⛶ 전체화면</button><div id="quizShop" class="modal hidden"><div class="mbox qshop"><button id="quizShopClose" class="xclose" aria-label="닫기">✕</button><h2>🌱 퀴즈 상점</h2><p class="lead">온실 화면에서 깜빡이는 노란 <b>❓ 퀴즈</b> 버튼을 눌러 풀어요. 정답 3개마다 다음 씨앗이 자동으로 열려요.</p><div id="quizSeedList"></div></div></div><div id="knowledgeQuiz" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="mbox"><h2 id="quizTitle">🌱 스마트팜 지식 퀴즈</h2><p class="lead" id="quizProgress"></p><p style="color:#b47a00;font-weight:800">⏸ 게임 일시 정지 · 정답을 맞히면 씨앗 해금</p><p id="quizQuestion"></p><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><div class="mact"><button id="quizResume" class="go hidden">게임으로 돌아가기 ▶</button></div></div></div>
 <!-- ===== title screen ===== -->
 <div id="titleScreen">
   <svg class="tbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -554,10 +574,10 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
     <button data-s="0" title="일시 정지">❚❚</button><button data-s="1" class="on">1배</button><button data-s="2">2배</button><button data-s="3">3배</button>
   </div>
   <input type="checkbox" id="learnMode" class="hidden" disabled>
-  <label class="switch"><input type="checkbox" id="soundOn" checked>소리</label>
-  <button class="tbtn rankbtn" id="btnQuizShop">🌱 퀴즈 상점</button><button class="tbtn shopbtn" id="btnShop">🛒 상점</button>
+  <label class="switch"><input type="checkbox" id="soundOn" checked title="소리">소리</label>
+  <button class="tbtn rankbtn" id="btnQuizShop" title="퀴즈 상점">🌱<span class="lbl"> 퀴즈 상점</span></button><button class="tbtn shopbtn" id="btnShop">🛒 상점</button>
   <button class="tbtn rankbtn" id="btnRank">🏆 랭킹</button>
-  <button class="tbtn" id="btnNote">📖 노트</button>
+  <button class="tbtn" id="btnNote" title="개념 노트">📖<span class="lbl"> 노트</span></button>
   <button class="tbtn" id="btnSave">저장</button>
   <button class="tbtn danger" id="btnReset">초기화</button>
 </header>
@@ -1027,6 +1047,7 @@ g.ripe{animation:ripebob 1.2s ease-in-out infinite}
     <h2>🏆 스마트팜 랭킹</h2>
     <p class="lead" id="rankLead"></p>
     <p class="rankrule">순위 기준: ① 🛠️ 개발도 → ② 🧠 퀴즈 정답 → ③ 📦 주문 처리 → ④ 🌱 씨앗 종류 → ⑤ ⭐ ★★★ 수확 → ⑥ 💰 보유 자금<br><small>앞 기준이 같을 때만 다음 기준으로 비교해요.</small></p>
+    <div id="hallBox"></div>
     <div class="seg rtabs" id="rankTabs"><button data-r="cls" class="on">우리 반</button><button data-r="grade">학년 전체</button></div>
     <div id="rankList"></div>
     <div id="rankMe"></div>
@@ -2474,8 +2495,18 @@ function renderMyScore(ahead){
   $("rankMe").innerHTML=`<div class="rme"><b>내 기록</b> (${esc(S.sid||"")} · ${esc(S.farm)})<div class="stats">${statLine(r)}</div>
     <small>🛠️ 개발도 = 상점에서 산 기술 수(온실마다 따로 셈) + 온실 증축 · 최대 ${r.devMax} / 🌱 씨앗 종류 = 수확까지 키워 낸 작물 ${r.seeds}/${r.seedsMax}종</small>${tip}</div>`;
 }
+function schoolYearNow(){const d=new Date();return d.getMonth()+1>=3?d.getFullYear():d.getFullYear()-1;}
+function renderHall(hall){
+  const box=$("hallBox"); if(!box) return;
+  if(!RANK_URL){box.innerHTML="";return;}
+  if(!hall){const y=schoolYearNow();hall=[y,y-1,y-2].map(year=>({year}));}
+  box.innerHTML=`<div class="hall"><h3>🏅 명예의 전당 <small>학년도마다 전교 1등이 영구 기록돼요 (3월~다음 해 2월)</small></h3><div class="hallg">`+
+    hall.map((h,i)=>h.sid?`<div class="hy ${i===0?"now":""}"><div class="yr">${h.year}학년도${i===0?" · 진행 중":""}</div><div class="sid">🥇 ${esc(h.sid)}</div><div class="fm">${esc(h.farm||"")}</div><div class="hs">${RANK_KEYS.map(([k,n,ic])=>`<span title="${n}">${ic}<b>${Number(h[k]||0).toLocaleString()}</b></span>`).join(" ")}</div></div>`
+      :`<div class="hy empty ${i===0?"now":""}"><div class="yr">${h.year}학년도</div><div class="sid">${rankData?"기록 없음":"불러오는 중…"}</div></div>`).join("")+`</div></div>`;
+}
 function renderRank(){
   const L=$("rankList");
+  renderHall(rankData&&!rankData.error?rankData.hall:null);
   if(!RANK_URL){L.innerHTML=`<div class="rmsg">아직 랭킹 서버가 연결되지 않았어요.<br>선생님이 랭킹 주소를 연결하면 반 친구들과 순위를 비교할 수 있어요.</div>`;renderMyScore(null);return;}
   if(!rankData){L.innerHTML=`<div class="rmsg">순위를 불러오는 중…</div>`;renderMyScore(null);return;}
   if(rankData.error){L.innerHTML=`<div class="rmsg">순위를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</div>`;renderMyScore(null);return;}
@@ -2516,7 +2547,13 @@ function syncControls(){
 }
 
 /* ================== START ================== */
+function toggleFull(){
+  try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }catch(e){}
+}
+function syncFullBtn(){ const b=$("btnFull"); if(!b) return; const on=!!document.fullscreenElement; document.body.classList.toggle("isfull",on); b.textContent=on?"✕ 전체화면 끄기":"⛶ 전체화면"; b.title=on?"전체화면 끄기 (Esc)":"전체화면"; }
 function initTitle(){
+  $("btnFull").addEventListener("click",toggleFull);
+  document.addEventListener("fullscreenchange",syncFullBtn);
   $("btnPlay").addEventListener("click",()=>{
     tone(523,.12,"triangle",.12);tone(784,.18,"triangle",.12,.08);
     $("titleScreen").classList.add("out");
