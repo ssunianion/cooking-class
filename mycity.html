@@ -275,6 +275,17 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rank-status{font-size:12px;color:var(--sub);margin-left:auto}
 .rank-rule{margin:0 20px 8px;font-size:12px;background:var(--panel2);border-radius:10px;padding:7px 11px;line-height:1.5}
 .rank-rule span{color:var(--sub)}
+.hall{margin:0 20px 10px;background:linear-gradient(135deg,#fff6d8,#ffe9b0);border:1.5px solid #f2c14e;border-radius:14px;padding:9px 12px}
+.hall-title{font-weight:900;font-size:14px;color:#7a5200;margin-bottom:6px}
+.hall-title small{font-weight:700;font-size:11.5px;color:#a07a2a;margin-left:6px}
+.hall-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hall-card{background:#fffdf5;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:1px;border:1px solid #f3dc9a}
+.hall-card.now{border:2px solid #f2b51d}
+.hall-year{font-size:11.5px;font-weight:800;color:#a07a2a}
+.hall-card b{font-size:16px;font-weight:900;color:#3b2a00}
+.hall-score{font-size:13px;font-weight:900;color:#d38a00}
+.hall-card small{font-size:11px;color:#8a7a5a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start-hall{margin:12px 0 4px;text-align:left}
 .rank-mine{margin:0 20px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .rank-mine .rm-total{background:var(--gold-soft)}
 .rank-mine .rm-total b{font-size:18px;color:var(--gold)}
@@ -448,6 +459,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="rank-head"><h3>🏆 미래 도시 랭킹</h3><button class="rank-x" id="rankClose" aria-label="닫기">×</button></div>
   <div class="rank-tools"><button class="rank-tab on" data-scope="class" id="rankTabClass">우리 반</button><button class="rank-tab" data-scope="all">전체</button><span class="rank-status" id="rankStatus"></span><button class="btn" id="rankRefresh">↻ 내 점수 올리고 새로고침</button></div>
   <div class="rank-rule">도시 점수 배점이 큰 순서 <b>① 융합 시설</b> → <b>② 도시 운영(같은 넓이에 얼마나 많은 주민이 살고, 얼마나 잘 버는지)</b> → <b>③ 퀴즈(가게·정답)</b> → <b>④ 발전율</b> → <b>⑤ 차량</b> → <b>⑥ 정류장</b> → <b>⑦ 보유금</b> <span>· 인구 밀도 = 집에 사는 인구 ÷ 땅 칸 수, 수익 효율 = 100칸당 초당 수익</span></div>
+  <div class="hall" id="rankHall" hidden></div>
   <div class="rank-mine" id="rankMine"></div>
   <div class="rank-body" id="rankBody"></div>
 </div></div>
@@ -457,6 +469,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <h1>MY FUTURE CITY</h1><div class="start-sub">나만의 미래 도시</div>
     <p class="start-desc">다양한 기술을 융합해 새로운 시설을 연구하고,<br>나만의 멋진 미래 도시를 건설해 보세요!</p>
     <div class="start-actions"><button id="newStartBtn">새 게임 시작</button><button id="continueStartBtn" class="secondary" disabled>저장된 도시 이어하기</button></div>
+    <div class="hall start-hall" id="startHall" hidden></div>
     <div class="start-foot" id="startSaveInfo">기술을 연구하고, 도시를 성장시켜 보세요!</div>
   </div>
 </div>
@@ -2931,6 +2944,21 @@ function renderRankMine(){
     <div><small>⑤ 차량 · ⑥ 정류장</small><b>${fmt(p.veh+p.stop)}</b><small>${st.vehicles}대 · ${st.stops}곳</small></div>
     <div><small>⑦ 보유금</small><b>${fmt(p.money)}</b><small>${fmt(st.money)}금</small></div>`;
 }
+/* 명예의 전당: 해마다 1등(학번·도시 점수)을 서버에 영구 기록, 최근 3년 표시 */
+function renderHall(el,hall){
+  if(!el) return; hall=(hall||[]).slice().sort((a,b)=>b.year-a.year).slice(0,3);
+  if(!hall.length){ el.hidden=true; return; }
+  const thisYear=new Date().getFullYear();
+  el.hidden=false;
+  el.innerHTML=`<div class="hall-title">🏆 명예의 전당 <small>해마다 1등 도시 · 최근 3년</small></div><div class="hall-row">${
+    hall.map(h=>`<div class="hall-card${+h.year===thisYear?' now':''}"><span class="hall-year">${esc(String(h.year))}년${+h.year===thisYear?' · 진행 중':''}</span><b>👑 ${esc(String(h.sid))}</b><span class="hall-score">${fmt(+h.score||0)}점</span>${h.city?`<small>${esc(String(h.city))}</small>`:''}</div>`).join('')}</div>`;
+}
+async function loadHall(el){
+  if(!RANKING_URL) return;
+  try{ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),10000);
+    const r=await fetch(`${RANKING_URL}?action=hall&t=${Date.now()}`,{signal:ctrl.signal}); const j=await r.json(); clearTimeout(timer);
+    if(j&&j.ok) renderHall(el,j.hall); }catch(e){}
+}
 async function loadRanking(){
   if(rankBusy) return; rankBusy=true;
   renderRankMine();
@@ -2943,6 +2971,7 @@ async function loadRanking(){
     const q=rankScope==='class'&&classPrefix()?`&cls=${encodeURIComponent(classPrefix())}`:'';
     const r=await fetch(`${RANKING_URL}?action=rank${q}&t=${Date.now()}`,{signal:ctrl.signal}); const j=await r.json(); clearTimeout(timer);
     if(!j||!j.ok) throw new Error((j&&j.error)||'error');
+    renderHall($('rankHall'),j.hall);
     const list=(j.list||[]).slice().sort(cmpRank);
     status.textContent=`${lastSubmitAt?'내 점수 등록 완료 · ':''}${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준`;
     if(!list.length){ body.innerHTML='<div class="rank-msg">아직 등록된 도시가 없어요. 첫 번째 주인공이 되어 보세요!</div>'; rankBusy=false; return; }
@@ -4112,6 +4141,7 @@ function init(){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveGame(false); });
   requestAnimationFrame(frame);
   const saved=loadSave();
+  loadHall($('startHall'));
   const continueBtn=$('continueStartBtn');
   if(!saved&&OLD_SAVE_CLEARED) $('startSaveInfo').textContent='🎉 새 버전으로 업데이트되어 모든 도시가 처음부터 시작해요!';
   if(saved){
